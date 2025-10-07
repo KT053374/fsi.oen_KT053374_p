@@ -1,0 +1,72 @@
+Step Manager
+
+Takes an Event
+and resolves the "winning" Subscription for that Event
+and executes the Steps associated to that Subscription
+optionally in a configured Work Pool (for async execution)
+further handles the emitted Events from an executed Step
+by pushing those Events on the top of the Event Queue
+
+Event Execution Context - keeps track of all Events and Step
+in the context of the parent/top level event and down
+
+Step Execution Context - keeps track of execution for a single Step, whether success/failed
+and what Events/Exception emitted or thrown
+
+Resolve the Subscription (Match)
+- relies on oen-subscription project's EventSubscriptionRegistry
+- Registry for each level of architecture: Endpoint, Comchannel, Comserver (Global)
+  - interface on the event (what Event Object Level it is: OpenEngineEvent, Endpoint, Connection, Conversation, Comchannel, Comserver, Message (Endpoint level plus a Message in context), Process (Comchannel level plus a FlowMessage))
+  - Levels that initially use the Endpoint subscription registry: Conversation, Connection, Message
+  - Levels that initially use the Comchannel subscription registry: Comchannel, Process
+  - Levels that initially use the OenContext (Comserver/Global) subscription registry: OpenEngineEvent
+
+  - Once we have a subscription registry, match the Event type and its properties to the right Subscription
+    - properties are all annotated with oen-common DescribedProperties.Property annotation
+  - Events are SubscribableEvents iface from the (oen-subscription)
+  - Steps are EventSubscribers
+
+
+  How Match is Made
+  - From less specific to more specific
+
+  Two different events submitted to Step Manager
+
+  - Event type A (instance 1)
+    - property called myProp = "foo"
+  - Event type B (instance 2)
+    - property called myProp = "bar"
+
+Subscription of an Event type A (abstract definition, no "instance" here)
+  - that subscription definition "myProp = 'foo'"
+  - now event A will match this subscription
+  - event B will not
+
+Event B can still match on a more generic subscription:
+
+Subscription of an Event type A (abstract definition, no "instance" here)
+  - that subscription definition "myProp = null"
+  - now event A will match this subscription
+  - if a subscription of myProp = bar exists, would have matched that first
+
+If no subscription can be found at all, upcast the Event type to its parent class and try again
+
+
+
+Additional rules for Exceptions:
+  it will not match if Event tryCount > tryCount on the subscription definition
+  increment the severity level, attempt match again
+  if these additional attempts fail (up severity level) then do the upcasting
+
+
+
+
+
+
+
+
+
+Subscriptions come from two locations:
+  Templates
+  Default Subscriptions (oen-config most default subscriptions)
+    - sometimes default subscriptions in a plugin (XDS)

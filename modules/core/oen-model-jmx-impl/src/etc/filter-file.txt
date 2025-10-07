@@ -1,0 +1,152 @@
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 835
+045812E6590057EDA39E83A62B4B8A13
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 873
+1FC5F16B0DED47392EDF56F13B85FBFB
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 799
+045812E6590057EDA39E83A62B4B8A10
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 811
+045812E6590057EDA39E83A62B4B8A11
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 823
+045812E6590057EDA39E83A62B4B8A12
+
+# Poor Error Handling: Overly Broad Throws
+# BaseComserverMBeanFacade.java - Line 850
+46912C5EB78E6E007B1A37F5025320DB
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 305
+4ACECF72B2D046407A7E797A1736934E
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 111
+3056FC396989A034404390FA26B17478
+
+# System Information Leak: Internal
+# BaseEndpointMBeanFacade.java - Line 372
+2E52BBC0BF570C3B7F2D11BC428ED560
+
+# System Information Leak: Internal
+# BaseOenMBeanRegistrar.java - Line 79
+2DAE9F2EB318930F4AB5A9B9390C86E7
+
+# Poor Error Handling: Overly Broad Throws
+# BaseComserverMBeanFacade.java - Line 855
+2AD015F3A948837FAD7A9A3B266B9E52
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 358
+2ACFC6EBFE25532E51D342CD9ABA04E6
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 765
+4AF1E5982836CA7512D99072D4F5879B
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 753
+4AF1E5982836CA7512D99072D4F5879A
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 741
+4AF1E5982836CA7512D99072D4F58799
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 723
+4AF1E5982836CA7512D99072D4F58798
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 327
+4ACECF72B2D046407A7E797A1736934F
+
+# System Information Leak: Internal
+# BaseStepMBeanFacade.java - Line 75
+6D47C3289863A2C89166FB6A0DF4E09B
+
+# System Information Leak: Internal
+# BaseOenMBeanRegistrar.java - Line 133
+69571EA43F7FE0E5611C3F847933A2A5
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 220
+622CAE74E281107AFAA3FB5977FC409A
+
+# Poor Error Handling: Overly Broad Throws
+# BaseComserverMBeanFacade.java - Line 840
+4FBC1F6A86E960FA2A147DB16602AAEC
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 777
+4AF1E5982836CA7512D99072D4F5879C
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 368
+8C8AD96E6F685F04C3EAE3B5863B4476
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 195
+94D77E0F49779C82CF11129FEFB66A5B
+
+# System Information Leak: Internal
+# BaseComChannelMBeanFacade.java - Line 271
+8A08F3C15F6882F4CDC1D86BB4D75B0D
+
+# System Information Leak: Internal
+# BaseOenMBeanRegistrar.java - Line 159
+76E805011BA9A0AFC921121F65A666A7
+
+# System Information Leak: Internal
+# SubscriptionMBeanSupport.java - Line 243
+72D31FAF4F67E47E87A87ACD06EA6C69
+
+# System Information Leak: Internal
+# BaseOenMBeanRegistrar.java - Line 103
+9EE177EFBCAF119BCF426A08147B01FC
+
+# Poor Error Handling: Overly Broad Throws
+# BaseComserverMBeanFacade.java - Line 845
+8DB67E414670313F0AFCCA6D8B09D7CB
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 163
+BB184D780E9AB4EC7A377FB2B3B1C33C
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 418
+B51397A2875DBF23032172215B923F80
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 396
+B51397A2875DBF23032172215B923F7F
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 466
+AE529E0DAF3EF93885E5A474917B81BB
+
+# System Information Leak: Internal
+# BaseComserverMBeanFacade.java - Line 444
+AE529E0DAF3EF93885E5A474917B81BA
+
+# System Information Leak: Internal
+# SubscriptionMBeanSupport.java - Line 272
+CB54F6096992612A26656553D1CC6E07
+
+# System Information Leak: Internal
+# SubscriptionMBeanSupport.java - Line 108
+C357CE9FC17D1E2702AC86F368A7EF73
+
+# System Information Leak: Internal
+# SubscriptionMBeanSupport.java - Line 215
+BE59C2921F01334F5452E4F91530924B
+

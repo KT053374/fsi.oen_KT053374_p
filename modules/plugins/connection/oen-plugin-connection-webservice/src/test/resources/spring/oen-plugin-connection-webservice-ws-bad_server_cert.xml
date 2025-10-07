@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:osgi="http://www.springframework.org/schema/osgi" xmlns:jaxws="http://cxf.apache.org/jaxws"
+	xmlns:wsa="http://cxf.apache.org/ws/addressing" xmlns:soap="http://cxf.apache.org/bindings/soap"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd
+		http://www.springframework.org/schema/osgi http://www.springframework.org/schema/osgi/spring-osgi.xsd
+		http://cxf.apache.org/jaxws http://cxf.apache.org/schemas/jaxws.xsd
+		http://cxf.apache.org/bindings/soap http://cxf.apache.org/schemas/configuration/soap.xsd">
+
+	<import resource="oen-common-test.xml" />
+	<import resource="oen-model-test.xml" />
+	<import resource="classpath:/META-INF/spring/oen-http.xml" />
+	<import
+		resource="classpath:/META-INF/spring/oen-plugin-connection-webservice.xml" />
+
+	<jaxws:endpoint id="helloService"
+		implementor="com.cerner.fsi.oen.plugin.connection.webservice.HelloServiceImpl"
+		wsdlLocation="/wsdl/HelloService.wsdl" publish="true"
+		address="http://localhost:9090/HelloServicePort" serviceName="tns:HelloService"
+		endpointName="tns:HelloServicePort" xmlns:tns="http://webservice.connection.plugin.oen.fsi.cerner.com/">
+		<jaxws:binding>
+			<soap:soapBinding mtomEnabled="true" version="1.2" />
+		</jaxws:binding>
+		<jaxws:features>
+			<bean class="org.apache.cxf.feature.LoggingFeature" />
+			<wsa:addressing />
+		</jaxws:features>
+		<jaxws:inInterceptors>
+			<bean class="org.apache.cxf.binding.soap.saaj.SAAJInInterceptor"></bean>
+			<bean class="org.apache.cxf.ws.security.wss4j.WSS4JInInterceptor">
+				<constructor-arg>
+					<map>
+						<entry key="action" value="Signature" />
+						<entry key="user" value="mykey" />
+						<entry key="passwordCallbackClass"
+							value="com.cerner.fsi.oen.plugin.connection.webservice.util.PasswordCallbackHandler" />
+						<entry key="signaturePropFile"
+							value="/crypto-config/serverBadCrypto.properties" />
+					</map>
+				</constructor-arg>
+			</bean>
+		</jaxws:inInterceptors>
+		<jaxws:outInterceptors>
+			<bean class="org.apache.cxf.binding.soap.saaj.SAAJOutInterceptor"></bean>
+			<bean class="org.apache.cxf.ws.security.wss4j.WSS4JOutInterceptor">
+				<constructor-arg>
+					<map>
+						<entry key="action" value="Signature" />
+						<entry key="user" value="mykey" />
+						<entry key="signatureKeyIdentifier" value="DirectReference"></entry>
+						<entry key="passwordCallbackClass"
+							value="com.cerner.fsi.oen.plugin.connection.webservice.util.PasswordCallbackHandler" />
+						<entry key="signaturePropFile"
+							value="/crypto-config/serverBadCrypto.properties" />
+					</map>
+				</constructor-arg>
+			</bean>
+		</jaxws:outInterceptors>
+	</jaxws:endpoint>
+
+</beans>

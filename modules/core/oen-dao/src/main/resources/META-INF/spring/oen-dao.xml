@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+	<!-- Data Source Configuration -->
+
+	<bean id="oenDataSource" class="org.springframework.jndi.JndiObjectFactoryBean">
+		<property name="jndiName" value="jdbc/${oen.dao.jdbc.jndi.name}" />
+		<property name="resourceRef" value="true" />
+	</bean>
+
+	<bean id="oenIncrementerFactory" class="com.cerner.fsi.oen.dao.OenIncrementerFactoryImpl">
+		<constructor-arg ref="oenDataSource" />
+		<constructor-arg value="${oen.dao.incrementer.type}" />
+	</bean>
+
+	<!-- Hibernate session factory -->
+
+	<bean id="abstractSessionFactory" abstract="true"
+		class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
+		<property name="dataSource" ref="oenDataSource" />
+		<property name="hibernateProperties">
+			<props merge="true">
+				<prop key="hibernate.dialect">${oen.dao.hibernate.dialect}</prop>
+				<prop key="hibernate.cache.use_query_cache">${oen.dao.hibernate.cache.use_query_cache}</prop>
+				<prop key="hibernate.cache.use_second_level_cache">${oen.dao.hibernate.cache.use_second_level_cache}</prop>
+				<prop key="hibernate.cache.provider_class">${oen.dao.hibernate.cache.provider_class}</prop>
+				<prop key="hibernate.cache.region.factory_class">${oen.dao.hibernate.cache.region.factory_class}</prop>
+				<prop key="hibernate.cache.provider_configuration">${oen.dao.hibernate.cache.provider_configuration}</prop>
+				<prop key="hibernate.generate_statistics">${oen.dao.hibernate.generate_statistics}</prop>
+				<prop key="hibernate.show_sql">${oen.dao.hibernate.show_sql}</prop>
+				<prop key="hibernate.format_sql">${oen.dao.hibernate.format_sql}</prop>
+				<prop key="hibernate.hbm2ddl.auto">none</prop>
+			</props>
+		</property>
+		<property name="packagesToScan">
+			<list>
+				<value>com/cerner/fsi/oen/**/dao/data</value>
+				<value>com/cerner/fsi/oen/**/dao/data/**</value>
+			</list>
+		</property>
+		<property name="annotatedClasses">
+			<list>
+			
+				<!-- oen-config-dao-data -->
+				<value>com.cerner.fsi.oen.config.dao.data.IdentifiableDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.NameableDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.OenContextualDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.SubscribableDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.comchannel.ComChannelDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.comchannel.DestinationEndpointComChannelRelationDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.comchannel.EndpointComChannelRelationDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.comchannel.SourceEndpointComChannelRelationDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.context.OenContextDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.endpoint.BidirectionalEndpointDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.endpoint.DestinationEndpointDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.endpoint.EndpointDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.endpoint.SourceEndpointDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.property.PropertyDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.property.PropertyEntryDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.property.PropertySetDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.step.StepDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.subscription.SubscriptionDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.subscription.SubscriptionEntryDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.subscription.SubscriptionSetDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.subscription.SubscriptionStepRelationDo</value>
+				<value>com.cerner.fsi.oen.config.dao.data.workpool.WorkPoolDo</value>
+				
+				<!-- oen-queue-cqm-dao-data -->
+				<value>com.cerner.fsi.oen.queue.cqm.dao.data.CqmContributorDo</value>
+				<value>com.cerner.fsi.oen.queue.cqm.dao.data.CqmListenerDo</value>
+				
+			</list>
+		</property>
+	</bean>
+
+	<bean id="oenSessionFactory" parent="abstractSessionFactory" />
+
+	<!-- Transaction Manager -->
+
+	<bean id="oenTransactionManager"
+		class="org.springframework.orm.hibernate5.HibernateTransactionManager">
+		<property name="sessionFactory" ref="oenSessionFactory" />
+		<property name="dataSource" ref="oenDataSource" />
+	</bean>
+
+	<!-- Persistence Post-processors -->
+
+	<bean
+		class="org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor" />
+	<bean
+		class="org.springframework.dao.annotation.PersistenceExceptionTranslationPostProcessor" />
+
+</beans>

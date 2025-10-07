@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cerner.fsi.oen.test</groupId>
+        <artifactId>integration-tests-millennium</artifactId>
+ <version>2.0</version>
+    </parent>
+    <packaging>jar</packaging>
+    <artifactId>oen-test-haad</artifactId>
+    <name>oen-test-haad</name>
+    <inceptionYear>2014</inceptionYear>
+    <description>Open Engine</description>
+    <url>http://repo.release.cerner.corp/main/site/com.cerner.fsi.oen/${project.artifactId}/${project.version}/</url>
+    <organization>
+        <name>System Integration</name>
+        <url>http://vmfsidev1/fsi_wiki</url>
+    </organization>
+    <ciManagement>
+        <url>http://repo.fsi.cerner.corp:8080/hudson/</url>
+        <system>Hudson</system>
+    </ciManagement>
+    <properties>
+        <doclint>none</doclint>
+    </properties>
+    <dependencies>
+
+        <!-- Open Engine Millennium -->
+        <dependency>
+            <groupId>com.cerner.fsi.oen.plugin</groupId>
+            <artifactId>oen-plugin-connection-webservice</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-webservice</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen.plugin</groupId>
+            <artifactId>oen-plugin-step-haad</artifactId>
+            <scope>test</scope>
+        </dependency>       
+        <dependency>
+            <groupId>com.cerner.fsi.oen.plugin</groupId>
+            <artifactId>oen-plugin-template-haad</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen.test</groupId>
+            <artifactId>oen-test-core</artifactId>
+            <type>test-jar</type>
+            <scope>test</scope>
+        </dependency>
+        
+        <!-- SI HAAD -->
+        <dependency>
+            <groupId>com.cerner.fsi.haad</groupId>
+            <artifactId>si-haad-webservice</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.haad</groupId>
+            <artifactId>haad-dataaccess</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.msvc.security</groupId>
+            <artifactId>msvc-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.common</groupId>
+            <artifactId>si-common-xml</artifactId>
+        </dependency>
+
+        <!-- Cerner System Integration -->
+        <dependency>
+            <groupId>com.cerner.fsi.haad</groupId>
+            <artifactId>si-haad-webservice</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.haad</groupId>
+            <artifactId>si-haad-model</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.haad</groupId>
+            <artifactId>haad-dataaccess</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.common</groupId>
+            <artifactId>si-dataaccess-cyclone</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Apache CXF -->
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-rt-transports-http</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-rt-transports-http-hc</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-rt-transports-http-jetty</artifactId>
+            <scope>test</scope>
+        </dependency>       
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-rt-wsdl</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-rt-security</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-rt-ws-security</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-rt-ws-policy</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-rt-ws-addr</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-rt-bindings-soap</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-rt-bindings-xml</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-rt-databinding-jaxb</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-rt-frontend-simple</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-rt-frontend-jaxws</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- JASYPT: Java Simplified Encryption -->
+        <dependency>
+            <groupId>org.jasypt</groupId>
+            <artifactId>jasypt</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- JAX-WS -->
+        <dependency>
+            <groupId>javax.xml.ws</groupId>
+            <artifactId>jaxws-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- WSS4j -->
+        <dependency>
+            <groupId>org.apache.wss4j</groupId>
+            <artifactId>wss4j-ws-security-common</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.wss4j</groupId>
+            <artifactId>wss4j-ws-security-dom</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Cerner JUnit Madhatter -->
+        <!-- does not hit live domain -->
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>junit-madhatter-enterprise-client</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>system-enterprise-client</artifactId>
+            <scope>test</scope>
+        </dependency>       
+
+    </dependencies>
+</project>

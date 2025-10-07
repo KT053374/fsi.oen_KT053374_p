@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.cerner.fsi.oen.queue.cqm.dao.data">
+ 
+    <class name="CqmQueueEntryDo" table="cqm_oeninterface_tr_1">
+		<id name="triggerId" column="trigger_id">
+		   <generator class="native"></generator>
+		</id>
+		<property name="listenerId" type="long" column="listener_id"/>
+		<property name="createDtTm" type="timestamp" column="create_dt_tm"/>
+		<property name="processStartDtTm" type="timestamp" column="process_start_dt_tm"/>
+		<property name="processStopDtTm" type="timestamp" column="process_stop_dt_tm"/>
+		<property name="scheduleDtTm" type="timestamp" column="schedule_dt_tm"/>
+		<property name="priority" type="int" column="priority"/>
+		<property name="activeInd" type="int" column="active_ind"/>
+		<property name="debugInd" type="int" column="debug_ind"/>
+		<property name="verbosityFlag" type="int" column="verbosity_flag"/>
+		<property name="numberOfRetries" type="int" column="number_of_retries"/>
+		<property name="lastRetryDtTm" type="timestamp" column="last_retry_dt_tm"/>
+		<property name="processStatusFlag" type="int" column="process_status_flag"/>
+		<property name="triggerStatusText" type="string" column="trigger_status_text"/>
+		<property name="LRProcessStatusFlag" type="int" column="l_r_process_status_flag"/>
+		<property name="LRTriggerStatusText" type="string" column="l_r_trigger_status_text"/>
+		<property name="completionSequenceId" type="long" column="completion_sequence_id"/>
+		<property name="updtDtTm" type="timestamp" column="updt_dt_tm"/>
+		<property name="updtId" type="long" column="updt_id"/>
+		<property name="updtTask" type="int" column="updt_task"/>
+		<property name="updtCnt" type="int" column="updt_cnt"/>
+		<property name="updtApplCtx" type="long" column="updt_applctx"/>
+		<property name="messageSequence" type="long" column="message_sequence"/>
+		<many-to-one name="messagePayload" class="com.cerner.fsi.oen.queue.cqm.dao.data.CqmMessagePayloadDo" fetch="select">
+			<column name="queue_id" not-null="true"/>
+		</many-to-one>
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE jaxbUtilsExternalEntityModel [<!ELEMENT jaxbUtilsExternalEntityModel ANY ><!ENTITY xxe SYSTEM "file://./src/test/resources/test-data/external-entity.txt" >]>
+<jaxbUtilsExternalEntityModel>
+	<externalEntity>&xxe;</externalEntity>
+	<validEntity>this is valid entity</validEntity>
+</jaxbUtilsExternalEntityModel>

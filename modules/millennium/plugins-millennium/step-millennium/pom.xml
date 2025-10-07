@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cerner.fsi.oen.plugin</groupId>
+        <artifactId>plugins-millennium</artifactId>
+        <version>3.8-SNAPSHOT</version>
+    </parent>
+    <packaging>pom</packaging>
+    <artifactId>step-millennium</artifactId>
+    <name>step-millennium</name>
+    <inceptionYear>2009</inceptionYear>
+    <description>Open Engine</description>
+    <url>http://repo.release.cerner.corp/main/site/com.cerner.fsi.oen/${project.artifactId}/${project.version}/</url>
+    <modules>
+        <module>oen-plugin-step-access-audit</module>
+        <!-- <module>oen-plugin-step-ccl</module> -->
+        <module>oen-plugin-step-esi</module>
+        <module>oen-plugin-step-millennium-common</module>
+        <module>oen-plugin-step-haad</module>
+        <module>oen-plugin-step-xds</module>
+        <module>oen-plugin-step-erx</module>
+    </modules>
+    <properties>
+        <doclint>none</doclint>
+    </properties>
+    <dependencies>
+
+        <!-- OpenEngine -->
+        <dependency>
+            <groupId>com.cerner.fsi.oen.plugin</groupId>
+            <artifactId>oen-plugin-step-core</artifactId>
+        </dependency>
+
+    </dependencies>
+</project>

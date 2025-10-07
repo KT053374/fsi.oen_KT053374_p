@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="urn:cerner:fsi:oen" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="oen-template-plugin.xsd">
+
+	<workPools>
+	</workPools>
+
+	<steps>
+
+		<step name="logError" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+		<step name="logWarning" type="Log">
+			<stepProperties>
+				<property name="level" value="warn" />
+			</stepProperties>
+		</step>
+		<step name="logInfo" type="Log">
+			<stepProperties>
+				<property name="level" value="info" />
+			</stepProperties>
+		</step>
+
+		<step name="delay" type="Delay">
+			<stepProperties>
+				<property name="severityMultiplier" value="30" />
+			</stepProperties>
+		</step>
+		<step name="closeComChannel" type="CloseComChannel" />
+		<step name="resendMessage" type="ResendMessage" />
+
+		<step name="confirmAck" type="ConfirmAck" />
+		<step name="cancelAck" type="CancelAck" />
+
+		<step name="beginFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+		<step name="beginSearchTransactionsTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="commitSearchTransactionsTx" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitSearchTransactionsTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="commitSearchTransactionsTx" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+		<step name="beginAllDownloadsTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="allDownloads" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitAllDownloadsTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="allDownloads" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+<!-- 		<step name="beginAcceptDownloadTx" type="Transaction"> -->
+<!-- 			<stepProperties> -->
+<!-- 				<property name="tag" value="acceptDownload" /> -->
+<!-- 				<property name="phase" value="begin" /> -->
+<!-- 			</stepProperties> -->
+<!-- 		</step> -->
+<!-- 		<step name="commitAcceptDownloadTx" type="Transaction"> -->
+<!-- 			<stepProperties> -->
+<!-- 				<property name="tag" value="acceptDownload" /> -->
+<!-- 				<property name="phase" value="commit" /> -->
+<!-- 			</stepProperties> -->
+<!-- 		</step> -->
+<!-- 		<step name="beginSaveDownloadTx" type="Transaction"> -->
+<!-- 			<stepProperties> -->
+<!-- 				<property name="tag" value="saveDownload" /> -->
+<!-- 				<property name="phase" value="begin" /> -->
+<!-- 			</stepProperties> -->
+<!-- 		</step> -->
+<!-- 		<step name="commitSaveDownloadTx" type="Transaction"> -->
+<!-- 			<stepProperties> -->
+<!-- 				<property name="tag" value="saveDownload" /> -->
+<!-- 				<property name="phase" value="commit" /> -->
+<!-- 			</stepProperties> -->
+<!-- 		</step> -->
+<!-- 		<step name="rollbackSaveDownloadTx" type="Transaction"> -->
+<!-- 			<stepProperties> -->
+<!-- 				<property name="tag" value="saveDownload" /> -->
+<!-- 				<property name="phase" value="rollback" /> -->
+<!-- 			</stepProperties> -->
+<!-- 		</step> -->
+		<step name="beginDownloadTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="download" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitDownloadTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="download" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+<!-- 		<step name="beginDownloadRequestTx" type="Transaction"> -->
+<!-- 			<stepProperties> -->
+<!-- 				<property name="tag" value="downloadRequest" /> -->
+<!-- 				<property name="phase" value="begin" /> -->
+<!-- 			</stepProperties> -->
+<!-- 		</step> -->
+<!-- 		<step name="commitDownloadRequestTx" type="Transaction"> -->
+<!-- 			<stepProperties> -->
+<!-- 				<property name="tag" value="downloadRequest" /> -->
+<!-- 				<property name="phase" value="commit" /> -->
+<!-- 			</stepProperties> -->
+<!-- 		</step> -->
+<!-- 		<step name="beginConfirmDownloadRequestTx" type="Transaction"> -->
+<!-- 			<stepProperties> -->
+<!-- 				<property name="tag" value="confirmDownloadRequest" /> -->
+<!-- 				<property name="phase" value="begin" /> -->
+<!-- 			</stepProperties> -->
+<!-- 		</step> -->
+<!-- 		<step name="commitConfirmDownloadRequestTx" type="Transaction"> -->
+<!-- 			<stepProperties> -->
+<!-- 				<property name="tag" value="confirmDownloadRequest" /> -->
+<!-- 				<property name="phase" value="commit" /> -->
+<!-- 			</stepProperties> -->
+<!-- 		</step> -->
+		<step name="beginRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="route" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="route" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+
+	</steps>
+
+	<comChannel type="HaadFileRetrievalOutbound">
+		<router type="Broadcast" />
+		<sourceEndpoints>
+			<endpoint type="Source" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="false" />
+				</endpointProperties>
+				<connectionAdapter type="ComChannelListener" />
+				<protocol type="ComChannel">
+					<protocolProperties>
+						<property name="charset" value="null" />
+						<property name="applicationProtocolName" value="Haad" />
+						<property name="applicationProtocolVersion" value="1" />
+					</protocolProperties>
+				</protocol>
+			</endpoint>
+		</sourceEndpoints>
+		<destinationEndpoints>
+
+			<!-- Haad Service -->
+			<endpoint type="Destination" min="1" max="1">
+				<connectionAdapter type="WebserviceClient">
+					<connectionProperties>
+						<property name="namespace" value="https://www.shafafiya.org/v2/" />
+						<property name="serviceName" value="HaadWebservices" />
+						<property name="portName" value="HaadWebservicesSoap12" />
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="Soap">
+					<protocolProperties>
+						<property name="applicationProtocolName" value="Haad" />
+						<property name="applicationProtocolVersion" value="1" />
+						<property name="elementPackages" value="https.www_shafafiya_org.v2" />
+					</protocolProperties>
+				</protocol>
+				<subscriptions>
+
+					<subscription event="MessageSentEvent">
+						<steps>
+							<step type="Audit" />
+							<step type="ReceiveAck" />
+						</steps>
+					</subscription>
+
+					<!-- Acknowledgement Processing -->
+
+					<subscription event="HaadAckReceivedEvent">
+						<steps>
+							<step type="HaadProcessResponse" />
+							<step type="ConfirmAck" />
+
+							<!-- Commit the route transaction began by the MessageSplitEvent -->
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+
+                    <!-- Application Level -->
+					<subscription event="HaadNackReceivedException">
+						<steps>
+							<stepRef name="logError" />
+							<step type="ConfirmAck" />
+
+							<!-- Commit the route transaction began by the MessageSplitEvent -->
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+
+                    <!-- Communication Level -->
+					<subscription event="ReceiveAckException">
+						<steps>
+							<stepRef name="logError" />
+ 							<step type="CancelAck" />
+
+							<!-- Commit the route transaction began by the MessageSplitEvent -->
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+
+				</subscriptions>
+			</endpoint>
+
+		</destinationEndpoints>
+		<subscriptions>
+
+			<subscription event="MessageFlowEvent" broadcast="true">
+				<steps>
+					<stepRef name="beginFlowTx" />
+
+					<step type="HaadRefreshTransactionStatus" />
+
+                    <!-- Split off the activate transaction branch so that the search transaction route  -->
+                    <!-- is executed on a different message context (so that it does not get used if the -->
+                    <!-- message is re-enqueued at the end for future processing.  The need for this     -->
+                    <!-- split MAY go away once the "deferral" step is introduced, but that is yet TBD   -->
+					<step type="SplitMessage">
+						<stepProperties>
+							<property name="splitLabel" value="activateTransaction" />
+						</stepProperties>
+					</step>
+
+					<step type="HaadRefreshTransactionStatus" />
+
+					<step type="HaadFilter">
+						<stepProperties>
+							<property name="headerName" value="oen.haad.transaction.status" />
+							<property name="filterValues" value="POLLING" />
+						</stepProperties>
+					</step>
+
+					<stepRef name="commitFlowTx" />
+				</steps>
+			</subscription>
+			
+			<subscription event="MessageSplitEvent">
+				<subscriptionProperties>
+					<property name="splitLabel" value="activateTransaction" />
+				</subscriptionProperties>
+				<steps>
+					<step type="HaadActivateTransaction" />
+				</steps>
+			</subscription>
+			
+			<!-- GetNewPriorAuthorizationTransactions webservice XML message -->
+			<subscription event="HaadTransactionActivatedEvent">
+
+				<steps>
+					<stepRef name="beginSearchTransactionsTx" />
+
+					<step type="HaadBuildRequestXml">
+						<stepProperties>
+							<property name="requestType" value="SearchTransactions" />
+						</stepProperties>
+					</step>
+
+					<!-- Begin the nested route transaction that will be completed by the 
+						acknowledgment. -->
+					<stepRef name="beginRouteTx" />
+
+					<!-- Route to the UploadTransaction webservice -->
+					<step type="Route">
+						<stepProperties>
+							<property name="filters" value="conn { WebserviceClient }" />
+						</stepProperties>
+					</step>
+
+					<stepRef name="commitSearchTransactionsTx" />
+					
+					<!-- Will emit process-level events per ready download as well as a 
+						single process-level event for not-ready downloads. -->
+					<stepRef name="beginAllDownloadsTx" />
+					<step type="HaadCheckDownloadsReady" />
+					<stepRef name="commitAllDownloadsTx" />
+				</steps>
+			</subscription>
+
+			<subscription event="HaadDownloadReadyStatusEvent">
+				<steps>
+
+					<step type="Transaction">
+						<stepProperties>
+							<property name="tag" value="download" />
+							<property name="phase" value="begin" />
+						</stepProperties>
+					</step>
+					
+					<step type="SplitMessage" workPool="haadDownload">
+						<stepProperties>
+							<property name="splitLabel" value="download" />
+						</stepProperties>
+					</step>
+					
+					<!-- Will emit a saved event or exception. -->
+					<step type="HaadSaveDownload" />					
+									
+					<step type="Transaction">
+						<stepProperties>
+							<property name="tag" value="download" />
+							<property name="phase" value="commit" />
+						</stepProperties>
+					</step>
+
+				</steps>
+			</subscription>
+
+			<!-- DownloadTransaction webservice XML message -->
+			<subscription event="MessageSplitEvent">
+				<subscriptionProperties>
+					<property name="splitLabel" value="download" />
+				</subscriptionProperties>
+				<steps>
+<!-- 					<stepRef name="beginDownloadRequestTx" /> -->
+
+					<step type="HaadBuildRequestXml">
+						<stepProperties>
+							<property name="requestType" value="DownloadTransactionFile" />
+						</stepProperties>
+					</step>
+
+					<!-- Begin the nested route transaction that will be completed by the 
+						acknowledgment. -->
+					<stepRef name="beginRouteTx" />
+
+					<!-- Route to the DownloadTransaction webservice -->
+					<step type="Route">
+						<stepProperties>
+							<property name="filters" value="conn { WebserviceClient }" />
+						</stepProperties>
+					</step>
+
+<!-- 					<stepRef name="commitDownloadRequestTx" /> -->
+				</steps>
+			</subscription>
+
+			<subscription event="HaadDownloadSavedEvent">
+				<steps>
+
+					<step type="SplitMessage">
+						<stepProperties>
+							<property name="splitLabel" value="confirmDownloaded" />
+						</stepProperties>
+					</step>
+<!-- TODO: I don't think this makes sense...we don't know the auth id 
+     for the file, so we can't update the transaction status -->
+<!-- 					<step type="HaadUpdateTransactionStatus"> -->
+<!-- 						<stepProperties> -->
+<!-- 							<property name="statusCodeCDF" value="DOWNLOAD_CONFIRMED" /> -->
+<!-- 						</stepProperties> -->
+<!-- 					</step> -->
+
+<!-- 					<stepRef name="commitSaveDownloadTx" /> -->
+				</steps>
+			</subscription>
+
+			<!-- SetTransactionDownloaded webservice XML message -->
+			<subscription event="MessageSplitEvent">
+				<subscriptionProperties>
+					<property name="splitLabel" value="confirmDownloaded" />
+				</subscriptionProperties>
+				<steps>
+<!-- 					<stepRef name="beginConfirmDownloadRequestTx" /> -->
+
+					<step type="HaadBuildRequestXml">
+						<stepProperties>
+							<property name="requestType" value="SetTransactionDownloaded" />
+						</stepProperties>
+					</step>
+
+					<!-- Begin the nested route transaction that will be completed by the 
+						acknowledgment. -->
+					<stepRef name="beginRouteTx" />
+
+					<!-- Route to the DownloadTransaction webservice -->
+					<step type="Route">
+						<stepProperties>
+							<property name="filters" value="conn { WebserviceClient }" />
+						</stepProperties>
+					</step>
+
+<!-- 					<stepRef name="commitConfirmDownloadRequestTx" /> -->
+				</steps>
+			</subscription>
+
+            <!-- QUESTION: Rather than have this fork at the beginning to check for transactions that never got confirmed,
+                 I'm leaning toward just letting them go through the process again.  Shouldn't be a very frequent occurrence,
+                 so it shouldn't add any real overhead, and the EJS is going to have to protect against getting files that it
+                 has already processed or otherwise doesn't care about anyway -->
+			<subscription event="HaadFilterEvent">
+				<subscriptionProperties>
+					<property name="filterName" value="oen.haad.transaction.status" />
+					<property name="filterValue" value="DOWNLOADED" />
+				</subscriptionProperties>
+				<steps>
+
+					<!-- Confirm (or potentially re-confirm) downloaded -->
+					<step type="SplitMessage">
+						<stepProperties>
+							<property name="splitLabel" value="confirmDownloaded" />
+						</stepProperties>
+					</step>
+
+					<step type="SkipMessage" />
+				</steps>
+			</subscription>
+
+			<subscription event="HaadFilterEvent">
+				<subscriptionProperties>
+					<property name="filterName" value="oen.haad.transaction.status" />
+					<property name="filterValue" value="POLLING" />
+				</subscriptionProperties>
+				<steps>
+					<step type="DeferMessage">
+						<stepProperties>
+							<property name="deferTime" value="10000" />
+						</stepProperties>
+					</step>
+				</steps>
+			</subscription>
+
+			<subscription event="HaadSaveDownloadException">
+				<subscriptionProperties>
+					<property name="severityLevel" value="3" />
+					<property name="tryCount" value="1" />
+				</subscriptionProperties>
+				<steps>
+					<stepRef name="logError" />
+				</steps>
+			</subscription>
+
+
+		</subscriptions>
+	</comChannel>
+
+</template>

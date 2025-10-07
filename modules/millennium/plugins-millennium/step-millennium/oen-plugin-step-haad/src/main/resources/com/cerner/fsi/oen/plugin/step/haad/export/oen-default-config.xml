@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<defaultSubscriptions xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="schema/oen-config-default-subscriptions.xsd">
+
+	<workPools>
+		<workPool name="haadDownload" />
+	</workPools>
+
+	<steps>
+		<!-- HAAD Acknowledgment Processing -->
+		<step name="haadAckReceived" type="HaadAckReceived" />
+
+		<step name="logError" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+
+		<step name="audit" type="Audit" />
+
+		<step name="closeComChannel" type="CloseComChannel" />
+		
+		<step name="skipMessage" type="SkipMessage" />
+		
+		<step name="skipRootMessage" type="SkipMessage">
+			<stepProperties>
+				<property name="root" value="true" />
+			</stepProperties>
+		</step>
+		
+	</steps>
+
+	<subscriptions>
+
+		<subscription event="AckReceivedEvent" broadcast="true">
+			<subscriptionProperties>
+				<property name="applicationProtocolName" value="Haad" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="audit" />
+				<stepRef name="haadAckReceived" />
+			</steps>
+		</subscription>
+
+		<subscription event="MalformedAckReceivedException"
+			broadcast="false">
+			<subscriptionProperties>
+				<property name="messageClass" value="Haad" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="GeneralMessageLevelException"
+			broadcast="false">
+			<subscriptionProperties>
+				<property name="messageClass" value="Haad" />
+				<property name="severityLevel" value="3" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="skipMessage" />
+				<stepRef name="skipRootMessage" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="GeneralProcessLevelException"
+			broadcast="false">
+			<subscriptionProperties>
+				<property name="messageClass" value="Haad" />
+				<property name="severityLevel" value="3" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="skipMessage" />
+				<stepRef name="skipRootMessage" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+		
+		<subscription event="HaadUpdateTroubleshootingInfoException"
+			broadcast="false">
+			<subscriptionProperties>
+				<property name="messageClass" value="Haad" /> 
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+			</steps>
+		</subscription>
+		
+		<subscription event="HaadUpdateTroubleshootingInfoException"
+			broadcast="false">
+			<subscriptionProperties>
+				<property name="messageClass" value="Haad" /> 
+				<property name="severityLevel" value="3" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+			</steps>
+		</subscription>
+	</subscriptions>
+
+</defaultSubscriptions>

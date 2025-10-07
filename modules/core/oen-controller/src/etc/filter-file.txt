@@ -1,0 +1,172 @@
+# Null Dereference
+# ControllerServiceImpl.java - Line 257
+39A24A923CDC3A1BED3EAABACCDDF7D0
+
+# Race Condition: Singleton Member Field
+# OenController.java - Line 924
+5120204B3299C439D8F584CB21B9725A
+
+# Dynamic Code Evaluation: Unsafe Deserialization
+# ProxyRmiRemoteManagedQueueListener.java - Line 22
+E701FDA48A9C2F022B54DA1D57059E81
+
+# System Information Leak: Internal
+# OenControllerDataStorage.java - Line 1038
+F129FE1C78F0F00A35E9542114ACE0BE
+
+# System Information Leak: Internal
+# OpenComChannelWorker.java - Line 142
+EB9DAA34F887AD2B913E55CE7BBAB7CB
+
+# System Information Leak: Internal
+# OpenComChannelWorker.java - Line 75
+EB9DAA34F887AD2B913E55CE7BBAB7CA
+
+# System Information Leak: Internal
+# ControllerServiceImpl.java - Line 535
+FF4D7359408051B377ACE3380D835432
+
+# System Information Leak: Internal
+# ProxyMBeanSupport.java - Line 149
+310A903EC0A368D774AEC25608075D42
+
+# System Information Leak: Internal
+# JmxResource.java - Line 131
+04CFB3EF7035122CB6EC2F6AF39A0FA5
+
+# System Information Leak: Internal
+# OenControllerDataStorage.java - Line 1120
+3A45B92CAAECE2B5E86555F0B61B3B63
+
+# System Information Leak: Internal
+# ProxyMBeanSupport.java - Line 140
+310A903EC0A368D774AEC25608075D41
+
+# System Information Leak: Internal
+# OenController.java - Line 1055
+2C263F8B8E2141BC5ED03C97132A2355
+
+# System Information Leak: Internal
+# OenControllerDataStorage.java - Line 1002
+52EB253B66FE10B981660D3DD1A18062
+
+# System Information Leak: Internal
+# CloseComChannelWorker.java - Line 68
+59512A5747614D0F5C1A05E72250C91C
+
+# System Information Leak: Internal
+# ControllerServiceImpl.java - Line 477
+63C64B3FA9DD5B80295AEE90380675A4
+
+# System Information Leak: Internal
+# ControllerOsgiLifecycleListener.java - Line 76
+5FEBAF9DF20F7A8EE8DEFE9BCAD87157
+
+# System Information Leak: Internal
+# CloseComChannelWorker.java - Line 72
+6863E1BB20EDFA2BD63D8D04DFA596CA
+
+# System Information Leak: Internal
+# OenController.java - Line 1023
+6E05F35C5C157B8F2FD6F8EE21BDFF7F
+
+# Poor Error Handling: Empty Catch Block
+# OenControllerDataStorage.java - Line 2673
+6CC2775009577F8C743F869D035C38CA
+
+# Poor Error Handling: Empty Catch Block
+# ProxyComServerMBeanFacade.java - Line 603
+7813B84DCD9DE3660C18F491EA34BEA5
+
+# System Information Leak: Internal
+# OenController.java - Line 1174
+824FCD8D4FDE4C0AE6384385E761D004
+
+# System Information Leak: Internal
+# OenControllerDataStorage.java - Line 1326
+71CD38061C8BC2C44C09392A2DA737BF
+
+# Unchecked Return Value
+# OenControllerDataStorage.java - Line 369
+413F0557DB438F0695848F8DAFBA35B8
+
+# System Information Leak: Internal
+# JmxResource.java - Line 69
+88C24D76EC1EEC439B4882B33978A4E0
+
+# System Information Leak: Internal
+# ProxyRmiRemoteManagedQueueListener.java - Line 327
+96D57F90CDCA752A51ACC0B1E9E8B44C
+
+# System Information Leak: Internal
+# ControllerServiceImpl.java - Line 506
+71B3D62738B679B2C75BB76812C61DA2
+
+# System Information Leak: Internal
+# ControllerOsgiLifecycleListener.java - Line 59
+A211151C615952B0F7FFFEC716CDEAA3
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# ProxyRmiRemoteManagedQueueListener.java - Line 259
+867F61FBDDC5DED0CF50AA12CEAEE8A2
+
+# Unchecked Return Value
+# OenControllerDataStorage.java - Line 421
+413F0557DB438F0695848F8DAFBA35B7
+
+# System Information Leak: Internal
+# ControllerServiceImpl.java - Line 564
+838E1CADA0924FC0AC6A9B1EDB25BDE7
+
+# System Information Leak: Internal
+# OenControllerDataStorage.java - Line 1204
+A8F1FFF839EA4F1ED8C5B31F2E295FB0
+
+# System Information Leak: Internal
+# ProxyMBeanSupport.java - Line 158
+A22BD505950106160CF3A9EA90D81530
+
+# System Information Leak: Internal
+# ProxyRmiRemoteManagedQueueListener.java - Line 191
+B26A15B435965BAD90ADF761872F3F0C
+
+# System Information Leak: Internal
+# ControllerServiceImpl.java - Line 360
+AFBB1E9B0FF20A1B4BDFF23FD49E5BE5
+
+# System Information Leak: Internal
+# OenControllerDataStorage.java - Line 678
+BB5E3C3CCF57E517C820104280C9CC68
+
+# System Information Leak: Internal
+# OenControllerDataStorage.java - Line 1020
+DA6D65C249CAE7B05D698E85DA5BBEDE
+
+# System Information Leak: Internal
+# ControllerServiceImpl.java - Line 341
+D27E775A7A293316C073EBF22903FF41
+
+# System Information Leak: Internal
+# OenController.java - Line 879
+D01ADBFFA29BF457CD85EFC867042927
+
+# System Information Leak: Internal
+# OenController.java - Line 944
+CC2FB6E639513D7236542C77AF80FC91
+
+# System Information Leak: Internal
+# ProxyRmiRemoteManagedQueueListener.java - Line 124
+E537CD1685A852CB967844146A6C8543
+
+# System Information Leak: Internal
+# ProxyMBeanSupport.java - Line 187
+E41BD776E5D03752E85B61464D55F80C
+
+# System Information Leak: Internal
+# OpenComChannelWorker.java - Line 146
+E928A5FD3F71E994F2314EB65EA62B57
+

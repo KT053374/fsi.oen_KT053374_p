@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="urn:cerner:fsi:oen" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="oen-template-plugin.xsd">
+
+	<workPools>
+	</workPools>
+
+	<steps>
+		<step name="logError" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+		<step name="beginFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+		<step name="mapUriVars" type="MapMessageHeaders">
+			<stepProperties>
+				<property name="fromHeaders" value="oen.username,oen.password,oen.receiverNamespaceId,oen.senderNamespaceId" />
+				<property name="toHeaders" value="oen.soap.ws.security.user,oen.soap.ws.security.password,oen.soap.uri_path_vars.receiverNamespaceId,oen.soap.uri_path_vars.senderNamespaceId" />
+				<property name="exchange" value="true" />
+			</stepProperties>
+		</step>
+		<step name="queryAuditEventSuccess" type="AccessAudit">
+			<stepProperties>
+				<property name="success" value="true" />
+			</stepProperties>
+		</step>
+		<step name="queryAuditEventFailure" type="AccessAudit">
+			<stepProperties>
+				<property name="success" value="false" />
+			</stepProperties>
+		</step>
+		<step name="unescapePayload" type="XmlUnescape">
+			<stepProperties>
+				<property name="unescapeXml" value="false" />
+				<property name="unescapeNewlines" value="true" />
+			</stepProperties>
+		</step>
+		<step name="unwrapPayload" type="XmlPayloadUnwrap">
+			<stepProperties>
+				<property name="elementName" value="payload" />
+			</stepProperties>
+		</step>
+		<step name="mapSoapFault" type="MapSoapFaultToHeaders">
+			<stepProperties>
+				<property name="faultCodeHeader" value="oen.comservice.listener.response.substatuses.soap.faultCodeHeader" />
+				<property name="faultSubCodeHeader" value="oen.comservice.listener.response.substatuses.soap.faultSubCodeHeader" />
+				<property name="faultNodeHeader" value="oen.comservice.listener.response.substatuses.soap.faultNodeHeader" />
+				<property name="faultRoleHeader" value="oen.comservice.listener.response.substatuses.soap.faultRoleHeader" />
+				<property name="faultReasonHeader" value="oen.comservice.listener.response.substatuses.soap.faultReasonHeader" />
+				<property name="faultDetailHeader" value="oen.comservice.listener.response.substatuses.soap.faultDetailHeader" />				
+				<property name="exceptionDescriptionHeader" value="oen.comservice.listener.response.substatuses.exceptionDescriptionHeader" />
+				<property name="exchange" value="true" />
+			</stepProperties>
+		</step>
+		<step name="failMessage" type="FailMessage" />
+	</steps>
+
+	<comChannel type="ImmunizationHistoryQueryOutboundHub">
+		<comChannelProperties>
+			<property name="maxActiveMessages" value="5" />
+			<property name="maxWaitingMessages" value="2" />
+		</comChannelProperties>
+		<router type="Broadcast" />
+		<sourceEndpoints>
+			<endpoint type="Source" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="true" />
+					<!-- This should be a larger value than the Destination endpoint acknowledgmentTimeout -->
+					<property name="acknowledgmentTimeout" value="100000" />
+				</endpointProperties>
+				<connectionAdapter type="ComServiceListener">
+					<connectionProperties>
+						<property name="serviceClass" value="HL7V2" />
+						<property name="serviceType" value="REQUEST_IMMUNIZATION_HISTORY" />
+						<!-- Defined in com channel
+						<property name="serviceSubType" value="" />
+						-->
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="ComService">
+					<protocolProperties>
+						<property name="charset" value="UTF-8" />
+						<property name="applicationProtocolName" value="Hub" />
+						<property name="applicationProtocolVersion" value="a" />
+					</protocolProperties>
+				</protocol>
+			</endpoint>
+		</sourceEndpoints>
+		<destinationEndpoints>
+			<!-- HTTP SOAP -->
+			<endpoint type="Destination" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="true" />
+					<!-- This should be a larger value than the WebserviceClient receiveTimeout -->
+					<property name="acknowledgmentTimeout" value="99000" />
+				</endpointProperties>
+				<connectionAdapter type="WebserviceClient">
+					<connectionProperties>
+						<property name="namespace" value="urn:com:cerner:hub" />
+						<property name="serviceName" value="ClinicalHub_Service" />
+						<property name="portName" value="ClinicalHub_Port" />
+						<property name="verifyHost" value="false" />
+						<property name="useKeystoreAsTruststore" value="false" />
+						<property name="connectionTimeout" value="10000" />
+						<!-- This should be a larger value than the Clinical Hub 90 second connection timeout -->
+						<property name="receiveTimeout" value="95000" />
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="Soap">
+					<protocolProperties>
+						<property name="charset" value="UTF-8" />
+						<property name="applicationProtocolName" value="Hub" />
+						<property name="applicationProtocolVersion" value="a" />
+						<property name="wsAddressingEnabled" value="true" />
+						<property name="inboundWsSecurityActions" value="NoSecurity" />
+						<property name="defaultSoapAction" value="urn:com:cerner:hub:clinicalHubRequest" />
+					</protocolProperties>
+				</protocol>
+				<subscriptions>
+
+					<subscription event="MessageSentEvent">
+						<steps>							
+							<step type="ReceiveAck" />
+						</steps>
+					</subscription>
+
+					<!-- Acknowledgment Processing -->
+					<subscription event="AckReceivedEvent" broadcast="true">
+						<subscriptionProperties>
+							<property name="disposition" value="success" />
+							<property name="soapAction" value="urn:com:cerner:hub:clinicalHubResponse" />
+						</subscriptionProperties>
+						<steps>
+							<!-- Unescape payload, and unwrap content by removing the payload tag. Make sure the unescaping is called before the unwrapping, just in case the the CDDATA less than sign was escaped incorrectly. -->
+							<stepRef name="unescapePayload" />
+							<stepRef name="unwrapPayload" />
+							<!-- Write response to SI_MESSAGE_LOG, and update si_xdoc_query_person_reltn.ack_si_message_log_id -->
+							<step type="Audit" />
+							<step type="UpdateXdocQueryStatus" />							
+							<step type="RelayAck" />
+							<step type="ConfirmAck" />
+							<stepRef name="queryAuditEventSuccess" />
+						</steps>
+					</subscription>
+					<subscription event="NackReceivedException" broadcast="true">
+						<subscriptionProperties>
+							<property name="disposition" value="failure" />
+							<property name="soapAction" value="urn:com:cerner:hub:clinicalHubResponse" />
+						</subscriptionProperties>
+						<steps>
+							<!-- Unescape payload, and unwrap content by removing the payload tag. Make sure the unescaping is called before the unwrapping, just in case the the CDDATA less than sign was escaped incorrectly. -->
+							<stepRef name="unescapePayload" />
+							<stepRef name="unwrapPayload" />
+							<!-- Write response to SI_MESSAGE_LOG, and update si_xdoc_query_person_reltn.ack_si_message_log_id -->
+							<step type="Audit" />
+							<step type="UpdateXdocQueryStatus" />							
+							<step type="RelayAck" />
+							<step type="ConfirmAck" />
+							<step type="FailMessage" />
+							<stepRef name="logError" />
+							<stepRef name="queryAuditEventFailure" />
+						</steps>
+					</subscription>
+
+					<!-- SOAP Fault Exceptions -->
+					<subscription event="SoapFaultReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="0" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>
+					</subscription>
+					<subscription event="SoapFaultReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="1" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>
+					</subscription>
+					<subscription event="SoapFaultReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="2" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>
+					</subscription>
+					<subscription event="SoapFaultReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="3" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>
+					</subscription>
+
+					<!-- Read Exceptions -->
+					<subscription event="ReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="0" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>
+					</subscription>
+					<subscription event="ReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="1" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>
+					</subscription>
+					<subscription event="ReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="2" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>
+					</subscription>
+					<subscription event="ReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="3" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>
+					</subscription>
+
+					<!-- Receive Acknowledgment Exceptions -->
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="0" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<stepRef name="mapSoapFault" />
+							<stepRef name="failMessage" />
+							<stepRef name="queryAuditEventFailure" />
+						</steps>
+					</subscription>
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="1" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<stepRef name="mapSoapFault" />
+							<stepRef name="failMessage" />
+							<stepRef name="queryAuditEventFailure" />
+						</steps>
+					</subscription>
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="2" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<stepRef name="mapSoapFault" />
+							<stepRef name="failMessage" />
+							<stepRef name="queryAuditEventFailure" />
+						</steps>
+					</subscription>
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="3" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<stepRef name="mapSoapFault" />
+							<stepRef name="failMessage" />
+							<stepRef name="queryAuditEventFailure" />
+						</steps>
+					</subscription>
+
+				</subscriptions>
+			</endpoint>
+		</destinationEndpoints>
+		<subscriptions>
+			<subscription event="MessageFlowEvent" broadcast="true">
+				<steps>
+					<stepRef name="beginFlowTx" />
+					<stepRef name="mapUriVars" />
+					<!-- Write response to SI_MESSAGE_LOG, and update si_xdoc_query_person_reltn.si_message_log_id -->
+					<step type="Audit" />
+					<step type="UpdateXdocQueryStatus" />
+					<!-- Escape payload, and wrap content with payload tag, and convert to SAX source. -->
+					<step type="XmlEscape">
+						<stepProperties>
+							<property name="escapeXml" value="false" />
+							<property name="escapeNewlines" value="true" />
+						</stepProperties>
+					</step>
+					<step type="XmlPayloadWrap">
+						<stepProperties>
+							<property name="elementName" value="payload" />
+							<property name="namespace" value="urn:com:cerner:hub" />
+							<property name="useCDATA" value="true" />
+						</stepProperties>
+					</step>
+					<step type="DistributionAccessAudit">
+						<stepProperties>
+							<property name="eventName" value="Immunization Record" />
+							<property name="eventType" value="Query" />
+						</stepProperties>
+					</step>
+					<step type="Route" />
+					<stepRef name="commitFlowTx" />
+				</steps>
+			</subscription>
+		</subscriptions>
+	</comChannel>
+
+</template>

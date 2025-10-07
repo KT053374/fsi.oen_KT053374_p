@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <artifactId>template-millennium</artifactId>
+        <groupId>com.cerner.fsi.oen.plugin</groupId>
+        <version>3.8-SNAPSHOT</version>
+    </parent>
+    <packaging>jar</packaging>
+    <artifactId>oen-plugin-template-cmop</artifactId>
+    <name>oen-plugin-template-cmop</name>
+    <inceptionYear>2019</inceptionYear>
+    <description>Open Engine</description>
+    <url>http://repo.release.cerner.corp/main/site/com.cerner.fsi.oen/${project.artifactId}/${project.version}/</url>
+    <organization>
+        <name>System Integration</name>
+        <url>http://vmfsidev1/fsi_wiki</url>
+    </organization>
+    <ciManagement>
+        <url>https://jenkins.cerner.com/fsi/</url>
+        <system>Jenkins</system>
+    </ciManagement>
+    <developers>
+        <developer>
+            <name>Pushkar Kumar Kanikicherla</name>
+            <id>pk052033</id>
+            <email>pushkarkumar.kanikicherla@cerner.com</email>
+            <organization>System Integration</organization>
+            <roles>
+                <role>owner</role>
+            </roles>
+            <organizationUrl>http://ipvmfsidev1/fsi_wiki</organizationUrl>
+        </developer>
+    </developers>
+    <properties>
+        <doclint>none</doclint>
+    </properties>
+    <dependencies>
+
+        <!-- OpenEngine -->
+        <dependency>
+            <groupId>com.cerner.fsi.oen.plugin</groupId>
+            <artifactId>oen-plugin-connection-http</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen.plugin</groupId>
+            <artifactId>oen-plugin-connection-comservice</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen.plugin</groupId>
+            <artifactId>oen-plugin-step-audit</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen.plugin</groupId>
+            <artifactId>oen-plugin-step-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen.plugin</groupId>
+            <artifactId>oen-plugin-step-millennium-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-comservice</artifactId>
+        </dependency>
+    </dependencies>
+</project>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+	<!-- Open Engine Setup -->
+	<import resource="classpath:spring/oen-common-test.xml" />
+	<import resource="classpath:spring/oen-dao-test.xml" />
+	<import resource="classpath:spring/oen-osgi-compat-test.xml" />
+
+	<!-- JMX Client Connectors -->
+	<bean id="controllerConnector"
+		class="org.springframework.jmx.support.MBeanServerConnectionFactoryBean">
+		<property name="serviceUrl" value="${oen.test.jmx.controller.service_url}" />
+		<property name="connectOnStartup" value="false" />
+	</bean>
+	<bean id="comserverConnector"
+		class="org.springframework.jmx.support.MBeanServerConnectionFactoryBean">
+		<property name="serviceUrl" value="${oen.test.jmx.comserver.service_url}" />
+		<property name="connectOnStartup" value="false" />
+	</bean>
+
+	<!-- Controller MBeans -->
+
+	<bean id="oenControllerMBean" class="org.springframework.jmx.access.MBeanProxyFactoryBean">
+		<property name="objectName" value="oen:name=OenController" />
+		<property name="proxyInterface"
+			value="com.cerner.fsi.oen.controller.jmx.OenControllerMBean" />
+		<property name="connectOnStartup" value="false" />
+		<property name="server" ref="controllerConnector" />
+	</bean>
+
+	<bean id="comserverMBean" class="org.springframework.jmx.access.MBeanProxyFactoryBean">
+		<property name="objectName"
+			value="oen:name=${oen.test.context_name},type=Comserver" />
+		<property name="proxyInterface"
+			value="com.cerner.fsi.oen.comserver.jmx.ComserverMBean" />
+		<property name="connectOnStartup" value="false" />
+		<property name="server" ref="controllerConnector" />
+	</bean>
+
+</beans>

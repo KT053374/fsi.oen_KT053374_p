@@ -1,0 +1,76 @@
+Architecture code base
+
+tests folder is defunct (can delete)
+- move the HAAD tests
+- XDS tests if still there are defunct
+
+modules/core
+  Core Jars of Java OE
+  Run independently (and run ind. of Millennium)
+
+Every Jar is an OSGi bundle
+  (every bundle is an isolated classpath / plugin like a WAR/EAR)
+  Websphere and Liberty use OSGi under the hood to implement WAR
+
+Java OE built on low-level osgi framework
+  Spring DM
+  Eclipse Equinox
+  -> Spring Tcat
+   - equivalent to Apache Karaf
+
+Openlink Flow (Java OE in Alva) uses Karaf, old Java OE uses Equinox directly
+
+
+modules (most of the business logic of Java OE)
+  - core (builds the main entry Pojo - OenComserver (core/base components of an integration engine)
+  - extension ("frills")
+    - oen-facade should be deleted
+
+
+millennium-specific code always nested in a "millennium" folder
+
+plugins
+  - contains actual code extension modules/impls for connections and common steps and templates etc.
+
+modules/scripts
+  - intended place for "wild/in-the-field" copies of scripts
+  - if find scripts "lying around" put them here for reference
+
+modules/resources
+  - poms and osgi profile
+
+[note to self: add README descriptions to projects]
+
+dependency graph of projects
+
+
+
+
+oen-model project
+- uses only low-level utilitarian oen deps
+- oen-subscription
+  - property or key-value pair matching service registry
+  - events are matched against these subscriptions with varying wildcards
+  - big hashmap that matches event keys then does additional logic matching to ensure the right subscription from the hash bucket is matched
+  - (more explanation of how works in wiki)
+- oen-work
+  - work pools - high level abstraction of thread pooling in an app server
+    - "washer/dryer"
+    - examples in OEN:
+      - connect
+      - process
+      - ack
+      - recover
+    - thread is named <work pool name>-<thread #>
+    - what you'll see in logs: e.g. process-1 or MyComchannelName-1
+    - create arbitrary work pools in templates
+
+Model:
+Comchannels and Endpoints
+Enterprise Integration Patterns
+
+
+
+Cover next:
+  Property template
+  

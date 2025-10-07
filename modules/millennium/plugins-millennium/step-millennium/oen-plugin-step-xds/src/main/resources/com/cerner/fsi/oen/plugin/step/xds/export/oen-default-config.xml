@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<defaultSubscriptions xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="schema/oen-config-default-subscriptions.xsd">
+
+	<workPools>
+		<workPool name="xdsquery" />
+		<workPool name="xdsdocument" />
+	</workPools>
+
+	<steps>
+
+		<!-- EBXML Acknowledgment Processing -->
+
+		<!-- Validate the ack has a valid status. -->
+		<step name="validateEbXmlStatus" type="EbXmlValidateAck">
+			<stepProperties>
+				<property name="statuses"
+					value="urn:oasis:names:tc:ebxml-regrep:ResponseStatusType:Failure,
+					urn:oasis:names:tc:ebxml-regrep:ResponseStatusType:Success,
+					urn:ihe:iti:2007:ResponseStatusType:PartialSuccess" />
+			</stepProperties>
+		</step>
+
+		<!-- Disposition the ack a success if the status is success. -->
+		<step name="checkEbXmlAckReceivedSuccess" type="EbXmlAckReceived">
+			<stepProperties>
+				<property name="statuses"
+					value="urn:oasis:names:tc:ebxml-regrep:ResponseStatusType:Success" />
+				<property name="success" value="true" />
+				<property name="disposition" value="success" />
+			</stepProperties>
+		</step>
+
+		<!-- Disposition the ack a warning if the status is partial status or any 
+			of the following errors are encountered. -->
+		<step name="checkEbXmlAckReceivedWarning1" type="EbXmlAckReceived">
+			<stepProperties>
+				<property name="statuses"
+					value="urn:ihe:iti:2007:ResponseStatusType:PartialSuccess" />
+				<property name="success" value="true" />
+				<property name="disposition" value="warning" />
+			</stepProperties>
+		</step>
+		<step name="checkEbXmlAckReceivedWarning2" type="EbXmlAckReceived">
+			<stepProperties>
+				<property name="success" value="true" />
+				<property name="disposition" value="warning" />
+				<property name="errorCodes"
+					value="XDSExtraMetadataNotSaved,
+						PartialFolderContentNotProcessed,
+						PartialReplaceContentNotProcessed,
+						XDSTooManyResults" />
+			</stepProperties>
+		</step>
+
+		<!-- Disposition the ack a retry if the status is failure and any of the 
+			following errors are encountered. -->
+		<step name="checkEbXmlAckReceivedRetry" type="EbXmlAckReceived">
+			<stepProperties>
+				<property name="statuses"
+					value="urn:oasis:names:tc:ebxml-regrep:ResponseStatusType:Failure" />
+				<property name="success" value="false" />
+				<property name="disposition" value="retry" />
+				<property name="errorCodes"
+					value="XDSRegistryNotAvailable,
+						XDSRegistryError,
+						XDSRegistryBusy,
+						XDSRegistryOutOfResources,
+						XDSRepositoryError,
+						XDSRepositoryBusy,
+						XDSRepositoryOutOfResources" />
+			</stepProperties>
+		</step>
+
+		<!-- Disposition the ack a failure if the status is failure. -->
+		<step name="checkEbXmlAckReceivedFailure" type="EbXmlAckReceived">
+			<stepProperties>
+				<property name="statuses"
+					value="urn:oasis:names:tc:ebxml-regrep:ResponseStatusType:Failure" />
+				<property name="success" value="false" />
+				<property name="disposition" value="failure" />
+			</stepProperties>
+		</step>
+
+		<!-- Misc XDS -->
+
+		<step name="logError" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+
+		<step name="skipMessage" type="SkipMessage">
+			<stepProperties>
+				<property name="root" value="true" />
+			</stepProperties>
+		</step>
+
+		<step name="failMessage" type="FailMessage" />
+
+		<step name="xdsTransform" type="XdsTransform" />
+
+		<step name="xdsErrorLog" type="XdsErrorLog" />
+
+		<step name="xdsUpdateQueryStatus" type="XdsUpdateQueryStatus" />
+
+		<step name="clearXdsValueObject" type="ClearMessageHeaders">
+			<stepProperties>
+				<property name="headers" value="oen.xds.value_object" />
+			</stepProperties>
+		</step>
+
+		<step name="beginTransformTx" type="Transaction">
+			<stepProperties>
+				<property name="phase" value="begin" />
+				<property name="tag" value="transform" />
+			</stepProperties>
+		</step>
+		<step name="commitTransformTx" type="Transaction">
+			<stepProperties>
+				<property name="phase" value="commit" />
+				<property name="tag" value="transform" />
+			</stepProperties>
+		</step>
+		<step name="beginRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="phase" value="begin" />
+				<property name="tag" value="route" />
+			</stepProperties>
+		</step>
+		<step name="commitRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="phase" value="commit" />
+				<property name="tag" value="route" />
+			</stepProperties>
+		</step>
+		<step name="rollbackTransformTx" type="Transaction">
+			<stepProperties>
+				<property name="phase" value="rollback" />
+				<property name="tag" value="transform" />
+			</stepProperties>
+		</step>
+
+		<step name="routeToPixChannel" type="Route">
+			<stepProperties>
+				<property name="filters" value="chann { XdsPixManagerQueryOutbound }" />
+			</stepProperties>
+		</step>
+
+		<step name="audit" type="Audit" />
+
+		<step name="closeComChannel" type="CloseComChannel" />
+
+		<step name="setAffinityDomainHeader" type="ScriptMessage">
+			<stepProperties>
+				<property name="scriptName" value="xds_set_affinity_domain_header.groovy" />
+			</stepProperties>
+		</step>
+		<step name="mapAffinityDomainUriPath" type="MapMessageHeaders">
+			<stepProperties>
+				<property name="fromHeaders" value="oen.xds.affinity_domain_oid" />
+				<property name="toHeaders" value="oen.soap.uri_path_vars.affinityDomainOID" />
+				<property name="exchange" value="true" />
+			</stepProperties>
+		</step>
+		<step name="mapSigAlias" type="MapMessageHeaders">
+			<stepProperties>
+				<property name="fromHeaders" value="oen.contributor_system_cd" />
+				<property name="toHeaders" value="oen.soap.sig_alias" />
+				<property name="castTo" value="String" />
+				<property name="exchange" value="true" />
+			</stepProperties>
+		</step>
+
+		<step name="setSourcePatientHeader" type="ScriptMessage">
+			<stepProperties>
+				<property name="scriptName" value="xds_set_source_patient_header.groovy" />
+			</stepProperties>
+		</step>
+		<step name="customScriptOut" type="ScriptMessage">
+			<stepProperties>
+				<property name="scriptGroupName" value="Out" />
+				<property name="scriptLoaderName" value="groovyDynamicFileOnly" />
+			</stepProperties>
+		</step>
+		<step name="customScriptIn" type="ScriptMessage">
+			<stepProperties>
+				<property name="scriptGroupName" value="In" />
+				<property name="scriptLoaderName" value="groovyDynamicFileOnly" />
+			</stepProperties>
+		</step>
+
+		<step name="clearProcessLevelExceptionHistory" type="ClearProcessLevelExceptionHistory" />
+	</steps>
+
+	<subscriptions>
+
+		<subscription event="MessageSubmittedEvent">
+			<subscriptionProperties>
+				<property name="messageClass" value="XDS" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="setAffinityDomainHeader" />
+				<stepRef name="mapAffinityDomainUriPath" />
+				<stepRef name="mapSigAlias" />
+			</steps>
+		</subscription>
+
+		<subscription event="AckReceivedEvent" broadcast="true">
+			<subscriptionProperties>
+				<property name="applicationProtocolName" value="XDS" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="audit" />
+
+				<stepRef name="customScriptIn" />
+
+				<stepRef name="validateEbXmlStatus" />
+				<stepRef name="checkEbXmlAckReceivedSuccess" />
+				<stepRef name="checkEbXmlAckReceivedWarning1" />
+				<stepRef name="checkEbXmlAckReceivedWarning2" />
+				<stepRef name="checkEbXmlAckReceivedRetry" />
+				<stepRef name="checkEbXmlAckReceivedFailure" />
+			</steps>
+		</subscription>
+
+		<subscription event="XdsQueryEvent" broadcast="false">
+			<subscriptionProperties>
+				<property name="processType" value="XDSPIXV3QueryRequest" />
+			</subscriptionProperties>
+			<steps>
+
+				<stepRef name="setSourcePatientHeader" />
+
+				<!-- Begin the nested route transaction that will be completed by the 
+					acknowledgment. -->
+				<stepRef name="beginRouteTx" />
+
+				<!-- The XDS value object header is not needed in the query flow and 
+					should not be routed. -->
+				<stepRef name="clearXdsValueObject" />
+
+				<!-- Initialize the status of the query; query status will be further 
+					updated in the PIX channel. -->
+				<stepRef name="xdsUpdateQueryStatus" />
+
+				<!-- Route to the PIX Manager query channel. -->
+				<stepRef name="routeToPixChannel" />
+
+			</steps>
+		</subscription>
+
+		<subscription event="XdsTransformEvent" broadcast="false">
+			<steps>
+
+				<!-- Begin the nested transform transaction. -->
+				<stepRef name="beginTransformTx" />
+
+			</steps>
+		</subscription>
+
+		<subscription event="XdsTransformCompleteEvent"
+			broadcast="false">
+			<subscriptionProperties>
+				<property name="processType" value="XDSCompositeValueObject" />
+			</subscriptionProperties>
+			<steps>
+			</steps>
+		</subscription>
+
+		<subscription event="XdsTransformCompleteEvent"
+			broadcast="false">
+			<steps>
+				<stepRef name="commitTransformTx" />
+			</steps>
+		</subscription>
+
+		<subscription event="XdsTransformContinuationEvent"
+			broadcast="false">
+			<steps>
+				<!-- Continue with transforming a composite value object. -->
+				<stepRef name="xdsTransform" />
+			</steps>
+		</subscription>
+
+		<subscription event="ClearProcessLevelExceptionHistoryEvent" 
+			broadcast="false">
+			<steps>
+				<stepRef name="clearProcessLevelExceptionHistory" />
+			</steps>
+		</subscription>
+
+		<subscription event="XdsTransformException" broadcast="false">
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="xdsErrorLog" />
+				<stepRef name="xdsUpdateQueryStatus" />
+				<stepRef name="rollbackTransformTx" />
+			</steps>
+		</subscription>
+
+		<subscription event="MalformedAckReceivedException"
+			broadcast="false">
+			<subscriptionProperties>
+				<property name="messageClass" value="XDS" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="xdsErrorLog" />
+				<stepRef name="xdsUpdateQueryStatus" />
+				<stepRef name="skipMessage" />
+				<stepRef name="failMessage" />
+			</steps>
+		</subscription>
+
+		<subscription event="GeneralMessageLevelScriptException"
+			broadcast="false">
+			<subscriptionProperties>
+				<property name="messageClass" value="XDS" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="xdsErrorLog" />
+				<stepRef name="xdsUpdateQueryStatus" />
+				<stepRef name="skipMessage" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="GeneralProcessLevelScriptException"
+			broadcast="false">
+			<subscriptionProperties>
+				<property name="messageClass" value="XDS" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="xdsErrorLog" />
+				<stepRef name="xdsUpdateQueryStatus" />
+				<stepRef name="skipMessage" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="GeneralMessageLevelException"
+			broadcast="false">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+				<property name="messageClass" value="XDS" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="xdsErrorLog" />
+				<stepRef name="xdsUpdateQueryStatus" />
+				<stepRef name="skipMessage" />
+				<stepRef name="failMessage" />
+			</steps>
+		</subscription>
+
+		<subscription event="GeneralProcessLevelException"
+			broadcast="false">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+				<property name="messageClass" value="XDS" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="xdsErrorLog" />
+				<stepRef name="xdsUpdateQueryStatus" />
+				<stepRef name="skipMessage" />
+				<stepRef name="failMessage" />
+			</steps>
+		</subscription>
+
+	</subscriptions>
+
+</defaultSubscriptions>

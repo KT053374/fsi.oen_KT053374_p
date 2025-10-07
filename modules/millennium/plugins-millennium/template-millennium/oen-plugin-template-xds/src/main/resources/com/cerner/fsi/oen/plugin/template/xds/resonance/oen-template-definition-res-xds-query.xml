@@ -1,0 +1,804 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="urn:cerner:fsi:oen" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+>
+
+	<workPools>
+		<workPool name="xdsquery" />
+	</workPools>
+
+	<steps>
+
+		<step name="logError" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+		<step name="logWarning" type="Log">
+			<stepProperties>
+				<property name="level" value="warn" />
+			</stepProperties>
+		</step>
+		<step name="logInfo" type="Log">
+			<stepProperties>
+				<property name="level" value="info" />
+			</stepProperties>
+		</step>
+
+		<step name="delay" type="Delay">
+			<stepProperties>
+				<property name="severityMultiplier" value="30" />
+				<property name="time" value="5" />
+			</stepProperties>
+		</step>
+		
+		<step name="closeComChannel" type="CloseComChannel" />
+		<step name="resendMessage" type="ResendMessage" />
+
+		<step name="confirmAck" type="ConfirmAck" />
+		<step name="cancelAck" type="CancelAck" />
+
+		<step name="beginFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+		<step name="beginRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="route" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="route" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+
+		<step name="queryAuditEventSuccess" type="AccessAudit">
+			<stepProperties>
+				<property name="eventName" value="Query" />
+				<property name="success" value="true" />
+			</stepProperties>
+		</step>
+		<step name="queryAuditEventFailure" type="AccessAudit">
+			<stepProperties>
+				<property name="eventName" value="Query" />
+				<property name="success" value="false" />
+			</stepProperties>
+		</step>
+
+		<!-- Mapping of EBXML Registry Response ObjectRef ID and Home elements 
+			to headers -->
+		<step name="mapObjectRefXdsEbxmlRegistryResponseToHeaders" type="MapXmlNodeSelectionsToHeaders">
+			<stepProperties>
+				<property name="xmlNodeSelections"
+					value="urn:oasis:names:tc:ebxml-regrep:xsd:rim:3.0:ObjectRef.id, 
+					urn:oasis:names:tc:ebxml-regrep:xsd:rim:3.0:ObjectRef.home" />
+				<property name="headers"
+					value="oen.ebxml.query.param.XDSDocumentEntryEntryUUID,
+						oen.ebxml.query.homes" />
+				<property name="exchange" value="true" />
+				<property name="overwrite" value="false" />
+			</stepProperties>
+		</step>
+
+		<!-- Mapping of EBXML Registry Response LeafClass ID and Home elements 
+			to headers -->
+		<step name="mapLeafClassXdsEbxmlRegistryResponseToHeaders" type="MapXmlNodeSelectionsToHeaders">
+			<stepProperties>
+				<property name="xmlNodeSelections"
+					value="urn:oasis:names:tc:ebxml-regrep:xsd:rim:3.0:ExtrinsicObject.id,
+					urn:oasis:names:tc:ebxml-regrep:xsd:rim:3.0:ExtrinsicObject.home" />
+				<property name="headers"
+					value="oen.ebxml.query.param.XDSDocumentEntryEntryUUID,
+						oen.ebxml.query.homes" />
+				<property name="exchange" value="true" />
+				<property name="overwrite" value="false" />
+			</stepProperties>
+		</step>
+
+		<!-- If no document entry uuids are set in the header, assume no documents 
+			were found and set the XDS interrupted header to true. -->
+		<step name="interruptIfNoDocuments" type="ScriptMessage">
+			<stepProperties>
+				<property name="eval"
+					value="oen_exchange_headers.set('oen.xds.interrupt',
+						(oen_headers.get('oen.ebxml.query.param.XDSDocumentEntryEntryUUID') == null))" />
+			</stepProperties>
+		</step>
+
+		<!-- If no PIX ID is set in the header, assume person not found and set 
+			the XDS interrupted header to true. -->
+		<step name="interruptIfNoPatientId" type="ScriptMessage">
+			<stepProperties>
+				<property name="eval"
+					value="oen_exchange_headers.set('oen.xds.interrupt',
+						(oen_headers.get('oen.ebxml.query.param.XDSDocumentEntryPatientId') == null))" />
+			</stepProperties>
+		</step>
+
+
+		<step name="customScriptOut" type="ScriptMessage">
+			<stepProperties>
+				<property name="scriptGroupName" value="Out" />
+				<property name="scriptLoaderName" value="groovyDynamicFileOnly" />
+			</stepProperties>
+		</step>
+
+	</steps>
+
+	<comChannel type="XdsQueryOutbound">
+		<comChannelProperties>
+			<property name="maxActiveMessages" value="5" />
+			<property name="maxWaitingMessages" value="2" />
+		</comChannelProperties>
+		<router type="Broadcast" />
+		<sourceEndpoints>
+			<endpoint type="Source" min="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="false" />
+				</endpointProperties>
+				<connectionAdapter type="ComChannelListener" />
+				<protocol type="ComChannel">
+					<protocolProperties>
+						<property name="charset" value="null" />
+						<property name="applicationProtocolName" value="XDS" />
+						<property name="applicationProtocolVersion" value="b" />
+					</protocolProperties>
+				</protocol>
+			</endpoint>
+		</sourceEndpoints>
+		<destinationEndpoints>
+
+			<!-- XDS Registry -->
+			<endpoint type="Destination" min="1">
+				<connectionAdapter type="WebserviceClient">
+					<connectionProperties>
+						<property name="namespace" value="urn:ihe:iti:xds-b:2007" />
+						<property name="serviceName" value="InitiatingGatewayQuery_Service" />
+						<property name="portName" value="InitiatingGatewayQuery_Port_Soap12" />
+						<property name="sslEnabled" value="true" />
+						<property name="verifyHost" value="false" />
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="Xds">
+					<protocolProperties>
+						<property name="mtomEnabled" value="false" />
+						<property name="wsSecurityEnabled" value="true" />
+						<property name="signKeyIdentifier" value="DirectReference" />
+						<property name="outboundWsSecurityActions" value="Timestamp,Signature" />
+						<property name="inboundWsSecurityActions" value="Timestamp,Signature" />
+						<property name="signatureParts"
+							value="{Element}{http://www.w3.org/2005/08/addressing}Action" />
+						<property name="useSingleCertificate" value="true" />
+						<property name="loadDefaultTrust" value="false" />
+						<property name="signKeyAlias" />
+					</protocolProperties>
+				</protocol>
+				<subscriptions>
+
+					<subscription event="MessageSentEvent">
+						<steps>
+							<step type="Audit" />
+
+							<!-- Update the query status with the audit message log id. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<step type="ReceiveAck" />
+						</steps>
+					</subscription>
+
+					<!-- Acknowledgment Processing -->
+
+					<!-- Query Response : ObjectRef (referencesOnly is true) -->
+
+					<!-- Success : ObjectRef response -->
+					<subscription event="EbXmlAckReceivedEvent" broadcast="false">
+						<subscriptionProperties>
+							<property name="applicationProtocolName" value="XDS" />
+							<property name="disposition" value="success" />
+							<property name="soapAction" value="urn:ihe:iti:2007:RegistryStoredQuery" />
+							<property name="returnType" value="ObjectRef" />
+						</subscriptionProperties>
+						<steps>
+
+							<!-- Update the query status with the response code. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<stepRef name="mapObjectRefXdsEbxmlRegistryResponseToHeaders" />
+							<stepRef name="interruptIfNoDocuments" />
+
+							<stepRef name="queryAuditEventSuccess" />
+							<stepRef name="confirmAck" />
+						</steps>
+					</subscription>
+
+					<!-- Warning : ObjectRef response -->
+					<subscription event="EbXmlAckReceivedEvent" broadcast="false">
+						<subscriptionProperties>
+							<property name="applicationProtocolName" value="XDS" />
+							<property name="disposition" value="warning" />
+							<property name="soapAction" value="urn:ihe:iti:2007:RegistryStoredQuery" />
+							<property name="returnType" value="ObjectRef" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logWarning" />
+							<step type="XdsErrorLog" />
+
+							<!-- Update the query status with the response code. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<stepRef name="mapObjectRefXdsEbxmlRegistryResponseToHeaders" />
+							<stepRef name="interruptIfNoDocuments" />
+
+							<stepRef name="queryAuditEventSuccess" />
+							<stepRef name="confirmAck" />
+						</steps>
+					</subscription>
+
+					<!-- Query Response : LeafClass (referencesOnly is false) -->
+
+					<!-- Success : LeafClass response -->
+					<subscription event="EbXmlAckReceivedEvent" broadcast="false">
+						<subscriptionProperties>
+							<property name="applicationProtocolName" value="XDS" />
+							<property name="disposition" value="success" />
+							<property name="soapAction" value="urn:ihe:iti:2007:RegistryStoredQuery" />
+							<property name="returnType" value="LeafClass" />
+						</subscriptionProperties>
+						<steps>
+
+							<!-- Update the query status with the response code. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<stepRef name="mapLeafClassXdsEbxmlRegistryResponseToHeaders" />
+							<stepRef name="interruptIfNoDocuments" />
+
+							<!-- Emits one XdsMetadataTranslatedEvent per XDS document entry. -->
+							<step type="XdsTranslateMetadata" />
+
+							<stepRef name="queryAuditEventSuccess" />
+							<stepRef name="confirmAck" />
+						</steps>
+					</subscription>
+
+					<!-- Warning : LeafClass response -->
+					<subscription event="EbXmlAckReceivedEvent" broadcast="false">
+						<subscriptionProperties>
+							<property name="applicationProtocolName" value="XDS" />
+							<property name="disposition" value="warning" />
+							<property name="soapAction" value="urn:ihe:iti:2007:RegistryStoredQuery" />
+							<property name="returnType" value="LeafClass" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logWarning" />
+							<step type="XdsErrorLog" />
+
+							<!-- Update the query status with the response code. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<stepRef name="mapLeafClassXdsEbxmlRegistryResponseToHeaders" />
+							<stepRef name="interruptIfNoDocuments" />
+
+							<!-- Emits one XdsMetadataTranslatedEvent per XDS document entry. -->
+							<step type="XdsTranslateMetadata" />
+
+							<stepRef name="queryAuditEventSuccess" />
+							<stepRef name="confirmAck" />
+						</steps>
+					</subscription>
+
+					<!-- No Retry -->
+					<subscription event="EbXmlNackReceivedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="applicationProtocolName" value="XDS" />
+							<property name="severityLevel" value="0" />
+							<property name="tryCount" value="1" />
+							<property name="disposition" value="retry" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+
+							<stepRef name="interruptIfNoDocuments" />
+
+							<!-- Update the query status with the response code. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<stepRef name="queryAuditEventFailure" />
+							<stepRef name="confirmAck" />
+						</steps>
+					</subscription>
+
+					<!-- Failure -->
+					<subscription event="EbXmlNackReceivedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="applicationProtocolName" value="XDS" />
+							<property name="disposition" value="failure" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+
+							<stepRef name="interruptIfNoDocuments" />
+
+							<!-- Update the query status with the response code. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<stepRef name="queryAuditEventFailure" />
+							<stepRef name="confirmAck" />
+						</steps>
+					</subscription>
+
+					<!-- Emitted multiple times per translated XDS DocumentEntry. -->
+					<subscription event="XdsMetadataTranslatedEvent"
+						broadcast="false">
+						<steps>
+							<step type="XdsValidateMetadata" />
+							<step type="XdsStoreMetadata" />
+						</steps>
+					</subscription>
+
+					<!-- Emitted once for a RegistryObjectList translation problem. -->
+					<subscription event="XdsTranslateMetadataException"
+						broadcast="false">
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+							<step type="XdsUpdateQueryStatus" />
+						</steps>
+					</subscription>
+
+					<!-- Emitted multiple times per problem with an XDS DocumentEntry. -->
+					<subscription event="XdsMetadataException" broadcast="false">
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+							<step type="XdsUpdateQueryStatus" />
+						</steps>
+					</subscription>
+
+					<!-- Handles invalid metadata error events that are not explicitly needed 
+						to fail -->
+					<subscription event="XdsIncompleteMetadataTranslatedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="tryCount" value="999" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logWarning" />
+							<step type="XdsErrorLog" />
+							<step type="XdsUpdateQueryStatus" />
+						</steps>
+					</subscription>
+
+					<subscription event="XdsIncompleteMetadataTranslatedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="tryCount" value="999" />
+							<property name="metadataFieldType" value="formatCode" />
+							<property name="metadataFieldSubtype" value="codeDisplayName" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logWarning" />
+							<step type="XdsErrorLog" />
+							<step type="XdsUpdateQueryStatus" />
+						</steps>
+					</subscription>
+
+					<subscription event="XdsIncompleteMetadataTranslatedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="tryCount" value="999" />
+							<property name="metadataFieldType" value="typeCode" />
+							<property name="metadataFieldSubtype" value="externalCode" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logWarning" />
+							<step type="XdsErrorLog" />
+							<step type="XdsUpdateQueryStatus" />
+						</steps>
+					</subscription>
+
+					<!-- patientId -->
+					<subscription event="XdsIncompleteMetadataTranslatedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="tryCount" value="999" />
+							<property name="metadataFieldType" value="patientId" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logWarning" />
+							<step type="XdsErrorLog" />
+							<step type="XdsUpdateQueryStatus" />
+						</steps>
+					</subscription>
+
+					<!-- sourcePatientId -->
+					<subscription event="XdsIncompleteMetadataTranslatedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="tryCount" value="999" />
+							<property name="metadataFieldType" value="sourcePatientId" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logWarning" />
+							<step type="XdsErrorLog" />
+							<step type="XdsUpdateQueryStatus" />
+						</steps>
+					</subscription>
+
+					<!-- Errors on XdsIncompleteMetadataTranslatedException -->
+
+					<!-- Formatcode error subscription -->
+					<subscription event="XdsIncompleteMetadataTranslatedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="tryCount" value="999" />
+							<property name="metadataFieldType" value="formatCode" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+							<step type="XdsInvalidateMetadata" />
+							<step type="XdsUpdateQueryStatus" />
+						</steps>
+					</subscription>
+
+					<!-- typeCode error subscription -->
+					<subscription event="XdsIncompleteMetadataTranslatedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="tryCount" value="999" />
+							<property name="metadataFieldType" value="typeCode" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+							<step type="XdsInvalidateMetadata" />
+							<step type="XdsUpdateQueryStatus" />
+						</steps>
+					</subscription>
+
+					<!-- Creationtime error -->
+					<subscription event="XdsIncompleteMetadataTranslatedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="tryCount" value="999" />
+							<property name="metadataFieldType" value="creationTime" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+							<step type="XdsInvalidateMetadata" />
+							<step type="XdsUpdateQueryStatus" />
+						</steps>
+					</subscription>
+
+					<!-- EntryUUID -->
+					<subscription event="XdsIncompleteMetadataTranslatedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="tryCount" value="999" />
+							<property name="metadataFieldType" value="entryUUID" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+							<step type="XdsInvalidateMetadata" />
+							<step type="XdsUpdateQueryStatus" />
+						</steps>
+					</subscription>
+
+					<!-- MIMEType -->
+					<subscription event="XdsIncompleteMetadataTranslatedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="tryCount" value="999" />
+							<property name="metadataFieldType" value="mimeType" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+							<step type="XdsInvalidateMetadata" />
+							<step type="XdsUpdateQueryStatus" />
+						</steps>
+					</subscription>
+
+					<!-- objectType -->
+					<subscription event="XdsIncompleteMetadataTranslatedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="tryCount" value="999" />
+							<property name="metadataFieldType" value="objectType" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+							<step type="XdsInvalidateMetadata" />
+							<step type="XdsUpdateQueryStatus" />
+						</steps>
+					</subscription>
+
+					<!-- uniqueId -->
+					<subscription event="XdsIncompleteMetadataTranslatedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="tryCount" value="999" />
+							<property name="metadataFieldType" value="uniqueId" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+							<step type="XdsInvalidateMetadata" />
+							<step type="XdsUpdateQueryStatus" />
+						</steps>
+					</subscription>
+
+					<!-- Retry for Network level errors -->
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="0" />
+							<property name="tryCount" value="2" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+
+							<stepRef name="interruptIfNoDocuments" />
+
+							<stepRef name="cancelAck" />
+							<stepRef name="delay" />
+							<stepRef name="resendMessage" />
+						</steps>
+					</subscription>
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="1" />
+							<property name="tryCount" value="2" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+
+							<stepRef name="interruptIfNoDocuments" />
+
+							<stepRef name="cancelAck" />
+							<stepRef name="delay" />
+							<stepRef name="resendMessage" />
+						</steps>
+					</subscription>
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="2" />
+							<property name="tryCount" value="2" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+
+							<stepRef name="interruptIfNoDocuments" />
+
+							<stepRef name="cancelAck" />
+							<stepRef name="delay" />
+							<stepRef name="resendMessage" />
+						</steps>
+					</subscription>
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="3" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+
+							<stepRef name="interruptIfNoDocuments" />
+
+							<!-- Update the query status with the response code. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<stepRef name="queryAuditEventFailure" />
+							<stepRef name="confirmAck" />
+
+						</steps>
+					</subscription>
+
+				</subscriptions>
+			</endpoint>
+
+			<!-- XdsRetrieveOutbound Channel -->
+			<endpoint type="Destination" min="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="false" />
+				</endpointProperties>
+				<connectionAdapter type="ComChannelContributor">
+					<connectionProperties>
+						<property name="channelType" value="XdsRetrieveOutbound" />
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="ComChannel">
+					<protocolProperties>
+						<property name="charset" value="null" />
+					</protocolProperties>
+				</protocol>
+				<subscriptions>
+					<!-- <subscription event="MessageSentEvent">
+						<steps>-->
+							<!-- Update the retrieval status with the queue id. -->
+							<!-- <step type="XdsUpdateDocumentRetrievalStatus" />
+						</steps>
+					</subscription>	-->
+				</subscriptions>
+			</endpoint>
+
+			<!-- PIX Manager ComChannel -->
+			<endpoint type="Destination" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="true" />
+				</endpointProperties>
+				<connectionAdapter type="ComChannelContributor">
+					<connectionProperties>
+						<property name="channelType" value="XdsPixManagerQueryOutbound" />
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="ComChannel">
+					<protocolProperties>
+						<property name="charset" value="null" />
+					</protocolProperties>
+				</protocol>
+
+				<subscriptions>
+
+					<subscription event="AckReceivedEvent" broadcast="true">
+						<steps>
+							<step type="ScriptMessage">
+								<stepProperties>
+									<property name="scriptName" value="xds_pix_query_response.groovy" />
+								</stepProperties>
+							</step>
+							<step type="MapMessageHeaders">
+								<stepProperties>
+									<property name="fromHeaders"
+										value="oen.xds.pix.response.patient_identifier.hl7v2_cx" />
+									<property name="toHeaders"
+										value="oen.ebxml.query.param.XDSDocumentEntryPatientId" />
+									<property name="exchange" value="true" />
+								</stepProperties>
+							</step>
+
+							<stepRef name="interruptIfNoPatientId" />
+
+							<stepRef name="confirmAck" />
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+
+                    <subscription event="ReceiveAckException">
+                        <subscriptionProperties>
+                            <property name="severityLevel" value="1" />
+                            <property name="tryCount" value="1" />
+                        </subscriptionProperties>
+                        <steps>
+                            <stepRef name="logError"/>
+                            <step type="XdsErrorLog"/>
+
+                            <stepRef name="interruptIfNoPatientId"/>
+                            <stepRef name="queryAuditEventFailure"/>
+                            <!-- Update the query status with the response code. -->
+                            <step type="XdsUpdateQueryStatus"/>
+                            <stepRef name="confirmAck"/>
+                            <stepRef name="commitRouteTx"/>
+                        </steps>
+                    </subscription>
+
+				</subscriptions>
+			</endpoint>
+
+		</destinationEndpoints>
+		<subscriptions>
+
+			<subscription event="MessageFlowEvent" broadcast="true">
+				<steps>
+
+					<stepRef name="beginFlowTx" />
+
+					<step type="XdsTransform" />
+
+					<!-- Finalize the parent query status. -->
+					<step type="XdsUpdateQueryStatus" />
+
+					<stepRef name="commitFlowTx" />
+				</steps>
+			</subscription>
+
+			<subscription event="XdsQueryEvent" broadcast="false">
+				<subscriptionProperties>
+					<property name="processType" value="XDSRegistryQuery" />
+				</subscriptionProperties>
+				<steps>
+
+					<stepRef name="beginRouteTx" />
+
+					<!-- Init the query status. -->
+					<step type="XdsUpdateQueryStatus" />
+
+					<!-- Build the registry EBXML query. -->
+					<step type="EbXmlBuildAdHocQuery" workPool="xdsquery" />
+
+					<stepRef name="customScriptOut" />
+
+					<!-- Audit the query after the EBXML is built. -->
+					<step type="XdsAudit" />
+
+					<!-- Route the query to the XDS registry or gateway. -->
+					<step type="Route">
+						<stepProperties>
+							<property name="filters" value="conn { WebserviceClient }" />
+						</stepProperties>
+					</step>
+					
+					<stepRef name="commitRouteTx" />
+
+				</steps>
+			</subscription>
+
+			<subscription event="XdsProcessEvent" broadcast="false">
+				<subscriptionProperties>
+					<property name="processType" value="XDSRetrieveDocumentSet" />
+				</subscriptionProperties>
+				<steps>
+
+					<stepRef name="beginRouteTx" />
+
+					<!-- Prepare the retrieve message with the retrieved document entries. -->
+					<step type="XdsPrepareDocumentRetrieve" />
+
+					<stepRef name="commitRouteTx" />
+
+				</steps>
+			</subscription>
+
+			<subscription event="XdsDocumentRetrieveReadyEvent"
+				broadcast="false">
+				<steps>
+
+					<!-- Don't route the value object or retrieve document entries message 
+						headers. -->
+					<step type="ClearMessageHeaders">
+						<stepProperties>
+							<property name="headers" value="oen.xds.value_object" />
+						</stepProperties>
+					</step>
+					<step type="ClearMessageHeaders">
+						<stepProperties>
+							<property name="headers" value="oen.xds.retrieved_document_entries" />
+							<property name="exchange" value="true" />
+						</stepProperties>
+					</step>
+
+					<!-- Route to the retrieve channels which will in turn route to the 
+						repositories. -->
+					<step type="Route">
+						<stepProperties>
+							<property name="filters" value="chann { XdsRetrieveOutbound }" />
+						</stepProperties>
+					</step>
+
+				</steps>
+			</subscription>
+
+		</subscriptions>
+	</comChannel>
+
+</template>

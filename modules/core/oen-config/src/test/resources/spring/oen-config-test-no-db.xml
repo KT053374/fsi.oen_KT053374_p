@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:osgi="http://www.springframework.org/schema/osgi"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd
+		http://www.springframework.org/schema/osgi http://www.springframework.org/schema/osgi/spring-osgi.xsd">
+
+	<bean id="testConfigPropertyPlaceholder"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="location" value="classpath:/oen-setup-test-config.properties" />
+		<property name="ignoreUnresolvablePlaceholders" value="true" />
+	</bean>
+
+	<import resource="oen-common-test.xml" />
+	<import resource="oen-model-test.xml" />
+	<import resource="classpath:/META-INF/spring/oen-config.xml" />
+
+	<bean id="configMigrator" parent="baseConfigMigrator">
+		<property name="migrationEnabled" value="false" />
+	</bean>
+
+	<bean id="oenContextLookup"
+		class="com.cerner.fsi.oen.model.context.spring.SpringOenContextLookup">
+		<property name="oenContextReferences" ref="oenContextReferences" />
+	</bean>
+
+	<util:set id="oenContextReferences">
+		<bean class="com.cerner.fsi.oen.model.context.OenContextReferenceImpl">
+			<constructor-arg ref="testContext" />
+		</bean>
+	</util:set>
+	
+	<bean id="oenContextTestHelperSpringInitializer"
+		class="com.cerner.fsi.oen.model.context.OenContextTestHelperSpringInitializer">
+		<property name="springOenContextLookup" ref="oenContextLookup" />
+	</bean>
+
+	<!-- Config APIs with no DAOs and data access disabled -->
+
+	<bean id="oenContextConfig" parent="baseConfig"
+		class="com.cerner.fsi.oen.config.context.OenContextConfigImpl">
+		<property name="dataAccessEnabled" value="false" />
+		<property name="oenContextLookup" ref="oenContextLookup" />
+		<property name="oenDefaultConfig" ref="oenDefaultConfig" />
+		<property name="oenDefaultLaunchParameters" ref="oenDefaultLaunchParameters" />
+	</bean>
+
+	<bean id="comChannelConfig" parent="baseContextualConfig"
+		class="com.cerner.fsi.oen.config.comchannel.ComChannelConfigImpl">
+		<property name="dataAccessEnabled" value="false" />
+		<property name="endpointConfig" ref="endpointConfig" />
+		<property name="subscriptionBuilder" ref="subscriptionBuilder" />
+	</bean>
+
+	<bean id="endpointConfig" parent="baseContextualConfig"
+		class="com.cerner.fsi.oen.config.endpoint.EndpointConfigImpl">
+		<property name="dataAccessEnabled" value="false" />
+		<property name="subscriptionBuilder" ref="subscriptionBuilder" />
+	</bean>
+
+	<bean id="stepConfig" parent="baseConfig"
+		class="com.cerner.fsi.oen.config.step.StepConfigImpl">
+		<property name="dataAccessEnabled" value="false" />
+	</bean>
+
+	<bean id="workPoolConfig" parent="baseContextualConfig"
+		class="com.cerner.fsi.oen.config.workpool.WorkPoolConfigImpl">
+		<property name="dataAccessEnabled" value="false" />
+	</bean>
+
+</beans>

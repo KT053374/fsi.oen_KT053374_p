@@ -1,0 +1,65 @@
+
+struct Request
+{
+ string tablename;
+ double trigger_id; 
+ double queue_id; 
+ double listener_id; 
+ string create_dt_tm;
+ string process_start_dt_tm;
+ string process_stop_dt_tm;
+ string schedule_dt_tm;
+ long priority;
+ short active_ind;
+ long number_of_retries;
+ string last_retry_dt_tm;
+ short process_status_flag;
+ string trigger_status_text;
+ double completion_sequence_id;
+ short L_R_process_status_flag;
+ string L_R_trigger_status_text;
+ short debug_ind;
+ short verbosity_flag;
+ double UPDT_ID;
+ long UPDT_TASK;
+ long UPDT_CNT;
+ double UPDT_APPLCTX;
+
+}
+
+struct SUBEVENT
+{
+      string(25)OperationName;
+      string(1) OperationStatus ;
+      string(25)TargetObjectName; 
+      string TargetObjectValue;
+}
+
+struct STATUS_DATA
+{
+	string status;
+	list(SUBEVENT) subeventstatus;
+}
+
+struct Reply
+{
+	double trigger_id;
+	STATUS_DATA status_data;
+	
+}
+
+/* CCG Definitions */
+
+defmsg Req1215355
+  name = "cqm_ins_trigger"
+  id = 1215355
+  protocol = rr 
+  request = Request
+  reply = Reply;
+
+exportmsg Req1215355
+  service = "CPMScript"
+  filename = "Req1215355";
+  
+defindex I_1215355
+	structs = Request, Reply;

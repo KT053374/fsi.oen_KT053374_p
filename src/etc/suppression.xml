@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.2.xsd">
+   <!--Will be fixed in https://jira3.cerner.com/browse/TECHCUR-6276-->
+<suppress>
+   <notes><![CDATA[
+   file name: ojdbc6-11.2.0.4.jar
+   ]]></notes>
+   <cve>CVE-2016-3609</cve>
+</suppress>
+<suppress>
+   <notes><![CDATA[
+   file name: org.eclipse.osgi-3.11.2.jar
+   ]]></notes>
+   <cve>CVE-2020-27225</cve>
+</suppress>
+<suppress>
+   <notes><![CDATA[
+   file name: org.eclipse.osgi-3.11.2.jar
+   ]]></notes>
+   <cve>CVE-2021-41033</cve>
+</suppress>
+</suppressions>

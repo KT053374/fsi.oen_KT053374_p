@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:osgi="http://www.springframework.org/schema/osgi"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd
+		http://www.springframework.org/schema/osgi http://www.springframework.org/schema/osgi/spring-osgi.xsd">
+
+	<!-- Test environment for oen-model components -->
+	<!-- oen-kernel.xml should overwrite these bean definitions when real message 
+		processing is needed in the testing -->
+
+	<!-- Import oen-common-test -->
+
+	<import resource="oen-common-test.xml" />
+
+	<!-- Import oen-plugin -->
+
+	<import resource="classpath:/META-INF/spring/oen-plugin.xml" />
+	<bean id="classMapper" class="com.cerner.fsi.oen.common.util.ClassMapper">
+		<property name="waitForMappings" value="false" />
+	</bean>
+	<alias alias="oenClassMappings" name="classMapper" />
+
+	<!-- Import oen-model -->
+
+	<import resource="classpath:/META-INF/spring/oen-model.xml" />
+
+	<!-- Register Test Plugins -->
+
+	<bean id="oenModelTestPluginExporter"
+		class="com.cerner.fsi.oen.model.export.test.OenModelTestPluginExporter"
+		init-method="export" destroy-method="unexport">
+		<property name="pluginRegistry" ref="oenPluginRegistry" />
+	</bean>
+
+	<!-- Test Context -->
+
+	<bean id="testContext"
+		class="com.cerner.fsi.oen.model.context.spring.SpringOenContext">
+		<constructor-arg value="testContext" />
+		<property name="stepManager" ref="stepManager" />
+		<property name="workManager" ref="workManager" />
+		<property name="defaultMessageProcessorFactory" ref="defaultMessageProcessorFactory" />
+		<property name="classMappings" ref="oenClassMappings" />
+	</bean>
+
+	<bean id="oenContextTestHelperSpringInitializer"
+		class="com.cerner.fsi.oen.model.context.OenContextTestHelperSpringInitializer">
+		<property name="springOenContextLookup" ref="oenContextLookup" />
+	</bean>
+
+	<bean id="oenContextLookup"
+		class="com.cerner.fsi.oen.model.context.spring.SpringOenContextLookup">
+		<property name="oenContextReferences">
+			<util:set>
+				<bean class="com.cerner.fsi.oen.model.context.OenContextReferenceImpl">
+					<constructor-arg ref="testContext" />
+				</bean>
+			</util:set>
+		</property>
+	</bean>
+
+	<!-- Core Model Objects -->
+
+	<bean id="stepManager" class="com.cerner.fsi.oen.model.step.StepManager">
+		<constructor-arg ref="testContext" />
+	</bean>
+
+	<bean id="defaultMessageProcessorFactory"
+		class="com.cerner.fsi.oen.model.message.test.NullMessageProcessorFactory">
+	</bean>
+
+	<bean id="workManager" class="com.cerner.fsi.oen.model.work.OenWorkManager">
+		<constructor-arg ref="testContext" />
+	</bean>
+
+	<!-- Event Logger -->
+
+	<bean id="oenEventLogger"
+		class="com.cerner.fsi.oen.model.event.framework.logger.SimpleOenEventLogger" />
+
+	<!-- Global Context Exports -->
+
+	<bean id="oenModelTestGlobalContextExporter"
+		class="com.cerner.fsi.oen.common.context.OenGlobalContextExporter"
+		init-method="init" destroy-method="destroy">
+		<property name="exportedObjects">
+			<util:map>
+				<entry value-ref="oenEventLogger">
+					<key>
+						<util:constant
+							static-field="com.cerner.fsi.oen.model.event.framework.logger.OenEventLogger.EVENT_LOGGER_NAME" />
+					</key>
+				</entry>
+			</util:map>
+		</property>
+	</bean>
+
+</beans>

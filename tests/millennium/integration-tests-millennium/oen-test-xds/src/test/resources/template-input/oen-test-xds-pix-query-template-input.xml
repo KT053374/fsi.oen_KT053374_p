@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateInput xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="oen-template-plugin.xsd" template="XdsPixManagerQueryOutbound">
+
+	<comChannel name="TestXdsPixManagerQueryOutbound" autostart="true">
+		<sourceEndpoints>
+			<endpoint />
+		</sourceEndpoints>
+		<destinationEndpoints>
+			<endpoint>
+				<connectionAdapter type="WebserviceClient">
+					<connectionProperties>
+						<property name="serviceName" value="PIXManager_Service" />
+						<property name="portName" value="PIXManager_Port_Soap12" />
+						<property name="endpointAddress" value="http://localhost:9090/PIXManager_Service" />
+					</connectionProperties>
+				</connectionAdapter>
+			</endpoint>
+		</destinationEndpoints>
+	</comChannel>
+
+</templateInput>

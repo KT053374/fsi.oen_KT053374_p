@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>com.cerner.fsi.oen</groupId>
+		<artifactId>core</artifactId>
+		<version>3.8-SNAPSHOT</version>
+	</parent>
+	<packaging>jar</packaging>
+	<artifactId>oen-config</artifactId>
+	<name>oen-config</name>
+	<inceptionYear>2009</inceptionYear>
+	<description>Open Engine</description>
+	<url>http://repo.release.cerner.corp/main/site/com.cerner.fsi.oen/${project.artifactId}/${project.version}/</url>
+	<organization>
+		<name>System Integration</name>
+		<url>http://vmfsidev1/fsi_wiki</url>
+	</organization>
+	<ciManagement>
+		<url>http://repo.fsi.cerner.corp:8080/hudson/</url>
+		<system>Hudson</system>
+	</ciManagement>
+	<developers>
+		<developer>
+			<name>Jesse Wyatt</name>
+			<id>jw010956</id>
+			<email>jesse.wyatt@cerner.com</email>
+			<organization>System Integration</organization>
+			<roles>
+				<role>owner</role>
+			</roles>
+			<organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+		</developer>
+		<developer>
+			<name>Tod Ryal</name>
+			<id>tr2292</id>
+			<email>tryal@cerner.com</email>
+			<organization>System Integration</organization>
+			<roles>
+				<role>architect</role>
+			</roles>
+			<organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+		</developer>
+		<developer>
+			<name>Steve Schultes</name>
+			<id>ss6485</id>
+			<email>sschultes@cerner.com</email>
+			<organization>System Integration</organization>
+			<roles>
+				<role>architect</role>
+			</roles>
+			<organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+		</developer>
+	</developers>
+	<properties>
+
+		<bundle.importPackage>
+			com.cerner.fsi.oen.model.message
+			<!-- used by OenNotificationMappings -->
+		</bundle.importPackage>
+		<doclint>none</doclint>
+	</properties>
+	<dependencies>
+
+		<!-- Open Engine -->
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-common</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-dao</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-config-dao</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-config-dao-data</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-model</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-plugin</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-queue-dao-data</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-queue-cqm-dao-data</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-remote</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-schema</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-stats</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-subscription</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-work</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>si-common</groupId>
+			<artifactId>message-model</artifactId>
+		</dependency>
+
+		<!-- Apache Commons -->
+		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>commons-collections</groupId>
+			<artifactId>commons-collections</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>commons-beanutils</groupId>
+			<artifactId>commons-beanutils</artifactId>
+		</dependency>
+
+		<!-- JAXB -->
+		<dependency>
+			<groupId>jakarta.xml.bind</groupId>
+			<artifactId>jakarta.xml.bind-api</artifactId>
+		</dependency>
+
+
+		<!-- Spring Framework -->
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-tx</artifactId>
+		</dependency>
+
+		<!-- Hibernate -->
+		<dependency>
+			<groupId>org.hibernate</groupId>
+			<artifactId>hibernate-core</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.hibernate.common</groupId>
+			<artifactId>hibernate-commons-annotations</artifactId>
+		</dependency>
+
+		<!-- Spring Test -->
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-jdbc</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-orm</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.batch</groupId>
+			<artifactId>spring-batch-core</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Test -->
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-common</artifactId>
+			<type>test-jar</type>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-dao</artifactId>
+			<type>test-jar</type>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.cerner.fsi.oen</groupId>
+			<artifactId>oen-model</artifactId>
+			<type>test-jar</type>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- HyperSQL DB Test -->
+		<dependency>
+			<groupId>org.hsqldb</groupId>
+			<artifactId>hsqldb</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.hibernate</groupId>
+			<artifactId>hibernate-ehcache</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>net.sf.ehcache</groupId>
+			<artifactId>ehcache-core</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>javax.transaction</groupId>
+			<artifactId>jta</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>test-jar</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+</project>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<srvxml>
+   <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="srvxml">
+         <xs:complexType>
+            <xs:sequence>
+               <xs:element name="srvdata">
+                  <xs:complexType>
+                     <xs:sequence>
+                        <xs:element name="authorizationIdent" type="xs:string"/>
+                        <xs:element name="resultCode" type="xs:string"/>
+                        <xs:element name="errorMessage" type="xs:string"/>
+                        <xs:element name="errorReport" type="xs:base64Binary"/>
+                        <xs:element name="transactionNbr" type="xs:double"/>
+                     </xs:sequence>
+                  </xs:complexType>
+               </xs:element>
+            </xs:sequence>
+         </xs:complexType>
+      </xs:element>
+   </xs:schema>
+   <srvdata>
+      <authorizationIdent>123456789</authorizationIdent>
+      <resultCode>COMMFAILURE</resultCode>
+      <errorMessage>Communication Failure</errorMessage>
+      <errorReport></errorReport>
+      <transactionNbr>1234</transactionNbr>
+   </srvdata>
+</srvxml>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:osgi="http://www.springframework.org/schema/osgi"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd
+		http://www.springframework.org/schema/osgi http://www.springframework.org/schema/osgi/spring-osgi.xsd">
+
+	<!-- Import oen-common-test -->
+
+	<import resource="oen-common-test.xml" />
+
+	<!-- Import oen-plugin -->
+
+	<import resource="classpath:/META-INF/spring/oen-plugin.xml" />
+	<alias alias="oenClassMappings" name="classMapper" />
+
+	<!-- Import oen-model -->
+
+	<bean id="oenTransactionManager" class="org.mockito.Mockito"
+		factory-method="mock">
+		<constructor-arg
+			value="org.springframework.transaction.PlatformTransactionManager" />
+	</bean>
+
+	<import resource="../oen-model-test.xml" />
+	<import resource="classpath:/META-INF/spring/oen-model.xml" />
+
+	<!-- Test Context -->
+
+	<bean id="testContext"
+		class="com.cerner.fsi.oen.model.context.spring.SpringOenContext">
+		<constructor-arg value="testContext" />
+		<property name="stepManager" ref="stepManager" />
+		<property name="workManager" ref="workManager" />
+		<property name="defaultMessageProcessorFactory" ref="defaultMessageProcessorFactory" />
+		<property name="classMappings" ref="oenClassMappings" />
+	</bean>
+
+	<bean id="oenContextTestHelperSpringInitializer"
+		class="com.cerner.fsi.oen.model.context.OenContextTestHelperSpringInitializer">
+		<property name="springOenContextLookup" ref="oenContextLookup" />
+	</bean>
+
+	<bean id="oenContextLookup"
+		class="com.cerner.fsi.oen.model.context.spring.SpringOenContextLookup">
+		<property name="oenContextReferences">
+			<util:set>
+				<bean class="com.cerner.fsi.oen.model.context.OenContextReferenceImpl">
+					<constructor-arg ref="testContext" />
+				</bean>
+			</util:set>
+		</property>
+	</bean>
+
+	<!-- Core Model Objects -->
+
+	<bean id="stepManager" class="com.cerner.fsi.oen.model.step.StepManager">
+		<constructor-arg ref="testContext" />
+	</bean>
+
+	<bean id="workManager" class="org.mockito.Mockito" factory-method="mock">
+		<constructor-arg value="com.cerner.fsi.oen.model.work.OenWorkManager" />
+	</bean>
+
+	<!-- Template Definition Loader Factory -->
+	<bean id="oenTemplateDefinitionLoaderFactory"
+		class="com.cerner.fsi.oen.model.template.definition.loader.test.MockTemplateDefinitionLoaderFactory" />
+
+	<!-- Global Context Exports -->
+
+	<bean id="oenModelTestGlobalContextExporter"
+		class="com.cerner.fsi.oen.common.context.OenGlobalContextExporter"
+		init-method="init" destroy-method="destroy">
+		<property name="exportedObjects">
+			<util:map>
+				<entry key="oenTemplateDefinitionLoaderFactory" value-ref="oenTemplateDefinitionLoaderFactory" />
+			</util:map>
+		</property>
+	</bean>
+
+</beans>

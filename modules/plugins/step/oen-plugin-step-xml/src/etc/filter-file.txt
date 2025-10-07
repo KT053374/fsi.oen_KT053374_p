@@ -1,0 +1,24 @@
+# Poor Error Handling: Empty Catch Block
+# XmlPayloadWrapStep.java - Line 120
+1393C5DE95F74C144A899AF3F99BE078
+
+# Poor Error Handling: Empty Catch Block
+# BaseEbXmlProcessRegistryResponseStep.java - Line 89
+3873496A55FDE00062049877A382A647
+
+# Poor Error Handling: Empty Catch Block
+# XmlPayloadUnwrapStep.java - Line 124
+F33EA55C040CBB0FE893453D799C6FF1
+
+# Poor Error Handling: Empty Catch Block
+# XmlUnescapeStep.java - Line 143
+CDFA99BD57040FD4DCCA010486188D93
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# EbXmlBuildAdHocQueryStep.java - Line 105
+A8ABE0CDE6FFE8C8BCC52238B18F6335
+

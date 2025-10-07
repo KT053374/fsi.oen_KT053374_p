@@ -1,0 +1,60 @@
+# Portability Flaw: Locale Dependent Comparison
+# ConfigMigratorImpl.java - Line 43
+940AFAA90E05C44078F964DDE91C4428
+
+# Poor Error Handling: Overly Broad Throws
+# OenDefaultConfigImpl.java - Line 127
+06474B656F582C8A1EC50EE6C52C6C08
+
+# System Information Leak: Internal
+# EndpointConfigImpl.java - Line 180
+54C006D5860C1D684406045EA761929B
+
+# System Information Leak: Internal
+# BaseNameableConfig.java - Line 724
+1924E9AC8382F05262B447FFE54566AE
+
+# System Information Leak: Internal
+# OenDefaultConfigImpl.java - Line 103
+4C719D8D87BE360991AC7F43A0A6E1E2
+
+# System Information Leak: Internal
+# OenConfigImpl.java - Line 116
+57B89762A3C07338EF11AB0693485764
+
+# System Information Leak: Internal
+# OenConfigImpl.java - Line 123
+751F67035D8EE187EF4C4AEB3C920A73
+
+# System Information Leak: Internal
+# EndpointConfigImpl.java - Line 194
+5E14700536DC6C6C8FA32494ADEDF916
+
+# System Information Leak: Internal
+# OenConfigImpl.java - Line 425
+5E0343C75AADBDD7F8D2692ABA86D63E
+
+# Poor Error Handling: Empty Catch Block
+# BaseNameableConfig.java - Line 124
+598F2B452A264ED10E260F2F980D9135
+
+# System Information Leak: Internal
+# OenConfigImpl.java - Line 391
+5E0343C75AADBDD7F8D2692ABA86D63D
+
+# System Information Leak: Internal
+# OenDefaultConfigImpl.java - Line 164
+90EE0C2DB42465784B9735DFA467E565
+
+# System Information Leak: Internal
+# OenContextRegistryInfoLookup.java - Line 114
+B2EF181417CEC6A625C36D8AEC22824B
+
+# System Information Leak: Internal
+# OenDefaultConfigImpl.java - Line 103
+B6773A556281D8B5953103B4CFAB6D89
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+

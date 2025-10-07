@@ -1,0 +1,20 @@
+# Session Fixation
+# MillenniumInfoImpl.java - Line 85
+500423671552A2CBEF9328BE0C7B4EB3
+
+# System Information Leak: Internal
+# MillenniumInfoImpl.java - Line 130
+1E06488B744F746543A8113177287821
+
+# System Information Leak: Internal
+# MillenniumInfoImpl.java - Line 92
+A75585C9B8538AEE34A1156B6BEA2DDD
+
+# System Information Leak: Internal
+# MillenniumInfoImpl.java - Line 130
+1A7B665F37E4B429385E52045B486A40
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+

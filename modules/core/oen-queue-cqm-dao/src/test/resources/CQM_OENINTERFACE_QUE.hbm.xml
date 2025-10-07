@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.cerner.fsi.oen.queue.cqm.dao.data">
+ 
+    <class name="CqmMessagePayloadDo" table="cqm_oeninterface_que">
+       <id name="queueId" column="queue_id">
+          <generator class="native"></generator>
+       </id>
+       <property name="contributorId" type="long" column="contributor_id"/>
+       <property name="createDtTm" type="timestamp" column="create_dt_tm"/>
+       <property name="contributorRefnum" type="string" column="contributor_refnum"/>
+       <property name="contributorEventDtTm" type="timestamp" column="contributor_event_dt_tm"/>
+       <property name="processStatusFlag" type="int" column="process_status_flag"/>
+       <property name="priority" type="int" column="priority"/>
+       <property name="createReturnFlag" type="int" column="create_return_flag"/>
+       <property name="createReturnText" type="string" column="create_return_text"/>
+       <property name="trigModuleIdentifier" type="string" column="trig_module_identifier"/>
+       <property name="trigCreateStartDtTm" type="timestamp" column="trig_create_start_dt_tm"/>
+       <property name="trigCreateEndDtTm" type="timestamp" column="trig_create_end_dt_tm"/>
+       <property name="activeInd" type="int" column="active_ind"/>
+       <property name="paramListInd" type="int" column="param_list_ind"/>
+       <property name="cqmClass" type="string" column="class"/>
+       <property name="cqmType" type="string" column="type"/>
+       <property name="cqmSubtype" type="string" column="subtype"/>
+       <property name="cqmSubtypeDetail" type="string" column="subtype_detail"/>
+       <property name="debugInd" type="int" column="debug_ind"/>
+       <property name="verbosityFlag" type="int" column="verbosity_flag"/>
+       <property name="message" type="binary" column="message"/>
+       <property name="messageLen" type="int" column="message_len"/>
+       <property name="updtDtTm" type="timestamp" column="updt_dt_tm"/>
+       <property name="updtId" type="long" column="updt_id"/>
+	   <property name="updtTask" type="int" column="updt_task"/>
+       <property name="updtCnt" type="int" column="updt_cnt"/>
+       <property name="updtApplCtx" type="long" column="updt_applctx"/>
+    </class>
+</hibernate-mapping>

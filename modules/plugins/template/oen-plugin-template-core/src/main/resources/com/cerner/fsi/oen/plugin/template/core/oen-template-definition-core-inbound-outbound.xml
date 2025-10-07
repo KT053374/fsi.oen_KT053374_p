@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="urn:cerner:fsi:oen" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="oen-template-plugin.xsd">
+
+	<workPools>
+	</workPools>
+
+	<steps>
+		<step name="beginFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+		<step name="beginRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="route" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="route" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+	</steps>
+
+	<comChannel type="InboundOutbound" autostart="false">
+
+		<router type="Broadcast" />
+
+		<sourceEndpoints>
+			<endpoint type="Source" min="1" max="1">
+				<subscriptions>
+					<subscription event="MessageReceivedEvent">
+						<steps>
+							<step type="Audit" />
+						</steps>
+					</subscription>
+				</subscriptions>
+			</endpoint>
+		</sourceEndpoints>
+
+		<destinationEndpoints>
+			<endpoint type="Destination" min="1" max="1">
+				<subscriptions>
+					<subscription event="MessageSentEvent">
+						<subscriptionProperties>
+							<property name="acknowledgable" value="false" />
+						</subscriptionProperties>
+						<steps>
+							<step type="Audit" />
+						</steps>
+					</subscription>
+					<subscription event="MessageSentEvent">
+						<subscriptionProperties>
+							<property name="acknowledgable" value="true" />
+						</subscriptionProperties>
+						<steps>
+							<step type="Audit" />
+							<step type="ReceiveAck" />
+						</steps>
+					</subscription>
+					<subscription event="AckReceivedEvent">
+						<steps>
+							<step type="Audit" />
+							<step type="ConfirmAck" />
+
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+				</subscriptions>
+			</endpoint>
+		</destinationEndpoints>
+		<subscriptions>
+
+			<subscription event="MessageFlowEvent" broadcast="true">
+				<steps>
+					<stepRef name="beginFlowTx" />
+
+					<step type="ModifyRaw" optional="true" />
+					<step type="RawToObject" optional="true" />
+					<step type="Translate" optional="true" />
+					<step type="ModifyObject" optional="true" />
+					<step type="ObjectToRaw" optional="true" />
+					<step type="ModifyRaw" optional="true" />
+
+					<stepRef name="beginRouteTx" />
+					<step type="Route" />
+
+					<stepRef name="commitFlowTx" />
+				</steps>
+			</subscription>
+
+		</subscriptions>
+	</comChannel>
+
+</template>

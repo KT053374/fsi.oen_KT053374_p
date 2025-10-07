@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+	<bean id="configPropertyPlaceholder"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="systemPropertiesModeName" value="SYSTEM_PROPERTIES_MODE_OVERRIDE" />
+		<property name="ignoreUnresolvablePlaceholders" value="true" />
+		<property name="properties">
+			<props>
+				<prop key="oen.config.migrationEnabled">true</prop>
+			</props>
+		</property>
+	</bean>
+
+	<!-- Master Configuration Service -->
+
+	<bean id="baseOenConfig" class="com.cerner.fsi.oen.config.OenConfigImpl"
+		abstract="true">
+		<property name="oenContextConfig" ref="oenContextConfig" />
+		<property name="comChannelConfig" ref="comChannelConfig" />
+		<property name="endpointConfig" ref="endpointConfig" />
+		<property name="stepConfig" ref="stepConfig" />
+		<property name="workPoolConfig" ref="workPoolConfig" />
+		<property name="configGenerator" ref="configGenerator" />
+		<property name="configMigrator" ref="configMigrator" />
+	</bean>
+	<bean id="oenConfig" parent="baseOenConfig" />
+
+	<!-- Default Configuration -->
+
+	<bean id="oenDefaultConfig" class="com.cerner.fsi.oen.config.defaults.OenDefaultConfigImpl">
+		<property name="workPoolConfig" ref="workPoolConfig" />
+		<property name="stepConfig" ref="stepConfig" />
+		<property name="subscriptionBuilder" ref="subscriptionBuilder" />
+	</bean>
+
+	<bean id="oenConfigDefaultConfigExporter"
+		class="com.cerner.fsi.oen.config.export.OenConfigDefaultConfigExporter"
+		init-method="export" destroy-method="unexport">
+		<property name="oenDefaultConfig" ref="oenDefaultConfig" />
+	</bean>
+
+	<!-- Default Launch Parameters -->
+
+	<bean id="oenDefaultLaunchParameters"
+		class="com.cerner.fsi.oen.config.defaults.OenDefaultLaunchParametersImpl"
+		init-method="load">
+	</bean>
+
+	<!-- Notification Mappings -->
+
+	<bean id="oenNotificationMappings"
+		class="com.cerner.fsi.oen.config.notification.OenNotificationMappingsImpl"
+		init-method="load">
+	</bean>
+
+	<!-- Context Lookup -->
+
+	<bean id="oenContextLookup"
+		class="com.cerner.fsi.oen.model.context.spring.SpringOenContextLookup" />
+
+	<!-- Configuration Objects -->
+
+	<bean id="baseConfig" abstract="true">
+		<property name="classMappings" ref="oenClassMappings" />
+		<property name="dataAccessEnabled" value="true" />
+	</bean>
+
+	<bean id="baseContextualConfig" abstract="true" parent="baseConfig">
+		<property name="oenContextConfig" ref="oenContextConfig" />
+	</bean>
+
+	<bean id="subscriptionBuilder" class="com.cerner.fsi.oen.config.util.SubscriptionBuilderImpl">
+		<property name="workPoolConfig" ref="workPoolConfig" />
+		<property name="stepConfig" ref="stepConfig" />
+		<property name="oenContextConfig" ref="oenContextConfig" />
+		<property name="classMappings" ref="oenClassMappings" />
+	</bean>
+
+	<bean id="configGenerator" class="com.cerner.fsi.oen.config.generator.ConfigGeneratorImpl">
+		<constructor-arg ref="oenClassMappings" />
+		<property name="oenContextConfig" ref="oenContextConfig" />
+		<property name="workPoolConfig" ref="workPoolConfig" />
+		<property name="stepConfig" ref="stepConfig" />
+		<property name="endpointConfig" ref="endpointConfig" />
+		<property name="comChannelConfig" ref="comChannelConfig" />
+		<property name="subscriptionBuilder" ref="subscriptionBuilder" />
+	</bean>
+
+	<bean id="baseConfigMigrator" abstract="true"
+		class="com.cerner.fsi.oen.config.migrator.ConfigMigratorImpl">
+		<property name="oenContextConfig" ref="oenContextConfig" />
+		<property name="comChannelConfig" ref="comChannelConfig" />
+		<property name="endpointConfig" ref="endpointConfig" />
+		<property name="stepConfig" ref="stepConfig" />
+		<property name="workPoolConfig" ref="workPoolConfig" />
+		<property name="configGenerator" ref="configGenerator" />
+	</bean>
+	<bean id="configMigrator" parent="baseConfigMigrator">
+		<property name="migrationEnabled" value="${oen.config.migrationEnabled}" />
+	</bean>
+
+	<bean id="oenContextConfig" parent="baseConfig"
+		class="com.cerner.fsi.oen.config.context.OenContextConfigImpl">
+		<property name="oenContextLookup" ref="oenContextLookup" />
+		<property name="oenContextDao" ref="oenContextDao" />
+		<property name="oenDefaultConfig" ref="oenDefaultConfig" />
+		<property name="oenDefaultLaunchParameters" ref="oenDefaultLaunchParameters" />
+	</bean>
+
+	<bean id="comChannelConfig" parent="baseContextualConfig"
+		class="com.cerner.fsi.oen.config.comchannel.ComChannelConfigImpl">
+		<property name="comChannelDao" ref="comChannelDao" />
+		<property name="endpointConfig" ref="endpointConfig" />
+		<property name="subscriptionBuilder" ref="subscriptionBuilder" />
+	</bean>
+
+	<bean id="endpointConfig" parent="baseContextualConfig"
+		class="com.cerner.fsi.oen.config.endpoint.EndpointConfigImpl">
+		<property name="endpointDao" ref="endpointDao" />
+		<property name="subscriptionBuilder" ref="subscriptionBuilder" />
+	</bean>
+
+	<bean id="stepConfig" parent="baseConfig"
+		class="com.cerner.fsi.oen.config.step.StepConfigImpl">
+		<property name="stepDao" ref="stepDao" />
+	</bean>
+
+	<bean id="workPoolConfig" parent="baseContextualConfig"
+		class="com.cerner.fsi.oen.config.workpool.WorkPoolConfigImpl">
+		<property name="workPoolDao" ref="workPoolDao" />
+	</bean>
+	
+	<tx:annotation-driven transaction-manager="oenTransactionManager" />
+
+</beans>

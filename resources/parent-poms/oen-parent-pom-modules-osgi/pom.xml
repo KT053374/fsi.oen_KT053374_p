@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cerner.fsi.oen</groupId>
+        <artifactId>oen-parent-pom-modules</artifactId>
+        <version>3.8-SNAPSHOT</version>
+        <relativePath>../oen-parent-pom-modules/pom.xml</relativePath>
+    </parent>
+    <packaging>pom</packaging>
+    <artifactId>oen-parent-pom-modules-osgi</artifactId>
+    <name>oen-parent-pom-modules-osgi</name>
+    <inceptionYear>2015</inceptionYear>
+    <description>Open Engine</description>
+    <url>http://repo.release.cerner.corp/main/site/com.cerner.fsi.oen/${project.artifactId}/${project.version}/</url>
+    <organization>
+        <name>System Integration</name>
+        <url>http://vmfsidev1/fsi_wiki</url>
+    </organization>
+    <ciManagement>
+        <url>http://repo.fsi.cerner.corp:8080/hudson/</url>
+        <system>Hudson</system>
+    </ciManagement>
+    <properties>
+
+        <!-- Clover Properties -->
+
+        <clover.version>3.0.1</clover.version>
+
+        <!-- Bundle Properties -->
+
+        <bundle.exportPackage/>
+        <bundle.exportPackage.all>true</bundle.exportPackage.all>
+        <bundle.notExportPackage>*.internal*</bundle.notExportPackage>
+
+        <bundle.importPackage/>
+        <bundle.importPackage.all>true</bundle.importPackage.all>
+        <bundle.notImportPackage>*.internal*,org.jmock*</bundle.notImportPackage>
+
+        <bundle.embedDependency.directory>META-INF/lib</bundle.embedDependency.directory>
+        <bundle.embedDependency.artifactIds/>
+
+        <bundle.excludeDependency.artifactIds/>
+
+        <bundle.reexportDependency.includeArtifactIds/>
+
+    </properties>
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <configuration>
+                        <archive>
+                            <manifestFile>
+                                target/classes/META-INF/MANIFEST.MF
+                            </manifestFile>
+                            <addMavenDescriptor>true</addMavenDescriptor>
+                            <index>true</index>
+                        </archive>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>properties-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>set-osgi-props</id>
+                        <goals>
+                            <goal>read-project-properties</goal>
+                        </goals>
+                        <phase>initialize</phase>
+                        <configuration>
+                            <urls>
+                                <url>classpath:oen-1.0.profile</url>
+                            </urls>
+                        </configuration>
+                    </execution>
+                </executions>
+                <dependencies>
+                    <dependency>
+                        <groupId>com.cerner.fsi.oen</groupId>
+                        <artifactId>oen-osgi-profile</artifactId>
+                        <version>${com.cerner.fsi.oen.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>build-osgi-classpath</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>build-classpath</goal>
+                        </goals>
+                        <configuration>
+                            <outputProperty>bundle.osgiDependencies.classpath</outputProperty>
+                            <includeScope>runtime</includeScope>
+                            <excludeTransitive>true</excludeTransitive>
+                            <prefix>\</prefix>
+                            <pathSeparator>,</pathSeparator>
+                            <stripVersion>true</stripVersion>
+                            <stripClassifier>true</stripClassifier>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>build-nonosgi-classpath</id>
+                        <phase>process-sources</phase>
+                        <goals>
+                            <goal>build-classpath</goal>
+                        </goals>
+                        <configuration>
+                            <outputProperty>bundle.nonOsgiImportDependencies.classpath</outputProperty>
+                            <!-- Embedded and OSGi dependencies should be "excluded from the exclusion". -->
+                            <excludeArtifactIds>
+                                ${bundle.embedDependency.includeArtifactIds},
+                                ${bundle.reexportDependency.includeArtifactIds},
+                                ${bundle.osgiDependencies.classpath.artifactIds}
+                            </excludeArtifactIds>
+                            <actTransitively>true</actTransitively>
+                            <prefix>\</prefix>
+                            <pathSeparator>,</pathSeparator>
+                            <stripVersion>true</stripVersion>
+                            <stripClassifier>true</stripClassifier>
+                        </configuration>
+                    </execution>
+
+                    <!-- Copy plugin dependencies that are local to the bundle to META-INF/lib -->
+                    <execution>
+                        <id>copy-dependencies</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.outputDirectory}/${bundle.embedDependency.directory}</outputDirectory>
+                            <excludeClassifiers>sources</excludeClassifiers>
+                            <includeArtifactIds>${bundle.embedDependency.includeArtifactIds}</includeArtifactIds>
+                            <includeScope>provided</includeScope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.gmaven</groupId>
+                <artifactId>groovy-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>script-sources-phase</id>
+                        <goals>
+                            <goal>execute</goal>
+                        </goals>
+                        <phase>generate-sources</phase>
+                        <configuration>
+                            <source>
+
+                                // Construct a list of OSGi artifact ids from classpath.
+                                project.properties['bundle.osgiDependencies.classpath.artifactIds'] =
+                                        project.properties['bundle.osgiDependencies.classpath'].replace("\\", "").replace(".jar", "")
+
+                                project.properties['bundle.embedDependency.includeArtifactIds'] =
+                                        !project.properties['bundle.embedDependency.artifactIds'] ? "none"
+                                                : "*".equals(project.properties['bundle.embedDependency.artifactIds'].trim()) ? ""
+                                                : project.properties['bundle.embedDependency.artifactIds']
+
+                                </source>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>script-process-classes-phase</id>
+                        <goals>
+                            <goal>execute</goal>
+                        </goals>
+                        <phase>process-classes</phase>
+                        <configuration>
+                            <source>
+
+                                // Automatically add the OSGi boot delegation packages to the list of
+                                // packages not to import.
+                                project.properties['bundle.notImportPackage.system'] = project.properties['org.osgi.framework.bootdelegation']
+
+                                // Create BND syntax compliant versions of each prop, appending '.bnd'
+                                for (p in [
+                                        'bundle.importPackage',
+                                        'bundle.importPackage.all',
+                                        'bundle.notImportPackage',
+                                        'bundle.notImportPackage.system',
+                                        'bundle.exportPackage',
+                                        'bundle.exportPackage.all',
+                                        'bundle.notExportPackage',
+                                        'bundle.embedDependency.artifactIds']) {
+
+                                    // End packages with * not .*
+                                    project.properties[p + '.bnd'] =
+                                            project.properties[p].replace(".*", "*")
+
+                                    // Use '|' instead of ',' for lists
+                                    // importPackage/exportPackage preserves comma delimiters
+                                    if (!(p in [
+                                            'bundle.importPackage',
+                                            'bundle.importPackage.all',
+                                            'bundle.exportPackage',
+                                            'bundle.exportPackage.all'])) {
+                                        project.properties[p + '.bnd'] =
+                                                project.properties[p + '.bnd'].replace(",", "|")
+                                    }
+                                }
+
+                                // Construct a list of artifact ids from classpath to be excluded from all
+                                // dependencies that do not qualify for OSGi import.
+                                project.properties['bundle.excludeDependency.classpath.artifactIds'] =
+                                        project.properties['bundle.nonOsgiImportDependencies.classpath'].replace("\\", "").replace(".jar", "")
+
+                                // Replace "true" with "*" if defaulting to all imports
+                                project.properties['bundle.importPackage.all.bnd'] =
+                                        (project.properties['bundle.importPackage.all.bnd'] == "true") ? "*" : ""
+
+                                // Replace "true" with "{local-packages}" if defaulting to all exports
+                                project.properties['bundle.exportPackage.all.bnd'] =
+                                        (project.properties['bundle.exportPackage.all.bnd'] == "true") ? "{local-packages};-noimport:=true" : ""
+
+                                </source>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <extensions>true</extensions>
+                <inherited>true</inherited>
+                <executions>
+                    <execution>
+                        <id>bundle-manifest</id>
+                        <phase>process-classes</phase>
+                        <goals>
+                            <goal>manifest</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <niceManifest>true</niceManifest>
+                    <createDependencyReducedPom>true</createDependencyReducedPom>
+                    <excludeDependencies>
+                        ${bundle.excludeDependency.artifactIds},
+                        ${bundle.excludeDependency.classpath.artifactIds}
+                    </excludeDependencies>
+                    <instructions>
+                        <Bundle-SymbolicName>${project.name}</Bundle-SymbolicName>
+                        <Export-Package>
+                            !(${bundle.notExportPackage.bnd}),
+                            ${bundle.exportPackage.bnd},
+                            ${bundle.exportPackage.all.bnd}
+                        </Export-Package>
+                        <Import-Package>
+                            !(${bundle.notImportPackage.bnd}),
+                            !(com.cerner.fsi.oen.legacy*),
+                            ${bundle.importPackage.bnd},
+                            com.cerner.fsi.oen*,
+                            !(${bundle.notImportPackage.system.bnd}),
+                            ${bundle.importPackage.all.bnd}
+                        </Import-Package>
+                        <Private-Package>*.internal*</Private-Package>
+                        <Bundle-RequiredExecutionEnvironment>OpenEngine-1.0</Bundle-RequiredExecutionEnvironment>
+                        <Embed-Dependency>artifactId=${bundle.embedDependency.artifactIds.bnd};scope=provided|system;inline=false</Embed-Dependency>
+                        <Embed-Directory>${bundle.embedDependency.directory}</Embed-Directory>
+                        <Embed-Transitive>true</Embed-Transitive>
+                        <Require-Bundle>system.bundle</Require-Bundle>
+                        <_classpath/>
+                        <_failok>true</_failok>
+                        <_debug>true</_debug>
+                        <_strict>true</_strict>
+                        <_removeheaders>Ignore-Package,Private-Package,Include-Resource,Embed-Dependency,Embed-Transitive,Embed-Directory</_removeheaders>
+                    </instructions>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

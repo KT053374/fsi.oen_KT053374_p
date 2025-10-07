@@ -1,0 +1,58 @@
+System
+{
+   Enterprise
+   {
+      Agent
+      {
+         Implementations
+         {
+            OenAgent
+            {
+               Class = "com.cerner.fsi.oen.millennium.ejs.OenAgent"
+            }
+         }
+      }
+   }
+}
+
+System
+{
+  Enterprise
+  {
+    Server
+    {
+      Implementations
+      {
+        OenComService1
+        {
+          Service = "OenComService1"
+          Class = "com.cerner.fsi.oen.millennium.ejs.service.OenComService1"
+          Description = "com/cerner/fsi/oen/millennium/ejs/service/csa/OenComService1.csa"
+          InitializationParameters
+          {
+          }
+        }
+
+        OenComService2
+         {
+           Service = "OenComService2"
+           Class = "com.cerner.fsi.oen.millennium.ejs.service.OenComService2"
+           Description = "com/cerner/fsi/oen/millennium/ejs/service/csa/OenComService2.csa"
+           InitializationParameters
+           {
+           }
+         }
+		OenControl
+        {
+          Service = "OenControl"
+          Class = "com.cerner.fsi.oen.millennium.ejs.service.OenControl"
+          Description = "com/cerner/fsi/oen/millennium/ejs/service/csa/OenControl.csa"
+          InitializationParameters
+          {
+          }
+          Interceptors = "CRMEmulationInterceptor"
+        }
+      }
+    }
+  }
+}

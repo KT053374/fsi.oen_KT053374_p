@@ -1,0 +1,60 @@
+# Path Manipulation
+# BaseFilePointer.java - Line 149
+211D3CD14C1882AD88FA2F6A9DB325A6
+
+# Poor Error Handling: Overly Broad Throws
+# FileSystemWriterTransactionAdapter.java - Line 45
+0805454D2147331D7E0F2615A22FD811
+
+# Poor Error Handling: Overly Broad Throws
+# FileSystemPollerConnectionAdapter.java - Line 55
+493A820EC87F908756B83466E5C8DCF8
+
+# Poor Error Handling: Overly Broad Throws
+# FileSystemPollerTransactionAdapter.java - Line 50
+478695A921567D30DD2C0013F55ACAE2
+
+# Poor Error Handling: Overly Broad Throws
+# BaseFileSystemConnectionAdapter.java - Line 48
+703025CF2539111E6945FAC2CC1F88B9
+
+# Poor Error Handling: Overly Broad Throws
+# FileSystemPollerTransactionAdapter.java - Line 45
+6E4A5BF199419689053FF94EA4B04087
+
+# Poor Error Handling: Overly Broad Throws
+# FileSystemPollerTransactionAdapter.java - Line 60
+5C9B016B553DE219EEEF34CD41ABA172
+
+# Poor Error Handling: Overly Broad Throws
+# FileSystemWriterConnectionAdapter.java - Line 56
+B576098A172CD567A877838F8E25138C
+
+# Poor Error Handling: Overly Broad Throws
+# FileSystemWriterTransactionAdapter.java - Line 61
+75E2DB5906B780154EDE4037B47E8DC4
+
+# Poor Error Handling: Overly Broad Throws
+# FileSystemWriterTransactionAdapter.java - Line 56
+74152679F92706A3A814CB505F42EB56
+
+# Poor Error Handling: Overly Broad Throws
+# FileSystemPollerTransactionAdapter.java - Line 55
+B8F7B381793D8C294122309AACA30E4B
+
+# Poor Error Handling: Overly Broad Throws
+# FileSystemWriterTransactionAdapter.java - Line 51
+C9930061C75ED7F4BC0DE684BD7E0C77
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# FileFilePointer.java - Line 91
+C73562142C6D34400DD68328FF1C1111
+
+# System Information Leak: Internal
+# BaseFileSystemIterator.java - Line 123
+769F21A10B3E488FBDB192628826E41B
+

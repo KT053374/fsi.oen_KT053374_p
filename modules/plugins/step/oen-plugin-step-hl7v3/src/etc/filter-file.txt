@@ -1,0 +1,8 @@
+# Poor Error Handling: Empty Catch Block
+# Hl7v3AcknowledgmentReceivedStep.java - Line 170
+BA0934357639F12EB7797F01F0ED88B4
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+

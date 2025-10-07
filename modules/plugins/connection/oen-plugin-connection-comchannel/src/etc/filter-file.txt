@@ -1,0 +1,36 @@
+# Dynamic Code Evaluation: Unsafe Deserialization
+# ComChannelContributorAcknowledgmentBroker.java - Line 28
+816CA983CFF194F47D52095A99424FBA
+
+# Poor Error Handling: Overly Broad Throws
+# ComChannelListenerTransactionAdapter.java - Line 44
+44F9E3E03AABA60A7BB8C11B1096DD67
+
+# Poor Error Handling: Overly Broad Throws
+# ComChannelListenerTransactionAdapter.java - Line 49
+45203655135B8E51BF490389F9E1A193
+
+# Poor Error Handling: Overly Broad Throws
+# ComChannelListenerTransactionAdapter.java - Line 60
+623E285D5E5D86596DD43794607DF618
+
+# Poor Error Handling: Overly Broad Throws
+# ComChannelListenerTransactionAdapter.java - Line 79
+572F373C22BD5C2B17902F1F345364A3
+
+# System Information Leak: Internal
+# ManagedQueueListenerConnectorWorker.java - Line 93
+19B30A650E70BA05633F8E122E2370ED
+
+# Poor Error Handling: Overly Broad Throws
+# ComChannelContributorConnectionAdapter.java - Line 91
+D5A36EF67EAB46410E04ACA32223F18D
+
+# Poor Error Handling: Overly Broad Throws
+# ComChannelListenerConnectionAdapter.java - Line 108
+C438E993CDD7660AF98A8CC6DD54D874
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+

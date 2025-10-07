@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cerner.fsi.oen.plugin</groupId>
+        <artifactId>step-millennium</artifactId>
+        <version>3.8-SNAPSHOT</version>
+    </parent>
+    <packaging>jar</packaging>
+    <artifactId>oen-plugin-step-millennium-common</artifactId>
+    <name>oen-plugin-step-millennium-common</name>
+    <inceptionYear>2014</inceptionYear>
+    <description>Open Engine</description>
+    <url>http://repo.release.cerner.corp/main/site/com.cerner.fsi.oen/${project.artifactId}/${project.version}/</url>
+    <organization>
+        <name>System Integration</name>
+        <url>http://vmfsidev1/fsi_wiki</url>
+    </organization>
+    <ciManagement>
+        <url>http://repo.fsi.cerner.corp:8080/hudson/</url>
+        <system>Hudson</system>
+    </ciManagement>
+    <developers>
+        <developer>
+            <name>Xiaodan Fang</name>
+            <id>xf025892</id>
+            <email>xiaodan.fang@cerner.com</email>
+            <organization>System Integration</organization>
+            <roles>
+                <role>engineer</role>
+            </roles>
+            <organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+        </developer>
+    </developers>
+    <properties>
+        <doclint>none</doclint>
+    </properties>
+    <dependencies>
+
+        <!-- Open Engine -->
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-common-header-millennium</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-model</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-millennium-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-plugin</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen.plugin</groupId>
+            <artifactId>oen-plugin-step-audit</artifactId>
+        </dependency>
+
+        <!-- SI Common -->
+        <dependency>
+            <groupId>com.cerner.fsi.common</groupId>
+            <artifactId>si-dataaccess</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.common</groupId>
+            <artifactId>si-dataaccess-common-jdbc</artifactId>
+        </dependency>
+
+        <!-- Test dependencies -->
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-millennium-common</artifactId>
+            <type>test-jar</type>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>junit-madhatter-enterprise-client</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+</project>

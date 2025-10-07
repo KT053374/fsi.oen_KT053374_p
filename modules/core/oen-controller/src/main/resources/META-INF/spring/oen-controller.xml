@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+	<!-- JMX Services -->
+
+	<!-- Get the service url property only after it has potentially been set 
+		by some kind of dynamic lookup means, like available port scanning, not during 
+		Spring bootstrap. -->
+	<bean id="serverConnector"
+		class="com.cerner.fsi.oen.common.jmx.spring.LazyServiceUrlConnectorServerFactoryBean"
+		depends-on="oenRmiRegistry" destroy-method="destroy">
+		<property name="serviceUrlPropName" value="oen.controller.jmx.service_url" />
+		<property name="server" ref="mbeanServer" />
+		<property name="objectName" value="connector:name=rmi" />
+	</bean>
+
+	<bean id="oenController" class="com.cerner.fsi.oen.controller.jmx.impl.OenController">
+		<property name="server" ref="mbeanServer" />
+		<property name="queueEntryDao" ref="cqmQueueEntryDao" />
+		<property name="queueListenerDao" ref="cqmQueueListenerDao" />
+		<property name="remotingManager" ref="oenRemotingManager" />
+		<property name="endpointDao" ref="endpointDao" />
+		<property name="scriptDao" ref="scriptDao" />
+		<property name="oenConfig" ref="oenConfig" />
+		<property name="scriptManager" ref="oenScriptManager" />
+		<property name="oenDefaultConfig" ref="oenDefaultConfig" />
+		<property name="oenDefaultLaunchParameters" ref="oenDefaultLaunchParameters" />
+		<property name="oenClassMappings" ref="oenClassMappings" />
+		<property name="oenPluginRegistry" ref="oenPluginRegistry" />
+		<property name="notificationWorkPoolDescriptor" ref="notificationWorkPoolDescriptor" />
+		<property name="registrationWorkPoolDescriptor" ref="registrationWorkPoolDescriptor" />
+		<property name="jmxConnectionTimeOut"
+			value="${oen.controller.oencontext.jmxconnection.timeout}" />
+		<property name="oenContextDao" ref="oenContextDao" />
+		<property name="oenPortScanner" ref="oenPortScanner" />
+		<property name="oenMsgviewAccess" ref="oenMsgviewAccess" />
+		<property name="contextConfig" ref="oenContextConfig" />
+	</bean>
+
+	<bean id="mbeanServer" class="org.springframework.jmx.support.MBeanServerFactoryBean"
+		destroy-method="destroy" depends-on="oenRmiRegistry">
+		<property name="locateExistingServerIfPossible" value="true" />
+	</bean>
+
+	<bean id="exporter"
+		class="com.cerner.fsi.oen.controller.jmx.impl.spring.ControllerMBeanExporter"
+		destroy-method="destroy">
+		<property name="beans">
+			<map>
+				<entry key="oen:name=OenController" value-ref="oenController" />
+			</map>
+		</property>
+		<property name="server" ref="mbeanServer" />
+		<property name="registrationBehaviorName" value="REGISTRATION_IGNORE_EXISTING" />
+		<property name="oenController" ref="oenController" />
+		<property name="autoStart" value="${oen.controller.jmx.autostart}" />
+	</bean>
+
+	<bean id="notificationWorkPoolDescriptor" class="com.cerner.fsi.oen.model.work.OenWorkPoolDescriptorImpl">
+		<property name="name">
+			<value>"ControllerNotificationPool"</value>
+		</property>
+		<property name="corePoolSize">
+			<value>1</value>
+		</property>
+		<property name="maxPoolSize">
+			<value>1</value>
+		</property>
+		<property name="keepAliveSeconds"
+			value="${oen.controller.notification.worker.keepaliveseconds}" />
+		<property name="queueCapacity" value="${oen.controller.notification.queue.size}" />
+		<property name="restricted">
+			<value>true</value>
+		</property>
+	</bean>
+
+	<bean id="registrationWorkPoolDescriptor" class="com.cerner.fsi.oen.model.work.OenWorkPoolDescriptorImpl">
+		<property name="name">
+			<value>ComserverRegistrationPool</value>
+		</property>
+		<property name="corePoolSize">
+			<value>1</value>
+		</property>
+		<property name="maxPoolSize">
+			<value>1</value>
+		</property>
+		<property name="keepAliveSeconds"
+			value="${oen.controller.notification.worker.keepaliveseconds}" />
+		<property name="queueCapacity" value="${oen.controller.notification.queue.size}" />
+		<property name="restricted">
+			<value>true</value>
+		</property>
+	</bean>
+
+	<!-- Daos -->
+
+	<bean id="baseDao" abstract="true">
+		<property name="sessionFactory" ref="oenSessionFactory" />
+	</bean>
+
+	<bean id="scriptDao" class="com.cerner.fsi.oen.script.dao.LegacyScriptHibernateDao"
+		parent="baseDao">
+	</bean>
+
+	<!-- OSGi Launcher/Bootstrap Bridge -->
+
+	<bean id="controllerOsgiLifecycleListenerRegistrar"
+		class="com.cerner.fsi.oen.osgi.compat.lifecycle.OenOsgiLifecycleListenerRegistrar"
+		init-method="registerListener">
+		<property name="listener">
+			<bean
+				class="com.cerner.fsi.oen.controller.jmx.impl.spring.ControllerOsgiLifecycleListener">
+				<property name="oenController" ref="oenController" />
+			</bean>
+		</property>
+	</bean>
+
+</beans>

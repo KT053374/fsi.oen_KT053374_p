@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cerner.fsi.oen.test</groupId>
+        <artifactId>tests-common</artifactId>
+ <version>2.0</version>
+        <relativePath>../../tests-common/pom.xml</relativePath>
+    </parent>
+    <packaging>pom</packaging>
+    <groupId>com.cerner.fsi.oen.test</groupId>
+    <artifactId>tests-common-millennium</artifactId>
+    <name>tests-common-millennium</name>
+ <version>2.0</version>
+    <inceptionYear>2016</inceptionYear>
+    <description>Open Engine</description>
+    <url>http://repo.release.cerner.corp/main/site/com.cerner.fsi.oen/${project.artifactId}/${project.version}/
+    </url>
+    <organization>
+        <name>System Integration</name>
+        <url>http://vmfsidev1/fsi_wiki</url>
+    </organization>
+    <ciManagement>
+        <url>http://repo.fsi.cerner.corp:8080/hudson/</url>
+        <system>Hudson</system>
+    </ciManagement>
+    <modules>
+        <module>oen-common-test-functional-millennium</module>
+        <module>oen-common-test-millennium</module>
+    </modules>
+    <properties>
+        <doclint>none</doclint>
+    </properties>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.cerner.fsi.oen</groupId>
+                <artifactId>oen-dependency-pom-millennium-test</artifactId>
+                <version>${project.version}</version>
+                <scope>import</scope>
+                <type>pom</type>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    <dependencies>
+
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-dependency-pom-millennium-test</artifactId>
+            <scope>test</scope>
+            <type>pom</type>
+        </dependency>
+
+        <!-- System Integration Testing -->
+        <dependency>
+            <groupId>com.cerner.fsi.testing</groupId>
+            <artifactId>common-test-misc</artifactId>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- OpenEngine Millennium Test Utilities -->
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-millennium-common</artifactId>
+            <type>test-jar</type>
+            <scope>compile</scope>
+        </dependency>
+
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>enforce-banned-dependencies</id>
+                        <configuration>
+                            <rules>
+                                <bannedDependencies>
+                                    <includes>
+                                        <!-- Allow all Cerner Millennium dependencies. -->
+                                        <include>com.cerner.*</include>
+                                    </includes>
+                                </bannedDependencies>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<defaultSubscriptions xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="schema/oen-config-default-subscriptions.xsd">
+
+	<workPools />
+	<steps />
+
+	<subscriptions>
+
+		<!-- Managed Queue Events -->
+
+		<!-- Trigger enqueued into the managed queue. Nothing happens by default. -->
+		<subscription event="ManagedQueueTriggeredEvent"
+			broadcast="false">
+			<steps>
+			</steps>
+		</subscription>
+
+		<!-- Trigger removed from the managed queue. Nothing happens by default. -->
+		<subscription event="ManagedQueueDeletedEvent" broadcast="true">
+			<steps>
+			</steps>
+		</subscription>
+
+		<!-- Trigger manually skipped from the managed queue. Nothing happens by 
+			default. -->
+		<subscription event="ManagedQueueManualSkippedEvent"
+			broadcast="true">
+			<steps>
+			</steps>
+		</subscription>
+
+		<!-- Trigger replayed on the managed queue. Nothing happens by default. -->
+		<subscription event="ManagedQueueReplayedEvent"
+			broadcast="true">
+			<steps>
+			</steps>
+		</subscription>
+
+		<!-- Trigger suspended on the managed queue. Nothing happens by default. -->
+		<subscription event="ManagedQueueSuspendedEvent"
+			broadcast="true">
+			<steps>
+			</steps>
+		</subscription>
+
+	</subscriptions>
+
+</defaultSubscriptions>

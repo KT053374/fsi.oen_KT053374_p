@@ -1,0 +1,6 @@
+println "In test script"
+
+testObject.count++
+	
+println "testObject.count = " + testObject.count
+	

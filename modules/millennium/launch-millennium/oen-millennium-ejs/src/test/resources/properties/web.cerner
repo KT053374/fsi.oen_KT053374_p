@@ -1,0 +1,39 @@
+System
+{
+  Enterprise
+  {
+    Server
+    {
+      Implementations
+      {
+        OenComServiceTest
+        {
+          Service = "OenComServiceTest"
+          Class = "com.cerner.fsi.oen.millennium.ejs.service.OenComServiceTest"
+          Description = "com/cerner/fsi/oen/millennium/ejs/service/csa/OenComServiceTest.csa"
+          InitializationParameters
+          {
+          }
+        }
+         OenComServiceTest2
+          {
+            Service = "OenComServiceTest2"
+            Class = "com.cerner.fsi.oen.millennium.ejs.service.OenComServiceTest2"
+            Description = "com/cerner/fsi/oen/millennium/ejs/service/csa/OenComServiceTest2.csa"
+            InitializationParameters
+            {
+            }
+          }
+		OenControlMock
+        {
+          Service = "OenControlMock"
+          Class = "com.cerner.fsi.oen.millennium.ejs.service.OenControlMock"
+          Description = "com/cerner/fsi/oen/millennium/ejs/service/csa/OenControlMock.csa"
+          InitializationParameters
+          {
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cerner.fsi.oen</groupId>
+        <artifactId>fsi.oen</artifactId>
+        <version>3.8-SNAPSHOT</version>
+    </parent>
+    <packaging>pom</packaging>
+    <artifactId>resources</artifactId>
+    <name>resources</name>
+    <inceptionYear>2009</inceptionYear>
+    <description>Open Engine</description>
+    <url>http://repo.release.cerner.corp/main/site/com.cerner.fsi.oen/${project.artifactId}/${project.version}/
+    </url>
+    <organization>
+        <name>System Integration</name>
+        <url>http://vmfsidev1/fsi_wiki</url>
+    </organization>
+    <ciManagement>
+        <url>http://repo.fsi.cerner.corp:8080/hudson/</url>
+        <system>Hudson</system>
+    </ciManagement>
+    <developers>
+        <developer>
+            <name>Jesse Wyatt</name>
+            <id>jw010956</id>
+            <email>jesse.wyatt@cerner.com</email>
+            <organization>System Integration</organization>
+            <roles>
+                <role>owner</role>
+            </roles>
+            <organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+        </developer>
+        <developer>
+            <name>Tod Ryal</name>
+            <id>tr2292</id>
+            <email>tryal@cerner.com</email>
+            <organization>System Integration</organization>
+            <roles>
+                <role>architect</role>
+            </roles>
+            <organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+        </developer>
+        <developer>
+            <name>Steve Schultes</name>
+            <id>ss6485</id>
+            <email>sschultes@cerner.com</email>
+            <organization>System Integration</organization>
+            <roles>
+                <role>architect</role>
+            </roles>
+            <organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+        </developer>
+    </developers>
+    <modules>
+        <module>parent-poms/oen-parent-pom</module>
+        <module>parent-poms/oen-parent-pom-modules</module>
+        <module>parent-poms/oen-parent-pom-modules-osgi</module>
+        <module>parent-poms/oen-parent-pom-tests</module>
+        <module>osgi/oen-osgi-profile</module>
+    </modules>
+    <profiles>
+        <profile>
+            <id>build-millennium</id>
+            <activation>
+                <property>
+                    <name>build</name>
+                    <value>millennium</value>
+                </property>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <modules>
+                <module>millennium/dependency-poms/oen-dependency-pom-millennium</module>
+                <module>millennium/dependency-poms/oen-dependency-pom-millennium-test</module>
+            </modules>
+        </profile>
+    </profiles>
+</project>

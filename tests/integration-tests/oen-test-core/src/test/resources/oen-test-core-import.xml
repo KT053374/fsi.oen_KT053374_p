@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<context xmlns="urn:cerner:fsi:oen" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="oen-config-import.xsd" name="testContext1">
+
+	<workPools>
+	</workPools>
+
+	<steps>
+
+		<step name="route" type="Route" />
+
+	</steps>
+
+	<endpoints>
+
+		<endpoint name="sourceEndpoint1" type="Source">
+			<endpointProperties></endpointProperties>
+			<connectionAdapter type="StringListTestConnectionAdapter" />
+			<protocol type="SimpleTestProtocol" />
+			<subscriptions></subscriptions>
+		</endpoint>
+
+		<endpoint name="destinationEndpoint1" type="Destination">
+			<endpointProperties></endpointProperties>
+			<connectionAdapter type="StringListTestConnectionAdapter" />
+			<protocol type="SimpleTestProtocol" />
+			<subscriptions></subscriptions>
+		</endpoint>
+
+	</endpoints>
+
+	<comChannels>
+
+		<comChannel name="channel1" autostart="true">
+			<sourceEndpoints>
+				<endpointRef name="sourceEndpoint1" />
+			</sourceEndpoints>
+			<destinationEndpoints>
+				<endpointRef name="destinationEndpoint1" />
+			</destinationEndpoints>
+			<router type="SimpleTestRouter">
+			</router>
+			<subscriptions>
+				<subscription event="MessageFlowEvent">
+					<steps>
+						<stepRef name="route" />
+					</steps>
+				</subscription>
+			</subscriptions>
+		</comChannel>
+
+	</comChannels>
+
+</context>

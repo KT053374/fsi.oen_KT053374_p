@@ -1,0 +1,113 @@
+
+struct Request
+{
+	/**
+	*	Message id is an optional field that the caller can use to assign an unique id to the message for Open Engine
+	*   to use in logging for auditing/troubleshooting purposes.  If setting this, it is recommended that this be an 
+	*   UUID.
+	*/
+	string           messageId;
+	
+	/**
+	*	The contributor alias is the CQM contributor alias for interface that the message is originating from.
+	*/
+	string           contributor_alias;
+	
+	/**
+	*   The class is the value that will be inserted into the class column on the cqm_oeninterface_que table
+	*/
+	string           class;
+	
+	/**
+	*   The type is the value that will be inserted into the type column on the cqm_oeninterface_que table
+	*/
+	string           type;
+	
+	/**
+	*   The subtype is the value that will be inserted into the subtype column on the cqm_oeninterface_que table
+	*/
+	string           subtype;
+	
+	/**
+	*   The subtype_detail is the value that will be inserted into the subtype_detail column on the cqm_oeninterface_que table
+	*/
+    string           subtype_detail;
+    
+    /**
+    *   List of comchannels that the message is to be sent to.
+    */	
+	list(listener)   listeners;
+	
+	/**
+	*   Generic list of string name/value pairs that are related to the message.  See the link for more information.
+	*   http://vmfsidev1/fsi_wiki/index.php/OEN:CernerAreaValues
+	*/
+	list(stringList) stringList;
+
+	/**
+	*   Generic list of long name/value pairs that are related to the message.  See the link for more information.
+	*   http://vmfsidev1/fsi_wiki/index.php/OEN:CernerAreaValues
+	*/
+	list(longList)   longList;
+
+	/**
+	*   Generic list of double name/value pairs that are related to the message.  See the link for more information.
+	*   http://vmfsidev1/fsi_wiki/index.php/OEN:CernerAreaValues
+	*/
+	list(doubleList) doubleList;
+
+	/**
+	* A string the represents the encoding of the payload.  Valid values are binary, serialized, UTF-8, and US-ASCII
+	*/
+	string           payload_encoding;
+
+	/**
+	* The transaction to be sent to open engine.
+	*/
+	asis             payload;
+}
+
+struct failureReason
+{
+	string failure_text;
+}
+
+struct Reply
+{
+	/**
+	* A long representing the status of the message.  A value of 1 means it was successful
+	*/
+	long status;
+	
+	/**
+	* The internal message id assigned to the message.  This is typically a UUID.
+	*/
+	string messageId;
+	
+	/**
+	* The queue_id that identifies the row on the cqm_oeninterface_que table that was written to contain the transaction.
+	*/
+	double queueId;
+	
+	/**
+	* A list containing the information about the errors that occurred while attempting to route the transaction. 
+	*/
+	list(failureReason) failureReasons;
+}
+
+defindex I_RoutingService
+	structs = Reply, Request;
+	
+defmsg OenRouteMessage
+	name = "OenRouteMessage"
+	id = 1243500
+	protocol = rpc
+	request = Request
+	reply = Reply;
+	
+defsrv OenRouteService
+	service = "OenRouteService"
+	protocol = rpc
+	method = shr
+	messages = OenRouteMessage;
+	

@@ -1,0 +1,36 @@
+# Path Manipulation
+# MsgLog.java - Line 79
+80A9FE551E62A572336BE325EB02D9F1
+
+# System Information Leak: Internal
+# MsgviewAccessImpl.java - Line 144
+7120DB078C6D799A61701A889D22FA1A
+
+# System Information Leak
+# MsgLog.java - Line 83
+5A0FCBC968A20C3BC901556A32AD30F2
+
+# System Information Leak: Internal
+# MsgviewAccessImpl.java - Line 38
+257FC045DBFE89D23A9C2A9CC06E7526
+
+# System Information Leak: Internal
+# MsgviewAccessImpl.java - Line 144
+70D058FFFB999806D586CA457C65D0ED
+
+# Unchecked Return Value
+# MsgviewLogMetadata.java - Line 75
+2DE46CBA99953CB0294E7D01DDFD080F
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# Unchecked Return Value
+# MsgLog.java - Line 89
+982CB745F2F974237DACB11CAD0F9E2D
+
+# Poor Error Handling: Empty Catch Block
+# MsgviewAccessImpl.java - Line 128
+F36A6DB38CE2453030A8E939A7BEE7DB
+

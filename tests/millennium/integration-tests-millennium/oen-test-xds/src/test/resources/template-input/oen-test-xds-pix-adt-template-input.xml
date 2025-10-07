@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateInput xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="oen-template-plugin.xsd" template="CoreInboundOutbound">
+
+	<comChannel name="TestXdsPixAdtOutbound" autostart="true">
+		<sourceEndpoints>
+			<endpoint>
+				<connectionAdapter type="ServerSocket">
+					<connectionProperties>
+						<property name="localHostName" value="localhost" />
+						<property name="localPort" value="1199" />
+					</connectionProperties>
+				</connectionAdapter>
+			</endpoint>
+		</sourceEndpoints>
+		<destinationEndpoints>
+			<endpoint>
+				<connectionAdapter type="Socket">
+					<connectionProperties>
+						<property name="remoteHostName" value="localhost" />
+						<property name="remotePort" value="8443" />
+					</connectionProperties>
+				</connectionAdapter>
+			</endpoint>
+		</destinationEndpoints>
+	</comChannel>
+
+</templateInput>

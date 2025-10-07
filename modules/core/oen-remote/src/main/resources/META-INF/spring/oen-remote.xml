@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+	<!-- RMI -->
+
+	<bean id="oenRmiRegistry" class="org.springframework.remoting.rmi.RmiRegistryFactoryBean">
+		<property name="port" value="${oen.remote.rmi.port}" />
+		<property name="alwaysCreate" value="${oen.remote.create:false}" />
+	</bean>
+
+	<!-- Remoting Manager -->
+
+	<bean id="oenRemotingManager" class="com.cerner.fsi.oen.remote.RemotingManagerImpl">
+		<property name="localRemotePort" value="${oen.remote.rmi.port}" />
+		<property name="discoveryRegistryFactory" ref="discoveryRegistryFactory" />
+		<property name="registryInfoDirectory" ref="oenRegistryInfoDirectory" />
+		<property name="localRegistry" ref="oenRmiRegistry" />
+	</bean>
+
+	<bean id="discoveryRegistryFactory" class="com.cerner.fsi.oen.remote.DiscoveryRegistryFactoryImpl">
+		<property name="remoteHost" value="${oen.remote.discovery.rmi.host}" />
+		<property name="remotePort" value="${oen.remote.discovery.rmi.port}" />
+		<property name="registryInfoDirectory" ref="oenRegistryInfoDirectory" />
+		<property name="localRegistry" ref="oenRmiRegistry" />
+	</bean>
+
+	<bean id="oenRegistryInfoDirectory" class="com.cerner.fsi.oen.remote.RegistryInfoDirectoryImpl" />
+
+	<bean id="remotePortRuntimeContainer"
+		class="com.cerner.fsi.oen.remote.util.RemotePortRuntimeContainer"
+		factory-method="getInstance" destroy-method="destroy" />
+
+
+</beans>

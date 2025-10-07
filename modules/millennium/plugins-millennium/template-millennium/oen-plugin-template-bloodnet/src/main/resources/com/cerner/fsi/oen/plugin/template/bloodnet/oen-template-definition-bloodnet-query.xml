@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="urn:cerner:fsi:oen" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="oen-template-plugin.xsd">
+
+	<workPools>
+	</workPools>
+
+	<steps>
+		<step name="logError" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+		<step name="mapUriVars" type="MapMessageHeaders">
+			<stepProperties>
+				<property name="fromHeaders" value="oen.username,oen.password" />
+				<property name="toHeaders" value="oen.soap.ws.security.user,oen.soap.ws.security.password" />
+				<property name="exchange" value="true" />
+			</stepProperties>
+		</step>
+		<step name="mapSoapFault" type="MapSoapFaultToHeaders">
+			<stepProperties>
+				<property name="faultCodeHeader" value="oen.comservice.listener.response.substatuses.faultCodeHeader" />
+				<property name="faultSubCodeHeader" value="oen.comservice.listener.response.substatuses.faultSubCodeHeader" />
+				<property name="faultReasonHeader" value="oen.comservice.listener.response.substatuses.faultReasonHeader" />
+				<property name="exceptionDescriptionHeader" value="oen.comservice.listener.response.substatuses.faultReasonHeader" />
+				<property name="exchange" value="true" />
+			</stepProperties>
+		</step>
+		<step name="failMessage" type="FailMessage" />
+		<step name="skipMessage" type="SkipMessage" />
+	</steps>
+
+	<comChannel type="BloodNetQuery">
+		<comChannelProperties>
+			<property name="maxActiveMessages" value="5" />
+			<property name="maxWaitingMessages" value="2" />
+		</comChannelProperties>
+		<router type="Broadcast" />
+		<sourceEndpoints>
+			<endpoint type="Source" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="true" />
+					<!-- This should be a larger value than the Destination endpoint acknowledgmentTimeout -->
+					<property name="acknowledgmentTimeout" value="100000" />
+				</endpointProperties>
+				<connectionAdapter type="ComServiceListener">
+					<connectionProperties>
+						<property name="serviceClass" value="SOAP" />
+						<property name="serviceType" value="REQUEST_BLOODNET" />
+            <!--
+            sub type defined at com channel build time
+						<property name="serviceSubType" value="" />
+              -->
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="ComService">
+					<protocolProperties>
+						<property name="charset" value="UTF-8" />
+					</protocolProperties>
+				</protocol>
+			</endpoint>
+		</sourceEndpoints>
+		<destinationEndpoints>
+			<!-- HTTP SOAP -->
+			<endpoint type="Destination" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="true" />
+					<!-- This should be a larger value than the WebserviceClient receiveTimeout -->
+					<property name="acknowledgmentTimeout" value="99000" />
+				</endpointProperties>
+				<connectionAdapter type="WebserviceClient">
+					<connectionProperties>
+						<property name="serviceName" value="bloodService" />
+						<property name="portName" value="bloodPort" />
+						<property name="connectionTimeout" value="10000" />
+						<property name="receiveTimeout" value="95000" />						
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="Soap">
+					<protocolProperties>
+						<property name="charset" value="UTF-8" />
+						<property name="soapVersion" value="1.1" />
+						<property name="wsSecurityEnabled" value="true" />
+						<property name="outboundWsSecurityActions" value="UsernameToken,Timestamp" />						
+						<property name="passwordType" value="PasswordText" />
+						<property name="inboundWsSecurityActions" value="Timestamp" />
+					</protocolProperties>
+				</protocol>
+				<subscriptions>
+
+					<subscription event="MessageSentEvent">
+						<steps>
+							<step type="Audit" />
+							<step type="ReceiveAck" />
+						</steps>
+					</subscription>
+
+					<!-- Acknowledgment Processing -->
+					<subscription event="AckReceivedEvent" broadcast="true">
+						<subscriptionProperties>
+							<property name="disposition" value="success" />
+						</subscriptionProperties>
+						<steps>																					
+							<step type="Audit" />
+							<step type="RelayAck" />
+							<step type="ConfirmAck" />
+						</steps>
+					</subscription>
+					<subscription event="NackReceivedException" broadcast="true">
+						<subscriptionProperties>
+							<property name="disposition" value="failure" />
+						</subscriptionProperties>
+						<steps>														
+							<step type="Audit" />
+							<step type="RelayAck" />
+							<step type="ConfirmAck" />
+							<step type="FailMessage" />
+							<stepRef name="logError" />
+						</steps>
+					</subscription>					
+
+					<!-- SOAP Fault Exceptions -->
+					<subscription event="SoapFaultReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="0" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>					
+					</subscription>
+					<subscription event="SoapFaultReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="1" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>					
+					</subscription>
+					<subscription event="SoapFaultReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="2" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>					
+					</subscription>
+					<subscription event="SoapFaultReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="3" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>					
+					</subscription>
+					
+					<!-- Read Exceptions -->
+					<subscription event="ReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="0" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>					
+					</subscription>
+					<subscription event="ReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="1" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>					
+					</subscription>
+					<subscription event="ReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="2" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>					
+					</subscription>
+					<subscription event="ReadException" broadcast="true">
+						<subscriptionProperties>
+							<property name="severityLevel" value="3" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="CancelAck" />
+						</steps>					
+					</subscription>
+					
+					<!-- Receive Acknowledgment Exceptions -->
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="0" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<stepRef name="mapSoapFault" />
+							<stepRef name="failMessage" />
+							<stepRef name="skipMessage" />
+						</steps>					
+					</subscription>
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="1" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<stepRef name="mapSoapFault" />
+							<stepRef name="failMessage" />
+							<stepRef name="skipMessage" />
+						</steps>					
+					</subscription>
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="2" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<stepRef name="mapSoapFault" />
+							<stepRef name="failMessage" />
+							<stepRef name="skipMessage" />
+						</steps>					
+					</subscription>
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="3" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<stepRef name="mapSoapFault" />
+							<stepRef name="failMessage" />
+							<stepRef name="skipMessage" />
+						</steps>					
+					</subscription>
+				</subscriptions>
+			</endpoint>
+		</destinationEndpoints>	
+		<subscriptions>
+			<subscription event="MessageFlowEvent" broadcast="true">
+				<steps>
+					<step type="BloodNetActionConstantToSoapAction"/>
+					<stepRef name="mapUriVars" />
+					<step type="Route" />
+				</steps>
+			</subscription>
+		</subscriptions>	
+	</comChannel>
+
+</template>

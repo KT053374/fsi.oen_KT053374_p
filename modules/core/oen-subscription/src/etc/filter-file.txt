@@ -1,0 +1,8 @@
+# Poor Error Handling: Overly Broad Throws
+# SubscribableEventHandler.java - Line 7
+B866A6C420D205AF85AD5A63ECC1CAB8
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+

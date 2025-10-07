@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><srvxml>
+   <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="srvxml">
+         <xs:complexType>
+            <xs:sequence>
+               <xs:element name="srvdata">
+                  <xs:complexType>
+                     <xs:sequence>
+                        <xs:element name="comchannels" maxOccurs="unbounded">
+                           <xs:complexType>
+                              <xs:sequence>
+                                 <xs:element name="channel_name" type="xs:string"/>
+                              </xs:sequence>
+                           </xs:complexType>
+                        </xs:element>
+                     </xs:sequence>
+                  </xs:complexType>
+               </xs:element>
+            </xs:sequence>
+         </xs:complexType>
+      </xs:element>
+   </xs:schema>
+   <srvdata>
+      <comchannels>
+         <channel_name>STRING</channel_name>
+      </comchannels>
+   </srvdata>
+</srvxml>

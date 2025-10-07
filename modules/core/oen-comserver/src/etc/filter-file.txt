@@ -1,0 +1,32 @@
+# Poor Error Handling: Overly Broad Throws
+# OenComserver.java - Line 16
+31DA260C9D7E3FD70B87882892C929ED
+
+# System Information Leak: Internal
+# OenComserverImpl.java - Line 158
+363F7263F2C279F732D1EFB29B41F241
+
+# System Information Leak: Internal
+# OenComserverImpl.java - Line 145
+BD9E3AD0B1E48C5A0EBCCF1ADB20E041
+
+# Poor Error Handling: Overly Broad Throws
+# OenComserver.java - Line 14
+C29B1055A2208E267C88EC1AC251F08F
+
+# System Information Leak: Internal
+# OenComserverImpl.java - Line 205
+584EA956627B70161D704C154433F4F9
+
+# Poor Error Handling: Overly Broad Throws
+# OenComserver.java - Line 12
+88295024EBBCDA49E33528F18651B5CD
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# OenComserverImpl.java - Line 90
+316EAD03DFE72A1BE753C01DF408088A
+

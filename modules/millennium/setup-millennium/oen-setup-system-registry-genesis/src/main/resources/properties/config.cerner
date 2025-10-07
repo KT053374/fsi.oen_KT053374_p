@@ -1,0 +1,15 @@
+System
+{
+   	Enterprise
+   	{
+   		Domain
+   		{
+		}
+	}
+   	JDBC
+   	{
+   		Source
+   		{
+   		}
+   	}
+}

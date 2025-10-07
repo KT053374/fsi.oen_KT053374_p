@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:cerner:fsi:oen"
+	xmlns:oen="urn:cerner:fsi:oen" xmlns:jaxb="http://java.sun.com/xml/ns/jaxb"
+	jaxb:version="2.0" elementFormDefault="qualified">
+
+	<include schemaLocation="include/oen-template-common.xsd" />
+
+	<element name="template" type="oen:TemplateType">
+		<key name="workPoolNameKey">
+			<selector xpath="*/oen:workPool" />
+			<field xpath="@name" />
+		</key>
+		<keyref name="workPoolNameKeyRef" refer="oen:workPoolNameKey">
+			<selector xpath="*/oen:stepRef" />
+			<field xpath="@workPool" />
+		</keyref>
+		<key name="stepNameKey">
+			<selector xpath="*/oen:step" />
+			<field xpath="@name" />
+		</key>
+		<keyref name="stepNameKeyRef" refer="oen:stepNameKey">
+			<selector xpath="*/oen:stepRef" />
+			<field xpath="@name" />
+		</keyref>
+		<key name="endpointNameKey">
+			<selector xpath="*/oen:endpoint" />
+			<field xpath="@name" />
+		</key>
+		<keyref name="endpointNameKeyRef" refer="oen:endpointNameKey">
+			<selector xpath="*/oen:endpointRef" />
+			<field xpath="@name" />
+		</keyref>
+	</element>
+
+	<complexType name="TemplateType">
+		<sequence>
+			<element name="workPools" type="oen:WorkPoolTemplateListType"
+				minOccurs="0" />
+			<element name="steps" minOccurs="0">
+				<complexType>
+					<sequence>
+						<element name="step" type="oen:NamedStepTemplateType"
+							minOccurs="0" maxOccurs="unbounded" />
+					</sequence>
+				</complexType>
+			</element>
+			<element name="endpoints" minOccurs="0">
+				<complexType>
+					<sequence>
+						<element name="endpoint" type="oen:NamedEndpointTemplateDefinitionType"
+							minOccurs="0" maxOccurs="unbounded" />
+					</sequence>
+				</complexType>
+			</element>
+			<element name="comChannel">
+				<complexType>
+					<complexContent>
+						<extension base="oen:BaseComChannelTemplateType">
+							<sequence>
+								<element name="sourceEndpoints" type="oen:EndpointTemplateDefinitionListType"
+									minOccurs="0" />
+								<element name="destinationEndpoints" type="oen:EndpointTemplateDefinitionListType"
+									minOccurs="0" />
+								<element name="subscriptions"
+									type="oen:SubscriptionTemplateDefinitionListType" minOccurs="0" />
+							</sequence>
+						</extension>
+					</complexContent>
+				</complexType>
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="NamedEndpointTemplateDefinitionType">
+		<complexContent>
+			<extension base="oen:NamedEndpointTemplateType">
+				<sequence>
+					<element name="subscriptions" type="oen:SubscriptionTemplateDefinitionListType"
+						minOccurs="0" />
+				</sequence>
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="EndpointTemplateDefinitionListType">
+		<sequence>
+			<element name="endpointRef" minOccurs="0" maxOccurs="unbounded">
+				<complexType>
+					<attribute name="name" type="string" use="required" />
+				</complexType>
+			</element>
+			<element name="endpoint" type="oen:EndpointTemplateDefinitionType"
+				minOccurs="0" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="StepTemplateDefinitionListType">
+		<sequence>
+			<element name="stepRef" minOccurs="0" maxOccurs="unbounded">
+				<complexType>
+					<attribute name="name" type="string" use="required" />
+					<attribute name="optional" type="boolean" default="false" />
+				</complexType>
+			</element>
+			<element name="step" type="oen:StepTemplateDefinitionType"
+				minOccurs="0" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="SubscriptionTemplateDefinitionListType">
+		<sequence>
+			<element name="subscription" type="oen:SubscriptionTemplateDefinitionType"
+				minOccurs="0" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="EndpointTemplateDefinitionType">
+		<complexContent>
+			<extension base="oen:BaseEndpointTemplateType">
+				<sequence>
+					<element name="subscriptions" type="oen:SubscriptionTemplateDefinitionListType"
+						minOccurs="0" />
+				</sequence>
+				<attribute name="min" type="int" />
+				<attribute name="max" type="int" />
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="StepTemplateDefinitionType">
+		<complexContent>
+			<extension base="oen:BaseStepTemplateType">
+				<attribute name="optional" type="boolean" default="false" />
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="SubscriptionTemplateDefinitionType">
+		<complexContent>
+			<extension base="oen:BaseSubscriptionTemplateType">
+				<sequence>
+					<element name="steps"
+						type="oen:SubscriptionStepTemplateDefinitionListType" />
+				</sequence>
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="SubscriptionStepTemplateDefinitionListType">
+		<choice minOccurs="0" maxOccurs="unbounded">
+			<element name="stepRef" minOccurs="0" maxOccurs="unbounded">
+				<complexType>
+					<attribute name="name" type="string" use="required" />
+					<attribute name="optional" type="boolean" default="false" />
+					<attributeGroup ref="oen:SubscriptionStepTemplateAttributeGroup" />
+				</complexType>
+			</element>
+			<element name="step" minOccurs="0" maxOccurs="unbounded">
+				<complexType>
+					<complexContent>
+						<extension base="oen:StepTemplateDefinitionType">
+							<attributeGroup ref="oen:SubscriptionStepTemplateAttributeGroup" />
+						</extension>
+					</complexContent>
+				</complexType>
+			</element>
+		</choice>
+	</complexType>
+
+</schema>

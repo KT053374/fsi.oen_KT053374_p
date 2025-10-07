@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE foo [<!ELEMENT defaultSubscriptions ANY ><!ENTITY xxe SYSTEM "file://./src/test/resources/test-data/file.txt" >]>
+<defaultSubscriptions xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="schema/oen-config-default-subscriptions.xsd">
+	<!-- Default Work Pools -->
+	<workPools>
+	</workPools>
+
+	<!-- Default Steps -->
+	<steps>
+		<step name="logDebug" type="Log">
+			<stepProperties>
+				<property name="level" value="debug" />				
+			</stepProperties>
+		</step>
+		<step name="confirmAck" type="ConfirmAck">
+			<stepProperties>&xxe;</stepProperties>
+		</step>
+	</steps>
+	<subscriptions>
+	</subscriptions>
+</defaultSubscriptions>

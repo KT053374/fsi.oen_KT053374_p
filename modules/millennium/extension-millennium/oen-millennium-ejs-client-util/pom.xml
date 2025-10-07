@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cerner.fsi.oen</groupId>
+        <artifactId>extension-millennium</artifactId>
+        <version>3.8-SNAPSHOT</version>
+    </parent>
+    <packaging>jar</packaging>
+    <artifactId>oen-millennium-ejs-client-util</artifactId>
+    <name>oen-millennium-ejs-client-util</name>
+    <inceptionYear>2015</inceptionYear>
+    <description>Open Engine</description>
+    <url>http://repo.release.cerner.corp/main/site/com.cerner.fsi.oen/${project.artifactId}/${project.version}/</url>
+    <organization>
+        <name>System Integration</name>
+        <url>http://vmfsidev1/fsi_wiki</url>
+    </organization>
+    <ciManagement>
+        <url>http://repo.fsi.cerner.corp:8080/hudson/</url>
+        <system>Hudson</system>
+    </ciManagement>
+    <developers>
+        <developer>
+            <name>Neal Johnson</name>
+            <id>nj031996</id>
+            <email>neal.johnson@cerner.com</email>
+            <organization>System Integration</organization>
+            <roles>
+                <role>engineer</role>
+            </roles>
+            <organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+        </developer>
+    </developers>
+    <properties>
+        <doclint>none</doclint>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>com.cerner.fsi.common</groupId>
+            <artifactId>si-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>system-enterprise-data</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-remote</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-schema</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-stats</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-subscription</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-subscription-jmx-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-work</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-work-jmx-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-millennium-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-millennium-ejs-client</artifactId>
+        </dependency>       
+    </dependencies>
+</project>

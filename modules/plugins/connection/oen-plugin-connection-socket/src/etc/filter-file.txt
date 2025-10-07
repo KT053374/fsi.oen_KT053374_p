@@ -1,0 +1,48 @@
+# Unreleased Resource: Sockets
+# ServerSocketConnectionAdapter.java - Line 101
+A7EA8A808491F80BB51DE8DAAFFBCD74
+
+# Unreleased Resource: Sockets
+# SocketConnectionAdapter.java - Line 102
+703F9CAB9148633F4356DCB488173BBB
+
+# Null Dereference
+# SelectorWorker.java - Line 318
+C39488FEB88ED6430DE484FD45882BBB
+
+# Unchecked Return Value
+# SelectorWorker.java - Line 202
+4B314EF56E87C042C8A1FDEFDEB57DAD
+
+# Poor Error Handling: Overly Broad Throws
+# SocketConnectionAdapter.java - Line 52
+405B1A3B96DFB4E9ACCEC10D164D2B1E
+
+# Unchecked Return Value
+# SelectorWorker.java - Line 385
+656FC5C80CC82B8492C77F007CCB4C17
+
+# System Information Leak: Internal
+# SelectorWorker.java - Line 256
+78E0B62E37FD43D474057E7349CC82C8
+
+# Poor Error Handling: Overly Broad Throws
+# ServerSocketConnectionAdapter.java - Line 61
+C18743329BF71A1D51247B2C75BE0101
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# SelectorWorker.java - Line 114
+C26B3C95027EDD9041B957F77522D26E
+
+# System Information Leak: Internal
+# SelectorWorker.java - Line 284
+D27394BDFA0898BA95D5E6F159A338EB
+
+# Poor Error Handling: Overly Broad Throws
+# BaseSocketConnectionAdapter.java - Line 32
+CF0E8C6BA1BBD37EA38F175C86D49A4A
+

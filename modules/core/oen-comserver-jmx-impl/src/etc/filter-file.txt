@@ -1,0 +1,48 @@
+# Race Condition: Singleton Member Field
+# ResidentComserverMBeanFacade.java - Line 109
+95F682EABA7156C7BC94F77B90FE9757
+
+# Race Condition: Singleton Member Field
+# ResidentComserverMBeanFacade.java - Line 127
+C8E51C595F0A0735E5FC7B0053F180BA
+
+# System Information Leak: Internal
+# ResidentComserverMBeanFacade.java - Line 93
+A436B409EAB81B6F4818D59B29AAAF7E
+
+# System Information Leak: Internal
+# ResidentComserverMBeanFacade.java - Line 272
+D9AB08E0A8DF1AFB8C240311BF95483E
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 157
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# ComserverOsgiLifecycleListener.java - Line 60
+24A8AD4DEF45527C9D3709D9224DCA4F
+
+# System Information Leak: Internal
+# ResidentComserverMBeanFacade.java - Line 244
+A9FC8A70356099DF802D0FF58C378043
+
+# System Information Leak: Internal
+# ComserverOsgiLifecycleListener.java - Line 78
+AC4DB7084A4053E1B1EF59898053A7A4
+
+# System Information Leak: Internal
+# ResidentComserverMBeanFacade.java - Line 116
+95CF296D61A00A1A24756E1984457F79
+
+# System Information Leak: Internal
+# ResidentComserverMBeanFacade.java - Line 72
+3103E9352126D12671FB0511636DA527
+
+# System Information Leak: Internal
+# ResidentComserverMBeanFacade.java - Line 222
+5FC461F74765D2BBEF64E05F278708B1
+
+# System Information Leak: Internal
+# ResidentComserverMBeanFacade.java - Line 204
+D98345CCC88E3C393785558F01DDEF0F
+

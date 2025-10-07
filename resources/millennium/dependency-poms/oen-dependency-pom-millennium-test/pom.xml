@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cerner.fsi.oen</groupId>
+        <artifactId>oen-dependency-pom-millennium</artifactId>
+        <version>3.8-SNAPSHOT</version>
+        <relativePath>../oen-dependency-pom-millennium/pom.xml</relativePath>
+    </parent>
+    <packaging>pom</packaging>
+    <artifactId>oen-dependency-pom-millennium-test</artifactId>
+    <name>oen-dependency-pom-millennium-test</name>
+    <inceptionYear>2016</inceptionYear>
+    <description>Open Engine POM for Cerner Millennium test dependencies</description>
+    <url>http://repo.release.cerner.corp/main/site/com.cerner.fsi.oen/${project.artifactId}/${project.version}/
+    </url>
+    <organization>
+        <name>System Integration</name>
+        <url>http://vmfsidev1/fsi_wiki</url>
+    </organization>
+    <ciManagement>
+        <url>http://repo.fsi.cerner.corp:8080/hudson/</url>
+        <system>Hudson</system>
+    </ciManagement>
+    <developers>
+        <developer>
+            <name>Jesse Wyatt</name>
+            <id>jw010956</id>
+            <email>jesse.wyatt@cerner.com</email>
+            <organization>System Integration</organization>
+            <roles>
+                <role>owner</role>
+                <role>architect</role>
+            </roles>
+            <organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+        </developer>
+    </developers>
+    <properties>
+        <doclint>none</doclint>
+    </properties>
+    <dependencyManagement>
+        <dependencies>
+
+            <!-- OpenEngine Millennium Test Utilities -->
+            <dependency>
+                <groupId>com.cerner.fsi.oen</groupId>
+                <artifactId>oen-millennium-common</artifactId>
+                <type>test-jar</type>
+                <version>${project.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.fsi.oen.plugin</groupId>
+                <artifactId>oen-plugin-step-access-audit</artifactId>
+                <type>test-jar</type>
+                <version>${project.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- System Integration Test Utilities -->
+            <dependency>
+                <groupId>com.cerner.fsi.xds</groupId>
+                <artifactId>si-common-xds-metadata</artifactId>
+                <type>test-jar</type>
+                <version>5.4</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.fsi.testing</groupId>
+                <artifactId>common-test-misc</artifactId>
+                <version>1.0-SNAPSHOT</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- Cerner Millennium JUnit Madhatter -->
+            <dependency>
+                <groupId>com.cerner.system.enterprise</groupId>
+                <artifactId>junit-madhatter-enterprise-server</artifactId>
+                <version>2.1</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.system.enterprise</groupId>
+                <artifactId>junit-madhatter-enterprise-client</artifactId>
+                <version>3.0</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.junit.madhatter</groupId>
+                <artifactId>junit-madhatter</artifactId>
+                <version>2.0</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.junit4.madhatter</groupId>
+                <artifactId>junit4-madhatter-jaas</artifactId>
+                <version>1.1</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.security.enterprise</groupId>
+                <artifactId>junit-madhatter-enterprise-jaas</artifactId>
+                <version>2.0</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.system.code</groupId>
+                <artifactId>junit-madhatter-code</artifactId>
+                <version>2.0.1</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- MSVC Test Utils -->
+            <dependency>
+                <groupId>com.cerner.msvc.testing.code</groupId>
+                <artifactId>code-common-test-util</artifactId>
+                <version>1.5</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.testing.alias</groupId>
+                <artifactId>alias-common-test-util</artifactId>
+                <version>2.1</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.testing.contributorsystem</groupId>
+                <artifactId>contributor-system-common-test-util</artifactId>
+                <version>1.0</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.testing.encounter</groupId>
+                <artifactId>encounter-common-test-util</artifactId>
+                <version>1.3</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.testing.organization</groupId>
+                <artifactId>organization-common-test-util</artifactId>
+                <version>1.1</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.testing.person</groupId>
+                <artifactId>person-common-test-util</artifactId>
+                <version>1.5</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.testing.longtext</groupId>
+                <artifactId>longtext-common-test-util</artifactId>
+                <version>1.1</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- System Integration Test Utilties -->
+            <dependency>
+                <groupId>com.cerner.fsi.testing</groupId>
+                <artifactId>common-junit</artifactId>
+                <version>1.0</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- System Integration Document -->
+            <dependency>
+                <groupId>com.cerner.fsi.document</groupId>
+                <artifactId>si-document-validation</artifactId>
+                <version>1.0-MU3-SNAPSHOT</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- Security Auditing Mock -->
+            <dependency>
+                <groupId>com.cerner.security.auditing</groupId>
+                <artifactId>security-auditing-mock</artifactId>
+                <version>6.0.1</version>
+                <scope>test</scope>
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.jmock</groupId>
+                        <artifactId>jmock</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>org.jmock</groupId>
+                        <artifactId>jmock-junit4</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>org.jmock</groupId>
+                        <artifactId>jmock-legacy</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+
+            <!-- Clinical Event Helpers -->
+            <dependency>
+                <groupId>com.cerner.mid</groupId>
+                <artifactId>msvc-clininfo-mid</artifactId>
+                <version>1.4</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.clinicalevent</groupId>
+                <artifactId>dataaccess-clinicalevent</artifactId>
+                <version>2.6</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.clinicalevent</groupId>
+                <artifactId>msvc-clinicalevent</artifactId>
+                <version>2.6</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.clinicalevent</groupId>
+                <artifactId>dataaccess-clinicalevent-niger</artifactId>
+                <version>2.7</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.clinicalevent</groupId>
+                <artifactId>msvc-clinicalevent-amazon</artifactId>
+                <version>2.8</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.clinicalevent</groupId>
+                <artifactId>msvc-clinicalevent-test-util</artifactId>
+                <version>2.8</version>
+                <scope>test</scope>
+                <exclusions>
+                    <exclusion>
+                        <groupId>com.cerner.msvc.test.documentation</groupId>
+                        <artifactId>msvc-results-core-test-util</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>com.cerner.msvc.test.documentation</groupId>
+                        <artifactId>results-testing-util</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.test.messaging</groupId>
+                <artifactId>messaging-jdbc-data-generator</artifactId>
+                <version>3.0</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.documentation</groupId>
+                <artifactId>msvc-results-security</artifactId>
+                <version>2.1</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.documentation</groupId>
+                <artifactId>msvc-results-security-manaslu</artifactId>
+                <version>2.1.1</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cerner.msvc.documentation</groupId>
+                <artifactId>results-testing-util</artifactId>
+                <version>2.1</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- Hamcrest matchers -->
+            <dependency>
+                <groupId>org.hamcrest</groupId>
+                <artifactId>hamcrest-all</artifactId>
+                <version>1.3</version>
+                <scope>test</scope>
+            </dependency>
+
+        </dependencies>
+    </dependencyManagement>
+    <dependencies>
+
+        <!-- System Logging -->
+        <dependency>
+            <groupId>com.cerner.system.instrument</groupId>
+            <artifactId>system-instrument-logging-jdk</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- IBM MQ -->
+        <dependency>
+            <groupId>com.ibm</groupId>
+            <artifactId>com.ibm.mq</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.ibm</groupId>
+            <artifactId>com.ibm.mq.pcf</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.ibm</groupId>
+            <artifactId>com.ibm.mqjms</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.ibm</groupId>
+            <artifactId>dhbcore</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.resource</groupId>
+            <artifactId>connector</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.jms</groupId>
+            <artifactId>jms</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.transaction</groupId>
+            <artifactId>jta</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Oracle -->
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc8</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.oracle.database.nls</groupId>
+            <artifactId>orai18n</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+</project>

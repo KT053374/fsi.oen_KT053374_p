@@ -1,0 +1,20 @@
+# Poor Error Handling: Overly Broad Throws
+# ExceptionHandler.java - Line 5
+E83A8B3C5E168AA7AE6077CDAF5CA3C1
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# WorkManager.java - Line 95
+7FAF638A5ED169898813BD3426F181CF
+
+# System Information Leak: Internal
+# Work.java - Line 85
+D1D64845B6D6F48E80373B403F6FE37C
+
+# System Information Leak
+# Work.java - Line 87
+946BFDF5FE5080B506ED9BE1DB2469CC
+

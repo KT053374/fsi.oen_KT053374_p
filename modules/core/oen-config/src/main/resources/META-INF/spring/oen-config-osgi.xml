@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:osgi="http://www.springframework.org/schema/osgi"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd
+		http://www.springframework.org/schema/osgi http://www.springframework.org/schema/osgi/spring-osgi.xsd">
+
+	<!-- Imported Services -->
+
+	<osgi:reference id="oenPluginRegistry" bean-name="oenPluginRegistry"
+		interface="com.cerner.fsi.oen.plugin.OenPluginRegistry" />
+
+	<osgi:reference id="oenTransactionManager"
+		interface="org.springframework.transaction.PlatformTransactionManager"
+		bean-name="oenTransactionManager" />
+
+	<osgi:reference id="oenClassMappings" bean-name="oenClassMappings"
+		interface="com.cerner.fsi.oen.common.util.ClassMappings" />
+
+	<osgi:set id="oenContextReferences"
+		interface="com.cerner.fsi.oen.model.context.OenContextReference"
+		cardinality="0..N">
+		<osgi:listener ref="oenContextLookup" bind-method="refreshOenContextReferences" />
+	</osgi:set>
+
+	<osgi:reference id="oenContextDao"
+		interface="com.cerner.fsi.oen.config.dao.context.OenContextDao"
+		bean-name="oenContextDao" cardinality="0..1" />
+
+	<osgi:reference id="comChannelDao"
+		interface="com.cerner.fsi.oen.config.dao.comchannel.ComChannelDao"
+		bean-name="comChannelDao" cardinality="0..1" />
+
+	<osgi:reference id="endpointDao"
+		interface="com.cerner.fsi.oen.config.dao.endpoint.EndpointDao"
+		bean-name="endpointDao" cardinality="0..1" />
+
+	<osgi:reference id="stepDao"
+		interface="com.cerner.fsi.oen.config.dao.step.StepDao" bean-name="stepDao"
+		cardinality="0..1" />
+
+	<osgi:reference id="workPoolDao"
+		interface="com.cerner.fsi.oen.config.dao.workpool.WorkPoolDao"
+		bean-name="workPoolDao" cardinality="0..1" />
+
+	<!-- Exported Services -->
+
+	<osgi:service ref="oenNotificationMappings"
+		interface="com.cerner.fsi.oen.config.notification.OenNotificationMappings" />
+
+	<osgi:service ref="oenConfig" interface="com.cerner.fsi.oen.config.OenConfig"
+		context-class-loader="service-provider" />
+
+	<osgi:service ref="oenDefaultConfig"
+		interface="com.cerner.fsi.oen.schema.config.OenDefaultConfig"
+		context-class-loader="service-provider" />
+
+	<osgi:service ref="oenDefaultLaunchParameters"
+		interface="com.cerner.fsi.oen.config.defaults.OenDefaultLaunchParameters"
+		context-class-loader="service-provider" />
+
+	<osgi:service ref="oenContextConfig"
+		interface="com.cerner.fsi.oen.config.context.OenContextConfig"
+		context-class-loader="service-provider" />
+
+</beans>

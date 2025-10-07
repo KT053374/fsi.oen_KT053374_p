@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<project>
+    <body>
+        <menu name="Documentation">
+            <item name="About" href="index.html"/>
+            <item name="Fortify FPR" href="fpr/${project.artifactId}-${project.version}.fpr"/>
+        </menu>
+        ${reports}
+    </body>
+</project>

@@ -1,0 +1,24 @@
+# Poor Error Handling: Throw Inside Finally
+# JaxbUtils.java - Line 102
+4C254458B7743278520F810BDED904BC
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# XML Entity Expansion Injection
+# JaxbUtils.java - Line 118
+6277760742DBED3A25D0CE4C2A2A474A
+
+# XML Entity Expansion Injection
+# StringToSAXSourceTypeConverter.java - Line 30
+D5A9466DB2C5C5F367F679B244F364C5
+
+# System Information Leak: Internal
+# JaxbUtils.java - Line 97
+AA7C88F732215D70B7624EB257F0E2FB
+
+# System Information Leak: Internal
+# JaxbUtils.java - Line 91
+C20F8C4A5317E3416753346C2473FF1D
+

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateInput xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="oen-template-plugin.xsd" template="HaadFileSubmissionOutbound">
+
+	<comChannel name="TestFileSubmissionOutbound" autostart="true">
+		<sourceEndpoints>
+			<endpoint />
+		</sourceEndpoints>
+		<destinationEndpoints>
+			<endpoint>
+				<connectionAdapter type="WebserviceClient">
+					<connectionProperties>
+						<property name="serviceName" value="HaadWebservices" />
+						<property name="portName" value="HaadWebservicesSoap12" />
+						<property name="endpointAddress"
+							value="http://ipvmfsibt01:8080/haad-test-harness/services/WebservicesSoap" />
+					</connectionProperties>
+				</connectionAdapter>
+			</endpoint>
+		</destinationEndpoints>
+	</comChannel>
+
+</templateInput>

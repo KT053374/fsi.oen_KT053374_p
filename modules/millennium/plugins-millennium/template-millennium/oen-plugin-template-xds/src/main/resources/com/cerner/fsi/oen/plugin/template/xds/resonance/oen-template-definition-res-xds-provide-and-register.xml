@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="urn:cerner:fsi:oen" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="oen-template-plugin.xsd">
+
+	<workPools>
+	</workPools>
+
+	<steps>
+
+		<step name="logError" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+		<step name="logWarning" type="Log">
+			<stepProperties>
+				<property name="level" value="warn" />
+			</stepProperties>
+		</step>
+		<step name="logInfo" type="Log">
+			<stepProperties>
+				<property name="level" value="info" />
+			</stepProperties>
+		</step>
+
+		<step name="delay" type="Delay">
+			<stepProperties>
+				<property name="severityMultiplier" value="30" />
+			</stepProperties>
+		</step>
+		<step name="closeComChannel" type="CloseComChannel" />
+		<step name="resendMessage" type="ResendMessage" />
+
+		<step name="confirmAck" type="ConfirmAck" />
+		<step name="cancelAck" type="CancelAck" />
+
+		<step name="beginFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+		<step name="beginRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="route" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="route" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+		<step name="rollbackTransformTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="transform" />
+				<property name="phase" value="rollback" />
+			</stepProperties>
+		</step>
+
+		<step name="exportAuditEventSuccess" type="AccessAudit">
+			<stepProperties>
+				<property name="eventName" value="Export" />
+				<property name="success" value="true" />
+			</stepProperties>
+		</step>
+		<step name="exportAuditEventFailure" type="AccessAudit">
+			<stepProperties>
+				<property name="eventName" value="Export" />
+				<property name="success" value="false" />
+			</stepProperties>
+		</step>
+
+		<step name="updateSubmissionStatus" type="ScriptMessage">
+			<stepProperties>
+				<property name="scriptName" value="xds_update_status.groovy" />
+			</stepProperties>
+		</step>
+
+		<step name="customScriptOut" type="ScriptMessage">
+			<stepProperties>
+				<property name="scriptGroupName" value="Out" />
+				<property name="scriptLoaderName" value="groovyDynamicFileOnly" />
+			</stepProperties>
+		</step>
+
+	</steps>
+
+	<comChannel type="XdsProvideAndRegisterOutbound">
+		<router type="Broadcast" />
+		<sourceEndpoints>
+			<endpoint type="Source" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="false" />
+				</endpointProperties>
+				<connectionAdapter type="ComChannelListener" />
+				<protocol type="ComChannel">
+					<protocolProperties>
+						<property name="charset" value="null" />
+						<property name="applicationProtocolName" value="XDS" />
+						<property name="applicationProtocolVersion" value="b" />
+					</protocolProperties>
+				</protocol>
+			</endpoint>
+		</sourceEndpoints>
+		<destinationEndpoints>
+
+			<!-- XDS Repository -->
+			<endpoint type="Destination" min="1" max="1">
+				<connectionAdapter type="WebserviceClient">
+					<connectionProperties>
+						<property name="namespace" value="urn:ihe:iti:xds-b:2007" />
+						<property name="serviceName" value="DocumentRepository_Service" />
+						<property name="portName" value="DocumentRepository_Port_Soap12" />
+						<property name="sslEnabled" value="true" />
+						<property name="verifyHost" value="false" />
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="Xds">
+					<protocolProperties>
+						<property name="mtomEnabled" value="true" />
+						<property name="wsSecurityEnabled" value="true" />
+						<property name="signKeyIdentifier" value="DirectReference" />
+						<property name="outboundWsSecurityActions" value="Timestamp,Signature" />
+						<property name="inboundWsSecurityActions" value="Timestamp,Signature" />
+						<property name="signatureParts"
+							value="{Element}{http://www.w3.org/2005/08/addressing}Action" />
+						<property name="useSingleCertificate" value="true" />
+						<property name="loadDefaultTrust" value="false" />
+						<property name="signKeyAlias" />
+					</protocolProperties>
+				</protocol>
+				<subscriptions>
+
+					<subscription event="MessageSentEvent">
+						<steps>
+							<step type="Audit" />
+							
+							<stepRef name="updateSubmissionStatus" />
+							
+							<step type="ReceiveAck" />
+						</steps>
+					</subscription>
+
+					<!-- Acknowledgment Processing -->
+
+					<!-- Success -->
+					<subscription event="EbXmlAckReceivedEvent" broadcast="false">
+						<subscriptionProperties>
+							<property name="applicationProtocolName" value="XDS" />
+							<property name="soapAction"
+								value="urn:ihe:iti:2007:ProvideAndRegisterDocumentSet-b" />
+							<property name="disposition" value="success" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="updateSubmissionStatus" />
+							<stepRef name="exportAuditEventSuccess" />
+							<stepRef name="confirmAck" />
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+
+					<!-- Warning -->
+					<subscription event="EbXmlAckReceivedEvent" broadcast="false">
+						<subscriptionProperties>
+							<property name="applicationProtocolName" value="XDS" />
+							<property name="soapAction"
+								value="urn:ihe:iti:2007:ProvideAndRegisterDocumentSet-b" />
+							<property name="disposition" value="warning" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logWarning" />
+							<stepRef name="updateSubmissionStatus" />
+							<stepRef name="exportAuditEventSuccess" />
+							<stepRef name="confirmAck" />
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+
+					<!-- Retry -->
+					<subscription event="EbXmlNackReceivedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="applicationProtocolName" value="XDS" />
+							<property name="soapAction"
+								value="urn:ihe:iti:2007:ProvideAndRegisterDocumentSet-b" />
+							<property name="severityLevel" value="1" />
+							<property name="tryCount" value="10" />
+							<property name="disposition" value="retry" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<stepRef name="cancelAck" />
+							<stepRef name="delay" />
+							<stepRef name="resendMessage" />
+						</steps>
+					</subscription>
+					<subscription event="EbXmlNackReceivedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="applicationProtocolName" value="XDS" />
+							<property name="soapAction"
+								value="urn:ihe:iti:2007:ProvideAndRegisterDocumentSet-b" />
+							<property name="severityLevel" value="2" />
+							<property name="tryCount" value="40" />
+							<property name="disposition" value="retry" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<stepRef name="cancelAck" />
+							<stepRef name="delay" />
+							<stepRef name="resendMessage" />
+						</steps>
+					</subscription>
+					<subscription event="EbXmlNackReceivedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="applicationProtocolName" value="XDS" />
+							<property name="soapAction"
+								value="urn:ihe:iti:2007:ProvideAndRegisterDocumentSet-b" />
+							<property name="severityLevel" value="3" />
+							<property name="tryCount" value="1" />
+							<property name="disposition" value="retry" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<stepRef name="updateSubmissionStatus" />
+							<stepRef name="exportAuditEventFailure" />
+							<stepRef name="cancelAck" />
+							<stepRef name="closeComChannel" />
+						</steps>
+					</subscription>
+
+					<!-- Failure -->
+					<subscription event="EbXmlNackReceivedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="applicationProtocolName" value="XDS" />
+							<property name="soapAction"
+								value="urn:ihe:iti:2007:ProvideAndRegisterDocumentSet-b" />
+							<property name="disposition" value="failure" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<stepRef name="updateSubmissionStatus" />
+							<stepRef name="exportAuditEventFailure" />
+							<stepRef name="confirmAck" />
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+					
+					<subscription event="GeneralMessageLevelException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="3" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<stepRef name="closeComChannel" />
+						</steps>
+					</subscription>
+
+				</subscriptions>
+			</endpoint>
+
+			<!-- PIX Manager Channel -->
+			<endpoint type="Destination" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="true" />
+				</endpointProperties>
+				<connectionAdapter type="ComChannelContributor">
+					<connectionProperties>
+						<property name="channelType" value="XdsPixManagerQueryOutbound" />
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="ComChannel">
+					<protocolProperties>
+						<property name="charset" value="null" />
+					</protocolProperties>
+				</protocol>
+
+				<subscriptions>
+
+					<subscription event="AckReceivedEvent" broadcast="true">
+						<steps>
+							<step type="ScriptMessage">
+								<stepProperties>
+									<property name="scriptName" value="xds_pix_query_response.groovy" />
+								</stepProperties>
+							</step>
+							<stepRef name="confirmAck" />
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+									
+					<subscription event="GeneralMessageLevelException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="3" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<stepRef name="closeComChannel" />
+						</steps>
+					</subscription>
+
+				</subscriptions>
+			</endpoint>
+
+		</destinationEndpoints>
+		<subscriptions>
+
+			<subscription event="MessageFlowEvent" broadcast="true">
+				<steps>
+					<stepRef name="beginFlowTx" />
+					<step type="XdsTransform" />
+					<stepRef name="commitFlowTx" />
+				</steps>
+			</subscription>
+
+			<subscription event="XdsProcessEvent" broadcast="false">
+				<subscriptionProperties>
+					<property name="processType" value="XDSSubmissionSet" />
+				</subscriptionProperties>
+				<steps>
+
+					<!-- Begin the nested route transaction that will be completed by the 
+						acknowledgment. -->
+					<stepRef name="beginRouteTx" />
+					
+					<stepRef name="customScriptOut" />
+
+					<step type="XdsAudit" />
+
+					<!-- Route to the XDS repository webservice -->
+					<step type="Route">
+						<stepProperties>
+							<property name="filters" value="conn { WebserviceClient }" />
+						</stepProperties>
+					</step>
+
+				</steps>
+			</subscription>
+
+			<subscription event="XdsTransformException" broadcast="false">
+				<steps>
+					<stepRef name="logError" />
+					<stepRef name="updateSubmissionStatus" />
+					<stepRef name="rollbackTransformTx" />
+				</steps>
+			</subscription>
+			
+			<subscription event="GeneralProcessLevelException">
+				<subscriptionProperties>
+					<property name="severityLevel" value="3" />
+					<property name="tryCount" value="1" />
+				</subscriptionProperties>
+				<steps>
+					<stepRef name="logError" />
+					<stepRef name="closeComChannel" />
+				</steps>
+			</subscription>
+
+		</subscriptions>
+	</comChannel>
+
+</template>

@@ -1,0 +1,11 @@
+<!DOCTYPE aspectj PUBLIC
+        "-//AspectJ//DTD//EN" "http://www.eclipse.org/aspectj/dtd/aspectj.dtd">
+<aspectj>
+	<weaver>
+		<include within="com.cerner.fsi.oen..*" />
+	</weaver>
+	<aspects>
+		<aspect name="com.cerner.fsi.oen.OenMethodExecutionTracingAspect" />
+		<aspect name="com.cerner.fsi.oen.jmx.MBeanExceptionLoggingAspect" />
+	</aspects>
+</aspectj>

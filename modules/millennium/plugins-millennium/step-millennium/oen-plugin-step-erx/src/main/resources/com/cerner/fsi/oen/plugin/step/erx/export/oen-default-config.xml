@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<defaultSubscriptions xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="schema/oen-config-default-subscriptions.xsd">
+
+	<workPools>
+	</workPools>
+
+	<steps>
+
+		<step name="logError" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+
+		<step name="closeComChannel" type="CloseComChannel" />
+
+		<step name="skipMessage" type="SkipMessage" />
+
+	</steps>
+
+	<subscriptions>
+
+		<subscription event="GeneralProcessLevelException"
+					  broadcast="false">
+			<subscriptionProperties>
+				<property name="messageClass" value="Erx" />
+				<property name="severityLevel" value="3" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="skipMessage" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+	</subscriptions>
+
+</defaultSubscriptions>

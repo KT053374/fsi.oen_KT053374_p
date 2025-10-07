@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+	<context:property-placeholder />
+
+	<!-- Context -->
+
+	<bean id="oenContextReference"
+		class="com.cerner.fsi.oen.model.context.OenContextReferenceImpl">
+		<constructor-arg ref="oenContext" />
+	</bean>
+
+	<bean id="oenContext"
+		class="com.cerner.fsi.oen.model.context.spring.SpringOenContext">
+		<constructor-arg value="${oen.comserver.context.name}" />
+		<property name="stepManager" ref="stepManager" />
+		<property name="workManager" ref="oenWorkManager" />
+		<property name="defaultMessageProcessorFactory" ref="defaultMessageProcessorFactory" />
+		<property name="defaultSubscriptionRegistry" ref="defaultSubscriptionRegistry" />
+		<property name="classMappings" ref="oenClassMappings" />
+		<property name="profiler" ref="oenProfiler" />
+		<property name="serviceUrl" value="${oen.comserver.jmx.service_url}" />
+	</bean>
+
+	<!-- Core Model Objects -->
+
+	<bean id="stepManager" class="com.cerner.fsi.oen.model.step.StepManager">
+		<constructor-arg ref="oenContext" />
+	</bean>
+
+	<bean id="defaultMessageProcessorFactory"
+		class="com.cerner.fsi.oen.model.message.StepFrameworkMessageProcessorFactory">
+		<property name="stepManager" ref="stepManager" />
+	</bean>
+
+	<bean id="defaultSubscriptionRegistry" factory-bean="oenDefaultConfig"
+		factory-method="getSubscriptionRegistry">
+		<constructor-arg value="${oen.comserver.context.name}" />
+	</bean>
+
+	<bean id="oenKernel" class="com.cerner.fsi.oen.kernel.OenKernelImpl">
+		<constructor-arg ref="oenContext" />
+		<property name="scriptLoaderRegistry" ref="oenScriptLoaderRegistry" />
+	</bean>
+
+	<!-- Core Threading -->
+
+	<bean id="oenWorkManager" class="com.cerner.fsi.oen.model.work.OenWorkManager">
+		<constructor-arg ref="oenContext" />
+	</bean>
+
+</beans>

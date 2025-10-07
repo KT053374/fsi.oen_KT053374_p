@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><srvxml>
+   <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="srvxml">
+         <xs:complexType>
+            <xs:sequence>
+               <xs:element name="srvdata">
+                  <xs:complexType>
+                     <xs:sequence>
+                        <xs:element name="cqm_queue_id" type="xs:double"/>
+                     </xs:sequence>
+                  </xs:complexType>
+               </xs:element>
+            </xs:sequence>
+         </xs:complexType>
+      </xs:element>
+   </xs:schema>
+   <srvdata>
+      <cqm_queue_id>0.0</cqm_queue_id>
+   </srvdata>
+</srvxml>

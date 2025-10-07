@@ -1,0 +1,12 @@
+# Poor Error Handling: Overly Broad Throws
+# ComServiceListenerConnectionAdapter.java - Line 43
+86AB6CE05BD9A9CA0CFB22920D17998B
+
+# Poor Error Handling: Overly Broad Throws
+# ComServiceListenerConversation.java - Line 118
+4EFC64D792F8858E066A619DC3EA19AE
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+

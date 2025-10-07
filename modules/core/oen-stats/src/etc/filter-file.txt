@@ -1,0 +1,8 @@
+# System Information Leak: Internal
+# TypeDescriptorConverter.java - Line 453
+E3CBAFB97140D60F9F4DA0ADF6E2C9BE
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+

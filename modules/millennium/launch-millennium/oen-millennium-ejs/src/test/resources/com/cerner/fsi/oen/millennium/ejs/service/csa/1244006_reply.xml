@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><srvxml>
+   <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="srvxml">
+         <xs:complexType>
+            <xs:sequence>
+               <xs:element name="srvdata">
+                  <xs:complexType>
+                     <xs:sequence>
+                        <xs:element name="status" type="xs:int"/>
+                        <xs:element name="error_text" type="xs:string"/>
+                        <xs:element name="queue_entries" maxOccurs="unbounded">
+                           <xs:complexType>
+                              <xs:sequence>
+                                 <xs:element name="trigger_id" type="xs:double"/>
+                              </xs:sequence>
+                           </xs:complexType>
+                        </xs:element>
+                     </xs:sequence>
+                  </xs:complexType>
+               </xs:element>
+            </xs:sequence>
+         </xs:complexType>
+      </xs:element>
+   </xs:schema>
+   <srvdata>
+      <status>0</status>
+      <error_text>STRING</error_text>
+      <queue_entries>
+         <trigger_id>0.0</trigger_id>
+      </queue_entries>
+   </srvdata>
+</srvxml>

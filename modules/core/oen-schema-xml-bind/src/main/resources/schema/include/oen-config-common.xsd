@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:cerner:fsi:oen"
+	xmlns:oen="urn:cerner:fsi:oen" xmlns:jaxb="http://java.sun.com/xml/ns/jaxb"
+	jaxb:version="2.0" elementFormDefault="qualified">
+
+	<complexType name="EndpointListType">
+		<sequence>
+			<element name="endpoint" type="oen:EndpointType" minOccurs="0"
+				maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="ComChannelListType">
+		<sequence>
+			<element name="comChannel" type="oen:ComChannelType"
+				minOccurs="0" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="StepListType">
+		<sequence>
+			<element name="step" type="oen:StepType" minOccurs="0"
+				maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="WorkPoolListType">
+		<sequence>
+			<element name="workPool" type="oen:WorkPoolType" minOccurs="0"
+				maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="SubscriptionListType">
+		<sequence>
+			<element name="subscription" type="oen:SubscriptionType"
+				minOccurs="0" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="NameableType" abstract="true">
+		<attribute name="name" type="string" use="required" />
+		<attribute name="description" type="string" use="optional" />
+	</complexType>
+
+	<complexType name="EndpointType">
+		<complexContent>
+			<extension base="oen:NameableType">
+				<sequence>
+					<element name="endpointProperties" type="oen:PropertiesType"
+						minOccurs="0">
+						<unique name="endpointPropertyUnique">
+							<selector xpath="*/oen:endpoint/oen:endpointProperties/oen:property" />
+							<field xpath="@name" />
+						</unique>
+					</element>
+					<element name="connectionAdapter" type="oen:ConnectionAdapterType" />
+					<element name="protocol" type="oen:ProtocolType" />
+					<element name="subscriptions" type="oen:SubscriptionListType" />
+				</sequence>
+				<attribute name="type" use="required">
+					<simpleType>
+						<annotation>
+							<appinfo>
+								<jaxb:typesafeEnumClass name="EndpointTypes" />
+							</appinfo>
+						</annotation>
+						<restriction base="string">
+							<enumeration value="Source" />
+							<enumeration value="Destination" />
+							<enumeration value="Bidirectional" />
+						</restriction>
+					</simpleType>
+				</attribute>
+				<attribute name="dedicated" type="boolean" default="true" />
+				<attribute name="exclusionary" type="boolean" default="false" />
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="ConnectionAdapterType">
+		<sequence>
+			<element name="connectionProperties" type="oen:PropertiesType"
+				minOccurs="0">
+				<unique name="connectionPropertyUnique">
+					<selector
+						xpath="*/oen:connectionAdapter/oen:connectionProperties/oen:property" />
+					<field xpath="@name" />
+				</unique>
+			</element>
+		</sequence>
+		<attribute name="type" type="string" use="required" />
+	</complexType>
+
+	<complexType name="ProtocolType">
+		<sequence>
+			<element name="protocolProperties" type="oen:PropertiesType"
+				minOccurs="0">
+				<unique name="protocolPropertyUnique">
+					<selector xpath="*/oen:protocol/oen:protocolProperties/oen:property" />
+					<field xpath="@name" />
+				</unique>
+			</element>
+		</sequence>
+		<attribute name="type" type="string" use="required" />
+	</complexType>
+
+	<complexType name="ComChannelType">
+		<complexContent>
+			<extension base="oen:NameableType">
+				<sequence>
+					<element name="comChannelProperties" type="oen:PropertiesType"
+						minOccurs="0">
+						<unique name="comChannelPropertyUnique">
+							<selector
+								xpath="*/oen:comChannel/oen:comChannelProperties/oen:property" />
+							<field xpath="@name" />
+						</unique>
+					</element>
+					<element name="sourceEndpoints" type="oen:EndpointRefListType" />
+					<element name="destinationEndpoints" type="oen:EndpointRefListType" />
+					<element name="router" type="oen:RouterType" />
+					<element name="subscriptions" type="oen:SubscriptionListType" />
+				</sequence>
+				<attribute name="autostart" type="boolean" default="false" />
+				<attribute name="type" type="string" />
+				<attribute name="template" type="string" />
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="RouterType">
+		<sequence>
+			<element name="routerProperties" type="oen:PropertiesType"
+				minOccurs="0">
+				<unique name="routerPropertyUnique">
+					<selector xpath="*/oen:router/oen:routerProperties/oen:property" />
+					<field xpath="@name" />
+				</unique>
+			</element>
+		</sequence>
+		<attribute name="type" use="required" type="string" />
+	</complexType>
+
+	<complexType name="StepType">
+		<complexContent>
+			<extension base="oen:NameableType">
+				<sequence>
+					<element name="stepProperties" type="oen:PropertiesType"
+						minOccurs="0">
+						<unique name="stepPropertyUnique">
+							<selector xpath="*/oen:step/oen:stepProperties/oen:property" />
+							<field xpath="@name" />
+						</unique>
+					</element>
+				</sequence>
+				<attribute name="type" type="string" use="required" />
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="WorkPoolType">
+		<complexContent>
+			<extension base="oen:NameableType">
+				<attribute name="corePoolSize" type="int" />
+				<attribute name="maxPoolSize" type="int" />
+				<attribute name="keepAliveSeconds" type="int" />
+				<attribute name="queueCapacity" type="int" />
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="SubscriptionType">
+		<sequence>
+			<element name="subscriptionProperties" type="oen:PropertiesType"
+				minOccurs="0">
+				<unique name="subscriptionPropertyUnique">
+					<selector
+						xpath="*/oen:subscription/oen:subscriptionProperties/oen:property" />
+					<field xpath="@name" />
+				</unique>
+			</element>
+			<element name="steps" type="oen:SubscriptionStepRefListType" />
+		</sequence>
+		<attribute name="event" type="string" use="required" />
+		<attribute name="broadcast" type="boolean" default="false" />
+	</complexType>
+
+	<complexType name="EndpointRefListType">
+		<sequence>
+			<element name="endpointRef" minOccurs="0" maxOccurs="unbounded">
+				<complexType>
+					<attribute name="name" type="string" use="required" />
+				</complexType>
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="SubscriptionStepRefListType">
+		<sequence>
+			<element name="stepRef" minOccurs="0" maxOccurs="unbounded">
+				<complexType>
+					<attribute name="name" type="string" use="required" />
+					<attribute name="sequence" type="int" />
+					<attribute name="workPool" type="string" />
+				</complexType>
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="PropertiesType">
+		<sequence>
+			<element name="property" minOccurs="0" maxOccurs="unbounded">
+				<complexType>
+					<attribute name="name" type="string" use="required" />
+					<attribute name="value" type="string" use="required" />
+				</complexType>
+			</element>
+		</sequence>
+	</complexType>
+
+</schema>

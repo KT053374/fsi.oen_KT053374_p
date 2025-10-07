@@ -1,0 +1,46 @@
+System
+{
+        Enterprise
+        {
+                PrimaryDomain = "provide"
+                
+                Domain
+                {
+
+                        provide 
+                        {
+                                JDBCConnectionURL = "jdbc:oracle:thin:v500/v500@ipldb02oracle.northamerica.cerner.net:1521:prov1"
+                                
+                                Principal
+                                {
+                                        Authority
+                                        {
+                                                User = "FSIAUTOTESTUSER"
+                                                Password = "1FSIA1B2C3"
+                                        }
+                                }
+                        }
+                }
+        }
+        JDBC
+        {
+                Source
+                {
+                        provide  
+                        {
+                                Type = "Oracle"
+                                
+                                Ports
+                                {
+                                        Port1
+                                        {
+                                                URL = "jdbc:oracle:thin:v500/v500@ipldb02oracle.northamerica.cerner.net:1521:prov1"
+                                                UserName = "v500"
+                                                Password = "v500"
+                                        }
+
+                                }
+                        }
+                }
+        }
+}

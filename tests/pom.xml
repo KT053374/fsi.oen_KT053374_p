@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cerner.fsi.oen</groupId>
+        <artifactId>fsi.oen</artifactId>
+ <version>2.0</version>
+    </parent>
+    <packaging>pom</packaging>
+    <groupId>com.cerner.fsi.oen.test</groupId>
+    <artifactId>tests</artifactId>
+    <name>tests</name>
+    <inceptionYear>2016</inceptionYear>
+    <description>Open Engine</description>
+    <url>http://repo.release.cerner.corp/main/site/com.cerner.fsi.oen/${project.artifactId}/${project.version}/
+    </url>
+    <organization>
+        <name>System Integration</name>
+        <url>http://vmfsidev1/fsi_wiki</url>
+    </organization>
+    <ciManagement>
+        <url>http://repo.fsi.cerner.corp:8080/hudson/</url>
+        <system>Hudson</system>
+    </ciManagement>
+    <modules>
+        <module>functional-tests</module>
+        <module>integration-tests</module>
+    </modules>
+    <profiles>
+        <profile>
+            <id>build-millennium</id>
+            <activation>
+                <property>
+                    <name>build</name>
+                    <value>millennium</value>
+                </property>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <modules>
+                <module>millennium/functional-tests-millennium</module>
+                <module>millennium/integration-tests-millennium</module>
+            </modules>
+        </profile>
+    </profiles>
+</project>

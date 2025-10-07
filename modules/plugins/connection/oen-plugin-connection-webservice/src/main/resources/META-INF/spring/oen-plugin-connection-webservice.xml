@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+	<!-- Register Plugins -->
+
+	<bean id="oenWebserviceConnPluginExporter"
+		class="com.cerner.fsi.oen.plugin.connection.webservice.export.OenWebserviceConnPluginExporter"
+		init-method="export" destroy-method="unexport">
+		<property name="pluginRegistry" ref="oenPluginRegistry" />
+	</bean>
+
+	<!-- Global Context Exports -->
+
+	<bean id="oenWebserviceConnGlobalContextExporter"
+		class="com.cerner.fsi.oen.common.context.OenGlobalContextExporter"
+		init-method="init" destroy-method="destroy">
+		<property name="exportedObjects">
+			<util:map>
+				<entry key="oenWebserviceClientFactory" value-ref="oenWebserviceClientFactory" />
+			</util:map>
+		</property>
+	</bean>
+
+	<!-- Webservice Client -->
+
+	<bean id="oenWebserviceClientFactory"
+		class="com.cerner.fsi.oen.webservice.client.impl.cxf.CxfWebserviceClientFactory">
+	</bean>
+
+</beans>

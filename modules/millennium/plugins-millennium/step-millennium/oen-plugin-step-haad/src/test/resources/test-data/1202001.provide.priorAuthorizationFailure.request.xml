@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<srvxml>
+   <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="srvxml">
+         <xs:complexType>
+            <xs:sequence>
+               <xs:element name="srvdata">
+                  <xs:complexType>
+                     <xs:sequence>
+                     	<xs:element name="file" type="xs:base64Binary"/>
+                        <xs:element name="fileName" type="xs:string"/>
+                        <xs:element name="fileId" type="xs:string"/>
+                        <xs:element name="si_haad_file_poll_id" type="xs:double"/>
+                     </xs:sequence>
+                  </xs:complexType>
+               </xs:element>
+            </xs:sequence>
+         </xs:complexType>
+      </xs:element>
+   </xs:schema>
+   <srvdata>
+      <file>ZmlsZSBjb250ZW50</file>
+      <fileName>existing_fileName_failure</fileName>
+      <fileId>123</fileId>
+      <si_haad_file_poll_id>10000</si_haad_file_poll_id>
+   </srvdata>
+</srvxml>

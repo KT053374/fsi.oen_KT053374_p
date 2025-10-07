@@ -1,0 +1,40 @@
+# Poor Error Handling: Empty Catch Block
+# OenOsgiLauncher.java - Line 547
+1CD636EAC054BE7EB88D7274894C1391
+
+# Poor Error Handling: Empty Catch Block
+# OenOsgiLauncher.java - Line 419
+5DDC83A285C951F2BB0B31C22642AAB2
+
+# System Information Leak: Internal
+# OenOsgiLauncher.java - Line 699
+153BA124079B11FBBDDF125972A6D1F1
+
+# System Information Leak
+# OenOsgiLauncher.java - Line 939
+840DC1DEDB65D4907994782A54158622
+
+# System Information Leak
+# OenOsgiLauncher.java - Line 877
+840DC1DEDB65D4907994782A54158624
+
+# System Information Leak
+# OenOsgiLauncher.java - Line 911
+840DC1DEDB65D4907994782A54158623
+
+# System Information Leak
+# OenOsgiLauncher.java - Line 369
+6966B786F642728C349BC8C0EF186B1E
+
+# System Information Leak: Internal
+# OenOsgiLauncher.java - Line 373
+9EC302A7FD308FDF3C56F6EF9B8D85C8
+
+# System Information Leak: Internal
+# OenOsgiLauncher.java - Line 818
+7615420FF9D3B2AF75B59021A296C700
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+

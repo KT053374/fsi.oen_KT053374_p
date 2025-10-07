@@ -1,0 +1,540 @@
+/**
+* Empty request.  Current implementation does not need any information 
+* from the caller since it will return stats for all channels
+*/
+struct statsRequest
+{
+}
+
+
+struct comchannel_stats
+{
+    /**
+    * The name of the channel.  This is unique within the deployment.
+    */
+	string comchannel_name; 
+	
+	/**
+	*  This is a string mnemonic that represents the state of the channel.
+	*  Valid values are:
+	*      OPEN
+	*      CLOSED
+	*      OPENING
+	*      CLOSING
+	*/
+	string state;
+	
+	/**
+	* The number of messages processed since the channel was loaded into memory.
+	*/
+	long   messages_processed;
+	
+	/**
+	* Indicator of whether the channel is currently functioning in an in errored state.
+	*/
+	short  error_ind;
+	
+	/**
+	* The number of messages sitting on the channel's source endpoints waiting to be processed.
+	* This only currently applies to CQM based source endpoints.
+	*/
+	long   messages_pending; /* rolled up from the endpoints */
+	
+	/**
+	* The last time that the channel's source endpoints received an incoming transaction.
+	*/
+	date   last_received_dt_tm; /* rolled up from the endpoints */
+	
+	/**
+	* The last time that the channel's destination endpoints sent out a transaction.
+	*/
+	date   last_sent_dt_tm; /* rolled up from the endpoints */
+	
+	/**
+	* The last time a transaction was submitted to the channel to be processed.
+	*/
+	date   last_submit_dt_tm;  /* probably not usable in a multithreaded channel since it could be confusing to end users */
+	
+	/**
+	* The last time a transaction was processed and completed by the channel.
+	* Note that some channels are multi-threaded so the complete time could
+	* be after the submit time, but there may still be transactions in flight.
+	*/
+	date   last_complete_dt_tm; /* probably not usable in a multithreaded channel since it could be confusing to end users */
+}
+
+struct statsReply
+{
+	
+	/**
+	* List of all comchannel processing stats.
+	*/
+	list(comchannel_stats) comchannels;
+
+}
+
+
+struct queue_entry
+{
+	
+	/**
+	* The cqm_oeninterface_tr_1 trigger_id of the row to alter.
+	*/
+	double trigger_id;
+}
+
+struct modifyQueueRequest
+{
+	
+	/**
+	* Name of the comchannel that the queue entries belong to.
+	*/
+	string comchannel_name;  /* should only be getting a request for a single channel at a time */
+	
+	/**
+	* The type of action to take on the queue entries.
+	* Valid values are: 
+	*   1 - delete
+	*   2 - suspend
+	*   3 - In Error
+	*   4 - Requeue
+	*/
+	long action;          /* 1-delete 2-suspend 3-in error 4-requeue  ... we can also use a string for the action */
+	
+	/**
+	* List of queue entries to alter.
+	*/
+	list (queue_entry) queue_entries;
+}
+
+struct modifyQueueReply
+{
+	
+	/**
+	* The overall status of the request.  1 means success.  0 means failure. 2 means partial success.
+	*/
+	long status;
+	
+	/**
+	* Reason for failure.
+	*/
+	string error_text;
+	
+	/**
+	* List of queue entries that could not be updated.
+	*/
+	list (queue_entry) queue_entries;
+}
+
+	
+/**
+* Blank request since all information will be returned in the reply.
+*/
+struct channelInfoRequest
+{
+}
+
+
+struct endpoint_info
+{
+	/**
+	* Unique id of the endpoint on the si_oen_endpoint table.
+	*/
+	double si_oen_endpoint_id;
+	
+	/**
+	* Unique name for the endpoint
+	*/
+	string endpoint_name;
+}
+
+struct comchannel_info
+{
+	
+	/**
+	*  Name of the comchannel.  This is unique in the environment.
+	*/
+	string comchannel_name;
+	
+	/**
+	* Unique id from the si_oen_comchannel table.
+	*/
+	double si_oen_comchannel_id;
+	
+	/**
+	* User provided description of the comchannel.  It may be blank.
+	*/
+	string description;
+	
+	/**
+	* Not currently populated since a comchannel can have multiple connection types.
+	*/
+	string connection_type; /*not sure about this*/	
+	
+	/**
+	* The direction in reference to HNAM/queue models of the comchannel.  
+	* Values include:
+	*    Inbound
+	*    Outbound
+	*    BiDirectional
+	*/
+	string direction; /*not sure about this /* this would be based on the endpoint types and whether they are source or destination */
+
+	/**
+	* List of source endpoints associated to the comchannel.
+	*/
+	list (endpoint_info) source_endpoints;
+	
+	/**
+	* List of destination endpoints associated to the comchannel.
+	*/
+	list (endpoint_info) destination_endpoints;
+
+	/* Missing info.
+	date last_modication_dt_tm;
+	string last_modified_by;
+	*/	
+	
+}
+
+struct comserver
+{
+	
+	/**
+	* The current SCP id that the comserver is running as.  This will only vary from 
+	* the primary when the comserver has been failed over to another node.
+	*/
+	long scp_id;
+	
+	/**
+	* The scp id that the comserver will run as under normal conditions.
+	*/
+	long primary_scp_id;
+	
+	/**
+	* The name of the comserver.  This is unique in the system.
+	*/
+	string comserver_name;
+	
+	/**
+	* The node that the comserver is currently running on.  It will differ from the 
+	* resource group when the comserver has been failed over to another node
+	*/
+	string current_node;
+	
+	/**
+	* The node that the comserver will run on under normal conditions.
+	*/
+	string resource_group;
+
+	
+	/**
+	* List of comchannels that run within the comserver.
+	*/
+	list(comchannel_info) comchannels;
+}
+
+struct channelInfoReply
+{
+	
+	/**
+	* List of all comservers in the environment.
+	*/
+	list(comserver) comservers;
+}
+
+struct comchannel
+{	
+	/**
+	* the name of the channel to start or stop.
+	*/
+	string channel_name;
+	/*can add a list of instances later */
+}
+
+struct cycleChannelRequest
+{	
+	/**
+	* List of channels to start or stop.
+	*/
+	list (comchannel) comchannels;
+}
+	
+/**
+* Empty reply since the stopping and starting process is asynchronous.
+*/
+struct cycleChannelReply
+{
+	/*anything to return here...they will get the info on a stat query anyway */
+}
+	
+/**
+* Empty request
+*/
+struct getServiceUriRequest
+{
+}
+
+struct getServiceUriReply
+{	
+	/**
+	* The service url that this instance of the OE Management service is listening on for JMX/RMI connections.
+	*/
+	string serviceUri;
+	
+	/**
+	* The service host that this instance of the OE Management service is listening on for JMX/RMI connections.
+	*/
+	string serviceHost;
+	
+	/**
+	* The service port that this instance of the OE Management service is listening on for JMX/RMI connections.
+	*/
+	long servicePort;
+}
+
+struct peekRequest
+{
+	double cqm_queue_id;
+}
+
+struct peekReply
+{
+	/**
+	* This is an XML form of the transaction headers from the queue entry.  It will be UTF-8 encoded.
+	*/
+	asis headers;  /* assume this is always UTF-8 encoded XML */
+	
+	/**
+	* This is the actual transaction.  In the case of a payload that is serialized java, it will be xml encoded.
+	*/
+	asis payload;
+	
+	/**
+	* The encoding of the payload.
+	*/
+	string payload_format;   /* this would be something like XML, String, Binary ...the xml would be for java serialized payloads I think... have to see how this pans out. */
+
+	/**
+	* The character set of the payload, if applicable.
+	*/
+    string payload_char_set; /* this would be character set encoding if needed.  UTF-8 by default */
+
+	/**
+	* The overall status of the request.  1 means success.  0 means failure.
+	*/
+	long status;
+	
+	/**
+	* Reason for failure.
+	*/
+	string error_text;
+}
+
+struct portInfo
+{
+	/**
+	* The port number
+	*/
+	long port;
+
+	/**
+	* The port's current status (UNKNOWN, LISTENING, ERROR, AVAILABLE, UNAVAILABLE, BLACKLISTED)
+	*/	
+	string status;
+}
+
+struct portScanRequest
+{
+	/**
+	* The name of the host
+	*/
+	string host;
+	
+	/**
+	* The minimum of the range of port numbers to scan 
+	*/
+	long port_range_low;
+	
+	/**
+	* The maximum of the range of port numbers to scan
+	*/
+	long port_range_high;
+	
+	/**
+	* The port on which the scanning will begin
+	*/
+	long start_port;
+	
+	/**
+	* The method used to scan ports
+	* 0 - LOW_TO_HIGH
+	* 1 - HIGH_TO_LOW
+	* 2 - RANDOM
+	*/
+	short scan_strategy;
+	
+	/**
+	* The service will stop scanning after finding the maximum desired available ports
+	* 0 - scan the full range
+	* > 0 - stop scan after that number of available ports
+	*/
+	short max_available;
+}
+
+struct portScanReply
+{
+	/**
+	* The name of the host
+	*/
+	string host;
+	
+	/**
+	* The minimum of the range of port numbers to scan 
+	*/
+	long port_range_low;
+	
+	/**
+	* The maximum of the range of port numbers to scan
+	*/
+	long port_range_high;
+	
+	/**
+	* The port on which the scanning will begin
+	*/
+	long start_port;
+	
+	/**
+	* The method used to scan ports
+	* 0 - LOW_TO_HIGH
+	* 1 - HIGH_TO_LOW
+	* 2 - RANDOM
+	*/
+	short scan_strategy;
+	
+	/**
+	* The service will stop scanning after finding the maximum desired available ports
+	* 0 - scan the full range
+	* > 0 - stop scan after that number of available ports
+	*/
+	short max_available;
+	
+	/**
+	* List of port infos.
+	*/
+	list (portInfo) port_infos;
+}
+
+struct retrieveMsgviewRecordsRequest
+{
+    list (scp_entries) scp_entries;
+    short max_records;
+    date min_date;
+    date max_date;
+    list (log_levels) log_levels;
+    string data;
+    string event;
+}
+
+struct scp_entries
+{
+    short scp_entry_id;
+}
+
+struct log_levels
+{
+    short level;
+}
+
+struct retrieveMsgviewRecordsReply
+{
+    list (msgview_records) msgview_records;
+}
+
+struct msgview_records
+{
+    long number;
+    date date;
+    string user;
+    string location;
+    string source;
+    string source_ref;
+    string event;
+    short level;
+    string data;
+    string server_name;
+    short scp_entry_id;
+}
+
+defindex I_OenControl
+	structs = channelInfoReply, statsReply, cycleChannelRequest, getServiceUriReply, modifyQueueRequest, modifyQueueReply, portScanRequest, portScanReply;
+	
+defmsg OenGetChannelInfo
+	name = "OenGetChannelInfo"
+	id = 1244001
+	protocol = rpc
+	request = channelInfoRequest
+	reply = channelInfoReply;
+
+defmsg OenGetChannelStats
+	name = "OenGetChannelStats"
+	id = 1244002
+	protocol = rpc
+	request = statsRequest
+	reply = statsReply;	
+	
+defmsg OenStartChannel
+	name = "OenStartChannel"
+	id = 1244003
+	protocol = rpc
+	request = cycleChannelRequest
+	reply = cycleChannelReply;
+	
+defmsg OenStopChannel
+	name = "OenStopChannel"
+	id = 1244004
+	protocol = rpc
+	request = cycleChannelRequest
+	reply = cycleChannelReply;
+	
+defmsg OenGetControlUri
+	name = "OenGetControlUri"
+	id = 1244005
+	protocol = rpc
+	request = getServiceUriRequest
+	reply = getServiceUriReply;
+	
+
+defmsg OenManageQueue
+	name = "OenManageQueue"
+	id = 1244006
+	protocol = rpc
+	request = modifyQueueRequest
+	reply = modifyQueueReply;
+
+defmsg OenPeekQueue
+	name = "OenPeekQueue"
+	id = 1244007
+	protocol = rpc
+	request = peekRequest
+	reply = peekReply;
+
+defmsg OenPortScan
+	name = "OenPortScan"
+	id = 1244008
+	protocol = rpc
+	request = portScanRequest
+	reply = portScanReply;
+	
+defmsg OenMsgview
+	name = "OenMsgview"
+	id = 1244009
+	protocol = rpc
+	request = retrieveMsgviewRecordsRequest
+	reply = retrieveMsgviewRecordsReply;
+	
+defsrv OenControl
+	service = "OenControl"
+	protocol = rpc
+	method = shr
+	messages = OenGetChannelInfo, OenGetChannelStats, OenStartChannel, OenStopChannel, OenGetControlUri, OenManageQueue, OenPeekQueue, OenPortScan, OenMsgview;

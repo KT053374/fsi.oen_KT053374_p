@@ -1,0 +1,24 @@
+insert into cqm_oeninterface_que
+(
+	active_ind,
+	class,
+	contributor_event_dt_tm,
+	contributor_id,
+	contributor_refnum,
+	create_dt_tm,
+	debug_ind,
+	message,
+	message_len,
+	param_list_ind,
+	priority,
+	process_status_flag,
+	queue_id,
+	trig_module_identifier,
+	verbosity_flag,
+	updt_dt_tm,
+	updt_id,
+	updt_task,
+	updt_cnt,
+	updt_applctx
+)
+values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)

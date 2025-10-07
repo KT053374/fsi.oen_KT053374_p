@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="urn:cerner:fsi:oen" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="oen-template-plugin.xsd">
+
+	<workPools>
+	</workPools>
+
+	<steps>
+		<!--  TODO: remove unused named steps? -->
+		<step name="logError" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+		<step name="logWarning" type="Log">
+			<stepProperties>
+				<property name="level" value="warn" />
+			</stepProperties>
+		</step>
+		<step name="logInfo" type="Log">
+			<stepProperties>
+				<property name="level" value="info" />
+			</stepProperties>
+		</step>
+
+		<step name="delay" type="Delay">
+			<stepProperties>
+				<property name="severityMultiplier" value="30" />
+			</stepProperties>
+		</step>
+		<step name="closeComChannel" type="CloseComChannel" />
+		<step name="resendMessage" type="ResendMessage" />
+
+		<step name="confirmAck" type="ConfirmAck" />
+		<step name="cancelAck" type="CancelAck" />
+
+		<step name="beginFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+		<step name="beginUploadTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="upload" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitUploadTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="upload" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+		<step name="beginRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="route" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="route" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+
+	</steps>
+
+	<comChannel type="HaadFileSubmissionOutbound">
+		<router type="Broadcast" />
+		<sourceEndpoints>
+			<endpoint type="Source" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="false" />
+				</endpointProperties>
+				<connectionAdapter type="ComChannelListener" />
+				<protocol type="ComChannel">
+					<protocolProperties>
+						<property name="charset" value="null" />
+						<property name="applicationProtocolName" value="Haad" />
+						<property name="applicationProtocolVersion" value="1" />
+					</protocolProperties>
+				</protocol>
+			</endpoint>
+		</sourceEndpoints>
+		<destinationEndpoints>
+
+			<!-- Haad Service -->
+			<endpoint type="Destination" min="1" max="1">
+				<connectionAdapter type="WebserviceClient">
+					<connectionProperties>
+						<property name="namespace" value="https://www.shafafiya.org/v2/" />
+						<property name="serviceName" value="HaadWebservices" />
+						<property name="portName" value="HaadWebservicesSoap12" />
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="Soap">
+					<protocolProperties>
+						<property name="applicationProtocolName" value="Haad" />
+						<property name="applicationProtocolVersion" value="1" />
+						<property name="elementPackages" value="https.www_shafafiya_org.v2" />
+					</protocolProperties>
+				</protocol>
+				<subscriptions>
+
+					<subscription event="MessageSentEvent">
+						<steps>
+							<step type="Audit" />
+							<step type="ReceiveAck" />
+							<step type="HaadStoreMessageLogIds" />
+						</steps>
+					</subscription>
+
+					<!-- Acknowledgement Processing -->
+					<subscription event="HaadAckReceivedEvent">
+						<steps>
+							<step type="HaadNotifyUploadResult" />
+							<step type="HaadUpdateTransactionStatus">
+								<stepProperties>
+									<property name="statusCodeCDF" value="UPLOADED" />
+								</stepProperties>
+							</step>
+							<step type="ConfirmAck" />
+
+							<!-- Commit the route transaction began by the MessageSplitEvent -->
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+
+					<!-- Application Level -->
+					<subscription event="HaadNackReceivedException">
+						<steps>
+							<stepRef name="logError" />
+							<step type="FailMessage" />
+
+							<step type="HaadNotifyUploadResult" />
+							<step type="HaadUpdateTransactionStatus">
+								<stepProperties>
+									<property name="statusCodeCDF" value="UPLD_FAILED" />
+								</stepProperties>
+							</step>
+							<step type="SkipMessage">
+								<stepProperties>
+									<property name="root" value="true" />
+								</stepProperties>
+							</step>
+							<step type="ConfirmAck" />
+
+							<!-- Commit the route transaction began by the MessageSplitEvent -->
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+					
+					<!-- Communication Level -->
+					<subscription event="ReceiveAckException">
+						<steps>
+							<stepRef name="logError" />
+							<step type="FailMessage" />
+
+							<step type="HaadNotifyUploadResult" />
+							<step type="HaadUpdateTransactionStatus">
+								<stepProperties>
+									<property name="statusCodeCDF" value="UPLD_FAILED" />
+								</stepProperties>
+							</step>
+							
+							<step type="SkipMessage">
+								<stepProperties>
+									<property name="root" value="true" />
+								</stepProperties>
+							</step>
+ 							<step type="CancelAck" />
+
+							<!-- Commit the route transaction began by the MessageSplitEvent -->
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>	
+
+				</subscriptions>
+			</endpoint>
+
+			<!-- Haad File Retrieval ComChannel -->
+			<!-- TODO: change min back to 1 when ready to work on retrieval -->
+			<endpoint type="Destination" min="0" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="false" />
+				</endpointProperties>
+				<connectionAdapter type="ComChannelContributor">
+					<connectionProperties>
+						<property name="channelType" value="HaadFileRetrievalOutbound" />
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="ComChannel">
+					<protocolProperties>
+						<property name="charset" value="null" />
+					</protocolProperties>
+				</protocol>
+				<subscriptions>
+					<subscription event="MessageSentEvent">
+						<steps>
+							<step type="HaadStoreRetrieveQueueId" />
+						</steps>
+					</subscription>
+				</subscriptions>
+				
+			</endpoint>
+
+		</destinationEndpoints>
+		<subscriptions>
+
+			<subscription event="MessageFlowEvent" broadcast="true">
+				<steps>
+					<stepRef name="beginFlowTx" />
+
+					<!-- Split off the UploadTransaction XML message -->
+					<step type="SplitMessage">
+						<stepProperties>
+							<property name="splitLabel" value="upload" />
+						</stepProperties>
+					</step>
+					
+					<!-- check to see if we need to retrieve a response -->
+					<step type="HaadFilter">
+						<stepProperties>
+							<property name="headerName" value="oen.haad.request.retrieve.response" />
+							<property name="filterValues" value="false" />
+						</stepProperties>
+					</step>
+
+					<!-- Split off the request to the FileRetrieval ComChannel -->
+					<step type="SplitMessage">
+						<stepProperties>
+							<property name="splitLabel" value="retrieve" />
+						</stepProperties>
+					</step>
+
+					<stepRef name="commitFlowTx" />
+				</steps>
+			</subscription>
+			
+			<subscription event="HaadFilterEvent">
+				<subscriptionProperties>
+					<property name="filterName" value="oen.haad.request.retrieve.response" />
+					<property name="filterValue" value="false" />
+				</subscriptionProperties>
+				<steps>
+
+                    <!-- If there is no response to poll for, mark the auth id as completed -->
+					<step type="HaadUpdateTransactionStatus">
+						<stepProperties>
+							<property name="statusCodeCDF" value="COMPLETED" />
+						</stepProperties>
+					</step>
+					
+					<!-- And then skip the message so that it is not routed to the retrieval comchannel -->
+					<step type="SkipMessage" />
+				</steps>
+			</subscription>
+
+			<!-- UploadTransaction webservice XML message -->
+			<subscription event="MessageSplitEvent">
+				<subscriptionProperties>
+					<property name="splitLabel" value="upload" />
+				</subscriptionProperties>
+				<steps>
+					<stepRef name="beginUploadTx" />
+
+					<step type="HaadBuildRequestXml">
+						<stepProperties>
+							<property name="requestType" value="UploadTransaction" />
+						</stepProperties>
+					</step>
+
+					<!-- Begin the nested route transaction that will be completed by the 
+						acknowledgment. -->
+					<stepRef name="beginRouteTx" />
+
+					<!-- Route to the UploadTransaction webservice -->
+					<step type="Route">
+						<stepProperties>
+							<property name="filters" value="conn { WebserviceClient }" />
+						</stepProperties>
+					</step>
+
+					<stepRef name="commitUploadTx" />
+				</steps>
+			</subscription>
+
+			<!-- FileRetrieval ComChannel request message -->
+			<subscription event="MessageSplitEvent">
+				<subscriptionProperties>
+					<property name="splitLabel" value="retrieve" />
+				</subscriptionProperties>
+				<steps>
+
+					<stepRef name="beginRouteTx" />
+
+					<step type="HaadUpdateTransactionStatus">
+						<stepProperties>
+							<property name="statusCodeCDF" value="POLLING" />
+						</stepProperties>
+					</step>
+
+					<!-- Route to the HaadFileRetrieveOutbound comchannel -->
+					<step type="Route">
+						<stepProperties>
+							<property name="filters" value="chann { HaadFileRetrievalOutbound }" />
+						</stepProperties>
+					</step>
+
+					<stepRef name="commitRouteTx" />
+
+				</steps>
+			</subscription>
+
+		</subscriptions>
+	</comChannel>
+
+</template>

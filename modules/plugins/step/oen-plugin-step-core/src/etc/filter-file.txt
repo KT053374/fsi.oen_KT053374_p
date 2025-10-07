@@ -1,0 +1,32 @@
+# Portability Flaw: Locale Dependent Comparison
+# LogStep.java - Line 131
+9B9077EF8821C8402209B9BE4C12E25B
+
+# Poor Error Handling: Empty Catch Block
+# SendAcknowledgmentStep.java - Line 167
+3B479999B9B883C6D34B817BF1F76090
+
+# Poor Error Handling: Empty Catch Block
+# ReceiveAcknowledgmentStep.java - Line 161
+524C60DF92210B4EDDC483760C7B7880
+
+# System Information Leak
+# DeferMessageStep.java - Line 67
+23A1E474E0C0B22FC2E4EDD90849DEAA
+
+# Poor Error Handling: Empty Catch Block
+# MllpProtocolUnwrapStep.java - Line 158
+CCBA2EB9A353978E0606985699CE98A1
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# RouteStep.java - Line 111
+165F5A05228CAA09F26F959E172062CC
+
+# System Information Leak: Internal
+# MapExceptionToHeadersStep.java - Line 85
+358FC9F641AD58D59E0A627688FA24E7
+

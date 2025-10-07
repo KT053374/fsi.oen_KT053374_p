@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><srvxml>
+   <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="srvxml">
+         <xs:complexType>
+            <xs:sequence>
+               <xs:element name="srvdata">
+                  <xs:complexType>
+                     <xs:sequence>
+                        <xs:element name="headers" type="xs:base64Binary"/>
+                        <xs:element name="payload" type="xs:base64Binary"/>
+                        <xs:element name="payload_format" type="xs:string"/>
+                        <xs:element name="payload_char_set" type="xs:string"/>
+                        <xs:element name="status" type="xs:int"/>
+                        <xs:element name="error_text" type="xs:string"/>
+                     </xs:sequence>
+                  </xs:complexType>
+               </xs:element>
+            </xs:sequence>
+         </xs:complexType>
+      </xs:element>
+   </xs:schema>
+   <srvdata>
+      <!-- The Blob has to be Base64 encoded -->
+      <headers>BLOB</headers>
+      <!-- The Blob has to be Base64 encoded -->
+      <payload>BLOB</payload>
+      <payload_format>STRING</payload_format>
+      <payload_char_set>STRING</payload_char_set>
+      <status>0</status>
+      <error_text>STRING</error_text>
+   </srvdata>
+</srvxml>

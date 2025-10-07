@@ -1,0 +1,160 @@
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-input.xsd - Line 85
+5E78C782A9F590C1EE834FF49AAEAFC8
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-input.xsd - Line 79
+5E78C782A9F590C1EE834FF49AAEAFC7
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-input.xsd - Line 33
+5E78C782A9F590C1EE834FF49AAEAFC5
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-input.xsd - Line 41
+5E78C782A9F590C1EE834FF49AAEAFC6
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-input.xsd - Line 137
+5E78C782A9F590C1EE834FF49AAEAFCC
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-input.xsd - Line 104
+5E78C782A9F590C1EE834FF49AAEAFCB
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-input.xsd - Line 97
+5E78C782A9F590C1EE834FF49AAEAFCA
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-input.xsd - Line 91
+5E78C782A9F590C1EE834FF49AAEAFC9
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-definition.xsd - Line 93
+5EF22F0C83D6E71FE17EE68CDAC0BCFE
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-definition.xsd - Line 99
+5EF22F0C83D6E71FE17EE68CDAC0BCFF
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-definition.xsd - Line 106
+5EF22F0C83D6E71FE17EE68CDAC0BD00
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-definition.xsd - Line 113
+5EF22F0C83D6E71FE17EE68CDAC0BD01
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-definition.xsd - Line 150
+5EF22F0C83D6E71FE17EE68CDAC0BD02
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-definition.xsd - Line 87
+5EF22F0C83D6E71FE17EE68CDAC0BCFD
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-definition.xsd - Line 51
+5EF22F0C83D6E71FE17EE68CDAC0BCFC
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-definition.xsd - Line 43
+5EF22F0C83D6E71FE17EE68CDAC0BCFB
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-definition.xsd - Line 158
+5EF22F0C83D6E71FE17EE68CDAC0BD04
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-definition.xsd - Line 151
+5EF22F0C83D6E71FE17EE68CDAC0BD03
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-config-common.xsd - Line 16
+D5EFBDBBAA0C015B616515CC6A313DC3
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-config-common.xsd - Line 9
+D5EFBDBBAA0C015B616515CC6A313DC2
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-config-common.xsd - Line 37
+D5EFBDBBAA0C015B616515CC6A313DC6
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-config-common.xsd - Line 191
+D5EFBDBBAA0C015B616515CC6A313DC7
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-config-common.xsd - Line 201
+D5EFBDBBAA0C015B616515CC6A313DC8
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-config-common.xsd - Line 30
+D5EFBDBBAA0C015B616515CC6A313DC5
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-config-common.xsd - Line 23
+D5EFBDBBAA0C015B616515CC6A313DC4
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-common.xsd - Line 9
+E698C53C244EB4CEF082D798230F6DBE
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-config-common.xsd - Line 213
+D5EFBDBBAA0C015B616515CC6A313DC9
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-common.xsd - Line 162
+E698C53C244EB4CEF082D798230F6DBF
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-input.xsd - Line 144
+5E78C782A9F590C1EE834FF49AAEAFCE
+
+# Weak XML Schema: Unbounded Occurrences
+# oen-template-input.xsd - Line 138
+5E78C782A9F590C1EE834FF49AAEAFCD
+
+# Poor Error Handling: Throw Inside Finally
+# XmlSchemaUtils.java - Line 248
+A21EE8F230E601CFFDDA49382DF98C50
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# Unchecked Return Value
+# XmlSchemaUtils.java - Line 384
+64087A17AD1AE7B0F426C109DD6AEE16
+
+# System Information Leak: Internal
+# XmlSchemaUtils.java - Line 207
+D7C1664B25F49C6380585BF4302CA90D
+
+# System Information Leak: Internal
+# XmlSchemaUtils.java - Line 120
+8A00CA3D169CF0CA8A19B44B0F5F45B6
+
+# Poor Error Handling: Throw Inside Finally
+# XmlSchemaUtils.java - Line 374
+6F064FAD31BFE079F7C7563508751021
+
+# Denial of Service: StringBuilder
+# XmlSchemaUtils.java - Line 79
+2303F3E47834E2B27F2FDD17472A0997
+
+# Denial of Service
+# XmlSchemaUtils.java - Line 77
+1A11C1966E4453E602C7A4DC0A87D882
+
+# System Information Leak: Internal
+# XmlSchemaUtils.java - Line 215
+49EFB673E6CC96E33709421A8407A303
+
+# XML Entity Expansion Injection
+# XmlSchemaUtils.java - Line 229
+1F8E5908D5D711B7BD8398A7BBFA97EA
+

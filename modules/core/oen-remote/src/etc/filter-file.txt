@@ -1,0 +1,588 @@
+# Dynamic Code Evaluation: Unsafe Deserialization
+# RegistryUtils.java - Line 57
+4327EBA453105B54FB781205735E156D
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 296
+8C1D677DB02905C4BFDF7E8A12FF5590
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 1813
+3F2AC3B557FC183919DB46646E730B57
+
+# Dynamic Code Evaluation: Unsafe Deserialization
+# RegistryUtils.java - Line 57
+452A4EC5797FB80BEDA8B9431A1BCFBF
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 1194
+438C5283E46897EF69095338D3A4D9C5
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 1287
+7E07CC42D36F20C6F36BA6BC180DF0F6
+
+# Race Condition: Singleton Member Field
+# DiscoveryRegistryFactoryImpl.java - Line 176
+47922BE96AF988DC7C5332E4D61BF9AF
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 1459
+5BBCB04F0B94DF229803E6FEB1BE55AB
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 742
+0460B04E9AB7E81A9652D384BD6C7D38
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 1632
+18D2AC6E0A23A75CD6B6EA9733DED01B
+
+# Race Condition: Singleton Member Field
+# DiscoveryRegistryFactoryImpl.java - Line 130
+1BE3781D410DEC2C7D62B7174BED0684
+
+# Unreleased Resource: Synchronization
+# RemoteRegistryImpl.java - Line 348
+2686B126BFF14C88183139EA6FC58F11
+
+# Race Condition: Singleton Member Field
+# RemotingManagerImpl.java - Line 106
+252D462247F695DDAA9D99E177D6F098
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 235
+2722A742F08B7C9769C258CD08703C23
+
+# Unreleased Resource: Synchronization
+# RemoteRegistryImpl.java - Line 71
+1A5E670428FD49292FBC4A37E2550D97
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 1708
+311084EFB070B7385067027134354F42
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 1165
+32A9FAE8535EBFE430DCD047DE7969E1
+
+# Race Condition: Singleton Member Field
+# RemotingManagerImpl.java - Line 213
+340763563417EFE8300B7C29258681F2
+
+# Unreleased Resource: Synchronization
+# RemoteRegistryImpl.java - Line 173
+328790A7BF7D9675E5195CEC4AFA1C3C
+
+# Race Condition: Singleton Member Field
+# RemotingManagerImpl.java - Line 1616
+361D05AB81F100A7B3C9D6E8AA87992C
+
+# Unreleased Resource: Synchronization
+# LocalDiscoveryRegistry.java - Line 204
+3608EE0C2794447752970E9711E9E205
+
+# Unreleased Resource: Synchronization
+# RemoteRegistryImpl.java - Line 274
+3B79510470CDAE6D3F5A293B278658ED
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 478
+3922EFD74E058928019890BA25A89806
+
+# Unreleased Resource: Synchronization
+# LocalDiscoveryRegistry.java - Line 456
+87DAE4FECC4B632B44F28FF73D6336E0
+
+# Race Condition: Singleton Member Field
+# DiscoveryRegistryFactoryImpl.java - Line 131
+9D12E742FF8CD8E4424C6368FAB1C484
+
+# Unreleased Resource: Synchronization
+# LocalDiscoveryRegistry.java - Line 261
+A6409C301703FC67EEFD37675B673F72
+
+# Race Condition: Singleton Member Field
+# RemotingManagerImpl.java - Line 119
+A9E2775B9FAC6EEC79E414609AD35376
+
+# Unreleased Resource: Synchronization
+# LocalDiscoveryRegistry.java - Line 291
+ADDB4B462433DE6B9B6784F9B3F5E1E0
+
+# Race Condition: Singleton Member Field
+# RemotingManagerImpl.java - Line 1797
+B112D43497CC9DF75EC5FB16EA4AB853
+
+# Race Condition: Singleton Member Field
+# RemotingManagerImpl.java - Line 755
+95A360142A6B2657204FC22E46D92EAD
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 75
+C1C43786317AFD4B0A83BC713B4D8F29
+
+# Unreleased Resource: Synchronization
+# RemoteRegistryImpl.java - Line 323
+C5D3D503B4987A0FD270753E29E977C7
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 206
+C1C43786317AFD4B0A83BC713B4D8F2A
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 996
+C8D4EC1CA6DA2BF5936EB5B9E6472685
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 970
+C6A81313BA17FB7F6E05C53B610F7245
+
+# Dynamic Code Evaluation: Unsafe Deserialization
+# BaseProxyRemoteRegistry.java - Line 3
+CA8DFA57D38587342798F71274174094
+
+# Null Dereference
+# RemotingManagerImpl.java - Line 690
+C96D25B33ED6701F6FF64B587C4DC87A
+
+# Race Condition: Singleton Member Field
+# RemotingManagerImpl.java - Line 462
+F7B73EFC4F6272B6A32FF2F75A516732
+
+# Race Condition: Singleton Member Field
+# RemotingManagerImpl.java - Line 426
+F7B73EFC4F6272B6A32FF2F75A516731
+
+# Unreleased Resource: Synchronization
+# LocalDiscoveryRegistry.java - Line 218
+F5DE60F510C4E5DD090EC16D50266D0B
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 394
+F31382AE114D59672FA4540489D6F29F
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 770
+D71B8617014B07C1810F32DFACFF347C
+
+# Unreleased Resource: Synchronization
+# LocalDiscoveryRegistry.java - Line 74
+DF6C27ADADA2BC600F7892985D121EE0
+
+# Race Condition: Singleton Member Field
+# RemotingManagerImpl.java - Line 113
+DF289C55314AFA310592356D1ECF2FF8
+
+# Unreleased Resource: Synchronization
+# LocalDiscoveryRegistry.java - Line 375
+E6713FDEC0AC5A7E11D35FB131EBC6F9
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 583
+E744E3B426AA3AFC907C5E17F8091723
+
+# Unreleased Resource: Synchronization
+# RemotingManagerImpl.java - Line 1078
+E53C582183D2E3AF4DE8878A5323955E
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 68
+ED2574F046EC0685B0B9E024F4447F87
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 668
+EBF38651E2EF6929BDD4A775884D089D
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 403
+E9DA01551230773BE1B7384D5588F160
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 354
+DF07477E8C09808DFFF3317494242C3B
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 122
+D6B76D2C0E3C5155A52192175156EBB9
+
+# Redundant Null Check
+# RemotingManagerImpl.java - Line 487
+CEAF13B8199F619DBB512CD76CAC718F
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 141
+DBF8F4DCFCC4A9B0A4A345F6F9D74431
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 1586
+D2AA67717582A26DDB87CB8891599030
+
+# System Information Leak: Internal
+# OfflineRemoteDiscoveryRegistry.java - Line 75
+E5093F671A4A36B5B4815FFD7F10C8A7
+
+# System Information Leak: Internal
+# RemoteRegistryImpl.java - Line 419
+D4C3B5448761840AE84F4A3DA3BA2D53
+
+# System Information Leak: Internal
+# LocalDiscoveryRegistry.java - Line 332
+D4375EEEB581B175BE87B2A5B716AD83
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 346
+DF07477E8C09808DFFF3317494242C3A
+
+# System Information Leak: Internal
+# LocalDiscoveryRegistry.java - Line 479
+DCCA2CC7DE121A4823E9591757DBA6B9
+
+# System Information Leak: Internal
+# RemoteRegistryImpl.java - Line 369
+CD3375682017B957102765B6BE541650
+
+# Resource Injection
+# RemoteRegistryImpl.java - Line 282
+BDD43A1B6F87DC08C1B64C8E8F237C0F
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 211
+C5D281D862D8AA000FBBAFD176DEE8C3
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 94
+6DD70352F3915E3AEF576619DCF88BAF
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 192
+23BB1794D70F348E1FDD9D3FBF011879
+
+# System Information Leak
+# RemoteRegistryImpl.java - Line 59
+C15B8658CBE8522708B5612968DB3266
+
+# Resource Injection
+# RemoteRegistryImpl.java - Line 282
+9569627433B96FCA2D3BEB9FAC2A4EA5
+
+# System Information Leak: Internal
+# LocalDiscoveryRegistry.java - Line 368
+BAFFC6D5FDA83C38EFE2B9E3B9DF8935
+
+# System Information Leak: Internal
+# RemoteRegistryImpl.java - Line 303
+BAD52B9C758A56F0AFC7507445A7724A
+
+# System Information Leak: Internal
+# RemoteRegistryImpl.java - Line 294
+BAD52B9C758A56F0AFC7507445A77249
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 278
+A6C3C07B62B439F80F61456BE31790C2
+
+# System Information Leak: Internal
+# RemoteRegistryImpl.java - Line 137
+480AE6BB34A12085F165933D37A5C21F
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 927
+AF9A247AE69CA09DC27BEA56FB0FC807
+
+# System Information Leak: Internal
+# RegistryUtils.java - Line 64
+AEE01874CF3E59756730E57CB71462F3
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 439
+AE2DA3367417BA927571CF9F9D4093E6
+
+# System Information Leak: Internal
+# RemoteRegistryImpl.java - Line 125
+B5F891D0DB9AE1557386496CADA36C94
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 392
+AC43F7E6119C23E13B5B2F5A1428E0F8
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 234
+7B18E7B9685FEA64B29BC79042D382DD
+
+# System Information Leak: Internal
+# RemoteRegistryImpl.java - Line 178
+02C3BF7B4CC4D15C6570D9E12CA9B145
+
+# System Information Leak: Internal
+# RegistryUtils.java - Line 232
+9490E9F86BE0D2D33E3975ABCDAD8D51
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 383
+AC43F7E6119C23E13B5B2F5A1428E0F7
+
+# System Information Leak: Internal
+# DiscoveryRegistryFactoryImpl.java - Line 111
+9C729011CCC2BC0FE77F15578EDD5764
+
+# System Information Leak: Internal
+# DiscoveryRegistryFactoryImpl.java - Line 99
+9C729011CCC2BC0FE77F15578EDD5763
+
+# System Information Leak: Internal
+# DiscoveryRegistryFactoryImpl.java - Line 111
+9E354C2BFF486D1EA7DCCEB0B0BEC4D4
+
+# System Information Leak: Internal
+# DiscoveryRegistryFactoryImpl.java - Line 99
+9E354C2BFF486D1EA7DCCEB0B0BEC4D3
+
+# System Information Leak: Internal
+# RegistryUtils.java - Line 121
+9DB7CFCC9009AD71BCBDA8C937DA6AC5
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 540
+90AD6D931A9EE31398036D12E36AB734
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 130
+8EE397FE38B8B23FBE7C92D4644F0081
+
+# System Information Leak: Internal
+# LocalDiscoveryRegistry.java - Line 471
+8FE51538F09FA244FE344539B3A39B92
+
+# System Information Leak: Internal
+# RegistryUtils.java - Line 177
+91D4C96EFBB0DAEB3DAE574D2E4CFD03
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 429
+8F33E733FDB459D62088FF4710AF0782
+
+# Resource Injection
+# RemoteRegistryImpl.java - Line 282
+8BE5473F80FF828A40E0E0C8AB174791
+
+# Resource Injection
+# RemoteRegistryImpl.java - Line 282
+943377941605A83AF93091342AF0DA2C
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 52
+61F3F9144C1D6F1E98EF6616C156E8DC
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 314
+90F7B8D22B77D471B7BE616BD78E8DA6
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 227
+41143EB8D62367B534D4CACB50640AF2
+
+# System Information Leak: Internal
+# OfflineRemoteDiscoveryRegistry.java - Line 100
+8A4D039FED42212FF29D54884F829D18
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 1151
+3120F60879E341511BC389D73BCF2DC8
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 68
+37BF258F40E47CF2A6D9859183288625
+
+# System Information Leak: Internal
+# OfflineRemoteDiscoveryRegistry.java - Line 74
+3350672190CA745F951C83AE7818EF9C
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 50
+DE49A7A1CD7625AD1263965E782513FE
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 846
+330F5869244D370A20982D695F8E2B24
+
+# System Information Leak: Internal
+# RegistryUtils.java - Line 37
+3037E7FDE8A8CE136CD97245D91BEF50
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 340
+2032E4532A886DD69B8CFE014B4CAAC0
+
+# System Information Leak: Internal
+# OfflineRemoteDiscoveryRegistry.java - Line 341
+1C7E8C3A5084B77862DAEDDBCED3AAB1
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 254
+23E9B33F1871D395465549A327672ED9
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 284
+23B560473401AD3D6E39B068676638BB
+
+# System Information Leak: Internal
+# RemoteRegistryImpl.java - Line 79
+20ABAAD448A3D2B0406F13FF28299753
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 293
+40223E8C46F77F1C21E145BC407AA88E
+
+# Resource Injection
+# RemoteRegistryImpl.java - Line 282
+0D93DE0F5435D51CF617306FEDB6F6D3
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 2058
+0CFA6FAEBA75EE1505BBDF27A87995D0
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 167
+0165A5573A4AC252680C6993E0EE056B
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 167
+0165A5573A4AC252680C6993E0EE056A
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 1047
+0600E61DF6FFCEC169DF668424EDC96F
+
+# System Information Leak: Internal
+# RegistryUtils.java - Line 97
+063DC8DC2C4060AA16616DC73C099450
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 96
+4981B87157E9A78BC053365357B109D9
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 175
+5F8FE37923DE6AB32125C7348DE4372E
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 227
+58A49D31D9783E4A4CF1DBF2E8C8D522
+
+# System Information Leak: Internal
+# SelfDiscoveredRemotingManagerImpl.java - Line 40
+575BF473153F8383393DAC57CCF25499
+
+# System Information Leak: Internal
+# RegistryInfoLookupRMIClientSocketFactory.java - Line 71
+672C258B7F0EC77098D1C3B2B6ABA58F
+
+# System Information Leak: Internal
+# LocalDiscoveryRegistry.java - Line 660
+656541C0E34F3E4902AC3C5602810F67
+
+# System Information Leak: Internal
+# LocalDiscoveryRegistry.java - Line 357
+61622EB4D203B727E312554E0637AA2F
+
+# System Information Leak: Internal
+# RemoteRegistryImpl.java - Line 136
+8A5B41FDAD1BB027C2D76722AA5E26F6
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 457
+6C111FF33367689EEC4B0B2B76CA0607
+
+# System Information Leak: Internal
+# OfflineRemoteDiscoveryRegistry.java - Line 255
+6ADC4BA10FB3C49FDD0A0BD99AD217A3
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 429
+6ABD9B7414D54AA5EF40F398459358C7
+
+# System Information Leak: Internal
+# LocalDiscoveryRegistry.java - Line 112
+744AE04F880F642D65A9ADA862D921A7
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 175
+455C371B4005A8BF43237D948AB9E5D0
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 72
+49EAD780DA058082D7558A65DA348C14
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 658
+48CE4E15FF86B8AD3B0AC7CB91A7B808
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 340
+4CF5375033CB08C4A0BCD9FF0BF1E851
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 148
+5220BF40EA06CF649AC4E099A1DE1E92
+
+# System Information Leak: Internal
+# SelfDiscoveredRemotingManagerImpl.java - Line 40
+575BF473153F8383393DAC57CCF25498
+
+# System Information Leak: Internal
+# RemoteRegistryImpl.java - Line 236
+5744F61F4792BAA341ED9F9D765A17A9
+
+# System Information Leak: Internal
+# RemoteRegistryImpl.java - Line 228
+5744F61F4792BAA341ED9F9D765A17A8
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 2070
+566718F95E2ACD662827FD5D88F5CE30
+
+# System Information Leak: Internal
+# RegistryUtils.java - Line 250
+7D4DAC442416CC6AB8FBF187197CDAA2
+
+# System Information Leak: Internal
+# RemotingManagerImpl.java - Line 703
+7DFF601ECBA2F8AE316C9D8F22CDD3C6
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 122
+7BF54F199A7BFE321B81FAA0BA504394
+
+# System Information Leak: Internal
+# RegistryUtils.java - Line 241
+873D1146D5583E7098D667CF6352A40C
+
+# System Information Leak: Internal
+# SelfDiscoveredRemotingManagerImpl.java - Line 40
+81F756718EEDDF8D3B58E652BE23D861
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 418
+8813A3C752C89A62AB1C4027C2801E04
+
+# Resource Injection
+# RemoteRegistryImpl.java - Line 282
+80CEB086B101102D4E91A29A429EF52C
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# Resource Injection
+# RemoteRegistryImpl.java - Line 282
+3F17E05961C8B6083783DD1B2713C652
+
+# System Information Leak: Internal
+# ProxyRemoteDiscoveryRegistry.java - Line 116
+883523D9B19835B332F01A3E14BCC6D5
+
+# System Information Leak: Internal
+# ProxyDiscoveredRemotingManager.java - Line 284
+49840BC093C9909619B9B8C48ED6327B
+

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:osgi="http://www.springframework.org/schema/osgi"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd
+		http://www.springframework.org/schema/osgi http://www.springframework.org/schema/osgi/spring-osgi.xsd">
+
+	<bean id="timeZoneRetriever"
+		class="com.cerner.fsi.oen.millennium.common.timezone.DomainTimeZoneRetriever">
+		<property name="millenniumInfo" ref="millenniumInfo"></property>
+	</bean>
+
+	<bean id="oenProfiler"
+		class="com.cerner.fsi.oen.millennium.common.performance.MillenniumOenProfiler"
+		init-method="init" />
+
+	<bean id="millenniumInfo" class="com.cerner.fsi.oen.millennium.common.MillenniumInfoImpl">
+		<property name="millenniumInfoMap">
+			<util:map>
+				<entry key="domain" value="${oen.millennium.domain}" />
+				<entry key="userName" value="${oen.millennium.username}" />
+				<entry key="password" value="${oen.millennium.password}" />
+				<entry key="timeZoneString" value="${oen.millennium.timezone}" />
+			</util:map>
+		</property>
+	</bean>
+
+	<bean id="oenGlobalContextExporter"
+		class="com.cerner.fsi.oen.common.context.OenGlobalContextExporter"
+		init-method="init" destroy-method="destroy">
+		<property name="exportedObjects">
+			<util:map>
+				<entry value-ref="timeZoneRetriever">
+					<key>
+						<util:constant
+							static-field="com.cerner.fsi.oen.common.util.TimeZoneRetriever.TIME_ZONE_RETRIEVER_NAME" />
+					</key>
+				</entry>
+				<entry value-ref="millenniumInfo">
+					<key>
+						<util:constant
+							static-field="com.cerner.fsi.oen.millennium.common.MillenniumInfo.MILLENNIUM_INFO_OBJECT_NAME" />
+					</key>
+				</entry>
+				<entry key="oenMillenniumCommonBundleContext" value-ref="bundleContext" />
+			</util:map>
+		</property>
+	</bean>
+
+</beans>

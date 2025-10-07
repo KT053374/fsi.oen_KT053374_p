@@ -1,0 +1,20 @@
+# Poor Error Handling: Empty Catch Block
+# HttpClientConversation.java - Line 257
+85EBB4314105E7864FAE6E9B0C79FAE2
+
+# Poor Error Handling: Overly Broad Throws
+# HttpClientConnectionAdapter.java - Line 78
+31794E04246B84CB0839E08A1838CA0E
+
+# Poor Error Handling: Overly Broad Throws
+# HttpServerConnectionAdapter.java - Line 59
+34A59DB2106B60BB88C52F46E0522871
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# HttpInputStreamProtocolDecoder.java - Line 64
+76693BFB5E31C7B4B67FD3348167E93C
+

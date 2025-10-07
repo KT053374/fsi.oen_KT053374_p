@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="HelloService"
+	targetNamespace="http://webservice.connection.plugin.oen.fsi.cerner.com/"
+	xmlns:tns="http://webservice.connection.plugin.oen.fsi.cerner.com/"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+	<wsdl:types>
+		<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+			xmlns:tns="http://webservice.connection.plugin.oen.fsi.cerner.com/"
+			targetNamespace="http://webservice.connection.plugin.oen.fsi.cerner.com/"
+			version="1.0">
+			<xs:element name="sayHello" type="tns:sayHello" />
+			<xs:element name="sayHelloObject" type="tns:sayHelloObject" />
+			<xs:element name="sayHelloObjectResponse" type="tns:sayHelloObjectResponse" />
+			<xs:element name="sayHelloResponse" type="tns:sayHelloResponse" />
+			<xs:complexType name="helloRequest">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="name" type="xs:string" />
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="helloResponse">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="greeting" type="xs:string" />
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="sayHelloObject">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="say" type="tns:helloRequest" />
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="sayHello">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="name" type="xs:string" />
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="sayHelloObjectResponse">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="return" type="tns:helloResponse" />
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="sayHelloResponse">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="greeting" type="xs:string" />
+				</xs:sequence>
+			</xs:complexType>
+		</xs:schema>
+	</wsdl:types>
+	<wsdl:message name="sayHelloResponse">
+		<wsdl:part name="parameters" element="tns:sayHelloResponse">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="sayHelloObjectResponse">
+		<wsdl:part name="parameters" element="tns:sayHelloObjectResponse">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="sayHello">
+		<wsdl:part name="parameters" element="tns:sayHello">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="sayHelloObject">
+		<wsdl:part name="parameters" element="tns:sayHelloObject">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:portType name="HelloServicePortType">
+		<wsdl:operation name="sayHelloObject">
+			<wsdl:input name="sayHelloObject" message="tns:sayHelloObject">
+			</wsdl:input>
+			<wsdl:output name="sayHelloObjectResponse" message="tns:sayHelloObjectResponse">
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="sayHello">
+			<wsdl:input name="sayHello" message="tns:sayHello">
+			</wsdl:input>
+			<wsdl:output name="sayHelloResponse" message="tns:sayHelloResponse">
+			</wsdl:output>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="HelloServiceSoapBinding" type="tns:HelloServicePortType">
+		<soap:binding style="document"
+			transport="http://schemas.xmlsoap.org/soap/http" />
+		<wsdl:operation name="sayHelloObject">
+			<soap:operation soapAction="sayHelloObject" style="document" />
+			<wsdl:input name="sayHelloObject">
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output name="sayHelloObjectResponse">
+				<soap:body use="literal" />
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="sayHello">
+			<soap:operation soapAction="sayHello" style="document" />
+			<wsdl:input name="sayHello">
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output name="sayHelloResponse">
+				<soap:body use="literal" />
+			</wsdl:output>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="HelloService">
+		<wsdl:port name="HelloServicePort" binding="tns:HelloServiceSoapBinding">
+			<soap:address location="http://localhost:9090/HelloServicePort" />
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,753 @@
+﻿<document xmlns="http://maven.apache.org/changes/1.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/changes/1.0.0 http://maven.apache.org/xsd/changes-1.0.0.xsd">
+	<properties>
+		<title>Open Engine</title>
+		<author>System Integration</author>
+	</properties>
+	<body>
+		<release version="3.7" date="2025-02-03" description="Fix Release">
+			<action dev="as1892941" type="fix" system="jira2" issue="FSIDEV-49417">
+				Fix for OOM issues
+			</action>
+			<action dev="as1892941" type="fix" system="jira2" issue="FSIDEV-50528">
+				Fix for failing immunization queries due to timeout issue
+			</action>
+		</release>
+		<release version="3.6" date="2024-11-04" description="Fix Release">
+			<action dev="as1892941" type="fix" system="jira2" issue="FSIDEV-28105">
+				Removed quotes around ServiceStartTimeFrom field in XDS document queries to solve queries being rejected from DOD
+			</action>
+		</release>
+		<release version="3.5" date="2024-11-04" description="Fix Release">
+			<action dev="as1892941" type="deprecated" system="jira2" issue="FSIDEV-28105">
+				Electric commander issue - This version can't be released and no longer applicable
+			</action>
+		</release>
+		<release version="3.4" date="2024-10-22" description="Fix Release">
+			<action dev="as1892941" type="deprecated" system="jira2" issue="FSIDEV-28105">
+				Electric commander issue - This version can't be released and no longer applicable
+			</action>
+		</release>
+	    <release version="3.3" date="2024-10-17" description="Fix Release">
+			<action dev="vb092709" type="fix" system="jira2" issue="FSIDEV-46407">
+			  Removing msgview logging due to deprecation and compatibility issues with common cadence.
+			</action>
+	    </release>
+	    <release version="3.2" date="2024-09-10" description="Enhancement Release">
+            <action dev="kh1918397" type="fix" system="jira2" issue="FSIDEV-46257">
+                Add Flag to enable/disable Document Hash, Size and Pre-parsing validation in OE manager client retrieve comchannel protocol properties.
+            </action>
+        </release>
+        <release version="3.1" date="2024-06-30" description="Enhancement Release">
+	    <action dev="sp101684" type="deprecated" system="jira2" issue="FSIDEV-39822">
+                Add Flag to enable/disable MimeType Sufficient document retrieval in OE manager client Query comchannel protocol properties..
+            </action>
+            <action dev="kh1918397" type="deprecated" system="jira2" issue="FSIDEV-46257">
+                Add Flag to enable/disable Document Hash and Size validation in OE manager client retrieve comchannel protocol properties.
+            </action>
+        </release>		
+	<release version="3.0.5" date="2024-06-14" description="Fix Release">
+            <action dev="sp101684" type="fix" system="jira2" issue="FSIDEV-45898">
+                Fix latent bug to mark document as failed parse during retry logic
+            </action>
+        </release>
+	    <release version="3.0.4" date="2024-05-31" description="Fix Release">
+            <action dev="KH1918397" type="fix" system="jira2" issue="FSIDEV-45102">
+                Revert CXF CVE changes due to Resonance Comchannel's issue.
+            </action>
+        </release>
+	    <release version="3.0.3" date="2024-02-27" description="Enhancement Release">
+            <action dev="SP103048" type="fix" system="jira2" issue="FSIDEV-40160">
+                Change logging from Severe/Error to Warning for SHA1 hash of a zero length file and skip hash validation.
+            </action>
+        </release>
+        <release version="3.0.2" date="2024-02-22" description="Enhancement Release">
+            <action dev="SP103048" type="deprecated" system="jira2" issue="FSIDEV-40160">
+                Electric commander issue - This version can't be used and no longer applicable.
+                Change logging from Severe/Error to Warning for SHA1 hash of a zero length file and skip hash validation.
+            </action>
+        </release>
+        <release version="3.0.1" date="2023-11-29" description="CVE's Fix Release">
+			<action dev="SC097970" type="fix" system="jira2" issue="FSIDEV-39053">
+				CVE's Fix Release - Local suppression for OSGI, Equinox CVE's
+			</action>
+		</release>
+		<release version="3.0.0" date="2023-11-15" description="CVE's Fix Release">
+			<action dev="SC097970" type="fix" system="jira2" issue="FSIDEV-39053">
+				CVE's Fix Release
+			</action>
+		</release>
+		<release version="2.3.10" date="2023-09-06" description="Fix Release">
+			<action dev="vb092709" type="deprecated" system="jira2" issue="FSIDEV-39646">
+				This version can't be used and no longer applicable.
+				Changing Java open engine to use TLSv1.2 from TLSv1.3.
+				Since downstream Interop systems are not supporting TLSv1.3.
+			</action>
+			<action dev="sc097970" type="fix" system="jira2" issue="FSIDEV-36832">
+				Uplift Java open engine to use TLS 1.3
+			</action>
+		</release>
+		<release version="2.3.9" date="2023-04-24" description="Fix Release">
+			<action dev="sc097970" type="deprecated" system="jira2" issue="FSIDEV-36832">
+				Electric commander issue - This version can't be released and no longer applicable
+			</action>			
+		</release>
+		<release version="2.3.8" date="2023-01-17" description="Fix Release">
+			<action dev="mg010925" type="update" system="jira2" issue="FSIDEV-36047">
+				Add support for property annotation that allows a client to override a template 
+				defined property. The initial release support is for the ComChannelPropertiesImpl 
+				maxActiveMessages property.
+			</action>			
+		</release>
+		<release version="2.3.7" date="2023-01-12" description="Fix Release">
+			<action dev="MN105948" type="fix" system="jira2" issue="FSIDEV-35252">
+				Select query update in xds_update_status.groovy.
+			</action>			
+		</release>
+		<release version="2.3.6" date="2023-01-09" description="Fix Release">
+			<action dev="MN105948" type="deprecated" system="jira2" issue="FSIDEV-35252">
+				due to electric commander issue this release can't be used.
+			</action>			
+		</release>
+		<release version="2.3.5" date="2022-11-04" description="Enhancement Release">
+			<action dev="SP103048" type="update" system="jira2" issue="FSIDEV-34478">
+				Updated pom version to 2.3.5
+				Uplifted system-enterprise-messaging to 4.1.0 and other required dependencies.
+			</action>			
+		</release>
+		<release version="2.3.4" date="2022-05-20" description="Fix Release">
+			<action dev="AS075472" type="fix" system="jira2" issue="FSIDEV-29545">
+				XDS default retry logic is not honored resulting in an unrecoverable state
+			</action>			
+		</release>
+		<release version="2.3.3" date="2022-02-24" description="Fix Release">
+			<action dev="AS075472" type="fix" system="jira2" issue="FSIDEV-28250">
+				Uplift Java open engine to use TLS 1.2
+			</action>			
+		</release>
+		<release version="2.3.2" date="2022-01-05" description="Fix Release">
+			<action dev="AS075472" type="fix" system="jira2" issue="FSIDEV-30209">
+				Resolve Critical Fortify issues in com.cerner.fsi.oen:oen-http.
+			</action>			
+		</release>
+		<release version="2.3.1" date="2021-10-29" description="Minor Correction Release">
+			<action dev="AS075472" type="fix" system="jira2" issue="FSIDEV-28427">
+				Fixed dependency issues of 2.3 cadence uplift.
+			</action>			
+		</release>
+		<release version="2.3" date="2021-10-27" description="Uplift Release">
+			<action dev="AS075472" type="fix" system="jira2" issue="FSIDEV-28427">				
+				Deprecated - Don't use.
+				Uplifted the following dependencies:
+					system-enterprise-cadence: 4.3.3
+					system-jdbc: 4.0.0
+					ojdbc8: 19.3.0.0
+			</action>			
+		</release>
+		<release version="2.2.1" date="2021-10-09" description="Fix Release">
+			<action dev="AD070079" type="fix" system="jira2" issue="FSIDEV-29263">
+				Update husky to 4.5 which removes writing to si_document_metadata and si_document_ident_reltn
+				even when Seamless Exchange is installed.
+			</action>
+		</release>
+		<release version="2.2" date="2021-08-06" description="Fix Release">
+			<action dev="AS075472" system="jira2" type="fix" issue="FSIDEV-27928">
+				- Fixed servletPath getting reset when comserver/394 starts.
+			</action>
+			<action dev="AS075472" system="jira2" type="fix" issue="FSIDEV-26899">
+				- Immunization queries stop working after upgrade to FSIDEV-25969.
+			</action>
+			<action dev="LC086074" system="jira2" type="fix" issue="FSIDEV-6928">
+				- Added RMI timeout settings to fix 'OenRouteService causes 385 to be unresponsive during RMI communication hangs with comservers.'
+			</action>
+			<action dev="LC086074" system="jira2" type="fix" issue="FSIDEV-23906">
+				- Uplifted the si-doc-storage-husky artifact to 4.3
+				- Added an optional 'canonicalizeHost' property to HttpClientConnectionAdapter
+			</action>
+			<action dev="JC071841" system="jira2" type="fix" issue="FSIDEV-27582">
+				- Fixed queue depth defect introduced in FSIDEV-22261
+			</action>
+			<action dev="JC071841" system="jira2" type="fix" issue="FSIDEV-22261">
+				- Fixed the Comchannel stats object not to rest up on cycling.
+			</action>
+		</release>
+		<release version="2.1.4" date="2021-04-15" description="Fix Release">
+			<action dev="AS075472" system="jira2" type="fix" issue="FSIDEV-24874">
+				- eRx transaction failures.
+			</action>
+			<action dev="AS075472" system="jira2" type="fix" issue="FSIDEV-25969">
+				- Fix for eRx transaction failure and automate eRxInbound Comserver for FSIDEV-24874.
+			</action>
+		</release>
+		<release version="2.1.3" date="2021-01-05" description="Fix Release">
+			<action dev="AD070079, SS08318, AM074954" system="jira2" type="fix">
+				Address STIG Fortify vulnerabilities in:
+				FSIDEV-21468, FSIDEV-21453, FSIDEV-22400, FSIDEV-21925, FSIDEV-21933,
+				FSIDEV-21788, FSIDEV-22252, FSIDEV-21877, FSIDEV-22434, FSIDEV-22254
+				FSIDEV-21995, FSIDEV-22398.
+			</action>
+		</release>
+		<release version="2.1.2" date="2020-09-23" description="Fix Release">
+			<action dev="AS075472" system="jira2" type="fix" issue="FSIDEV-19744">
+				- Updating the thread count in jetty configuration for improving performance.
+			</action>
+		</release>
+		<release version="2.1.1" date="2020-08-25" description="Fix Release">
+			<action dev="JW010956" system="jira2" type="fix" issue="FSIDEV-23489">
+				- Upgraded si-doc-storage-husky to 4.2.
+			</action>
+		</release>
+		<release version="2.1" date="2020-07-14" description="Fix Release">
+			<action dev="SA070622" system="jira2" type="fix" issue="FSIDEV-17309">
+				- SCP 394 does not find the directory that it needs to startup
+			</action>
+			<action dev="AS068167" system="jira2" type="fix" issue="FSIDEV-141">
+				- Java OE CQM process_start_dt_tm should be set to time when queue entry is read
+			</action>
+			<action dev="AS068167" system="jira2" type="fix" issue="FSIDEV-838">
+				- Malformed XML HAAD messsages process forever. HaadSaveDownloadException once caught updates 
+				  the status to FAILED.
+			</action>
+		</release>
+		<release version="2.0.3" date="2020-06-17" description="Fix Release">
+			<action dev="JW010956" system="jira2" type="fix" issue="FSIDEV-21162">
+				- Use correct Data Segment Size to avoid AIX failover error
+			</action>
+			<action dev="JW010956" system="jira2" type="fix" issue="FSIDEV-22403">
+				- eRxInbound comserver becomes unresponsive causing messages to be faxed
+			</action>
+			<action dev="JW010956" system="jira2" type="fix" issue="FSIDEV-22488">
+				- Cross-Enterprise Document Sharing (XDS) excessive retry attempts occur when issues include downstream XDS repositories, causing backlogs on the XDS Communication channels
+			</action>
+		</release>
+		<release version="2.0" date="2020-03-19" description="Enhancement Release">
+			<action dev="VN052035" system="jira2" type="update" issue="FSIDEV-1813">
+				- Upgrade java 8 and add advance interop jars.
+			</action>
+			<action dev="Ab032050" type="delete">
+				- Exclude 1.19.2 defect release.
+			</action>
+		</release>
+		<release version="1.20" date="2020-02-25" description="Fix Release">
+			<action dev="NV051680" system="jira2" type="fix" issue="FSIDEV-20569">
+				- Merge 1.18.2 and 1.19.2 releases.
+			</action>
+		</release>
+        <release version="1.19.2" date="2020-02-07" description="Fix Release">
+            <action dev="AA055333" type="fix" system="JIRA" issue="FSIDEV-19030">
+                Updating templates for querying logic on documents for defect correction,
+                find Documents and associations using document create date instead of service start date.
+            </action>
+        </release>
+		<release version="1.19.1" date="2020-02-06" description="Fix Release">
+			<action dev="TK073319" system="jira2" type="fix" issue="FSIDEV-19744">
+				- Fix for the ERX deadlock issue.
+			</action>
+		</release>
+		<release version="1.19" date="2019-11-07" description="Fix Release">
+			<action dev="SA055976" system="jira2" type="fix" issue="FSIDEV-17847">
+				- uplift si-doc-storage and si-doc-storage-husky dependencies.
+			</action>
+		</release>
+		<release version="1.18.2" date="${timestamp}" description="Fix Release">
+			<action dev="PK052033" system="jira2" type="fix" issue="FSIDEV-20569">
+				- Fix for the CMOP application content type support and MLLP wrapping
+			</action>
+		</release>
+		<release version="1.18" date="2019-10-30" description="Fix Release">
+			<action dev="DP043557" system="jira2" type="fix" issue="FSIDEV-17808">
+				- Fix ack code for Erx Medhistory, Status and Error transactions.
+			</action>
+		</release>
+		<release version="1.17" date="2019-10-25" description="Fix Release">
+			<action dev="DP043557" system="jira2" type="fix" issue="FSIDEV-17808">
+				- Fix test message indicator flag for Erx.
+				- Creating new error acknowledgement step and template update for Erx.
+			</action>
+		</release>
+		<release version="1.16" date="2019-10-07" description="Fix Release">
+			<action dev="cb020872" system="jira2" type="fix" issue="FSIDEV-16025">
+				- Separate stage step from refresh step and call stage service after archive step.
+			</action>
+		</release>
+		<release version="1.15" date="2019-08-09" description="Enhancement Release">
+			<action dev="pk052033" system="jira2" type="add" issue="FSIDEV-9614">
+				Add the new OEN com service to support the new OenComService2 EJS RPC service. A new
+				oen-template-definition-cmop-query.xml was added to support cmop cancellation
+				com channel type. The HTTP connection properties were updated to support form paramters.
+			</action>
+		</release>
+		<release version="1.14" date="2019-07-10" description="Fix Release">
+			<action dev="JW010956" system="jira2" type="fix" issue="FSIDEV-16024">
+				- Comchannels using Outbound template now route without waiting for an ACK
+			</action>
+		</release>
+		<release version="1.13" date="2019-06-21" description="Fix Release">
+			<action dev="CZ029791" system="jira2" type="fix" issue="FSIDEV-7960">
+				- Handle non-standard si_error_reltn.error_code with length >50.
+			</action>
+		</release>
+		<release version="1.12" date="2019-05-21" description="Fix Release">
+			<action dev="jw010956" system="jira2" type="fix" issue="FSIDEV-15254">
+				- Limit msgview responses so that the SRV reply limit is not exceeded.
+			</action>
+			<action dev="jw010956" system="jira2" type="fix" issue="FSIDEV-15253">
+				- Msgview service returning wrong text for data field.
+			</action>
+			<action dev="jw010956" system="jira2" type="fix" issue="FSIDEV-15245">
+				- Msgview returning wrong time zone for date fields.
+			</action>
+		</release>
+		<release version="1.11" date="2019-05-16" description="Enhancement Release">
+			<action dev="RC019614" system="jira2" type="add" issue="FSIDEV-12536">
+				- Create new step and template for eRx
+			</action>
+			<action dev="RV051834" system="jira2" type="add" issue="FSIDEV-12536">
+				- Update Open engine for handling static URL
+			</action>
+		</release>
+		<release version="1.10" date="2019-03-25" description="Fix Release">
+			<action dev="NJ031996" system="jira2" type="fix" issue="FSIDEV-12435">
+				- Allow TRACE and OPTIONS methods to be turned off
+			</action>
+			<action dev="JP055067" system="jira2" type="fix" issue="FSIDEV-211">
+				- Check for illegal characters in comChannel names.
+			</action>
+			<action dev="AW044416" system="jira2" type="fix" issue="FSIDEV-440">
+				- Avoid duplicate PID-13 field by populating newly added telecommunication in XDSPatientInfo.
+			</action>
+		</release>
+		<release version="1.9.7.2" date="2019-03-11" description="Enhancement Release">
+			<action dev="jw010956" system="jira2" type="add" issue="FSIDEV-11912">
+				- Remove dependency on libjmsgrtl2 (native runtime library) for OenMsgview service.
+			</action>
+		</release>
+		<release version="1.9.7.1" date="2019-03-10" description="Enhancement Release">
+			<action dev="jw010956" system="jira2" type="add" issue="FSIDEV-11912">
+				- Remove dependency on libjmsgrtl2 (native runtime library) for OenMsgview service.
+			</action>
+		</release>
+		<release version="1.9.7" date="2019-03-04" description="Enhancement Release">
+			<action dev="jw010956" system="jira2" type="add" issue="FSIDEV-11912">
+				- Support OenMsgview service to return MSGVIEW records to consumers.
+			</action>
+		</release>
+		<release version="1.9.6" date="2018-09-20" description="Fix Release">
+			<action dev="nj031996" system="jira2" type="fix" issue="FSIDEV-6119">
+				- No longer stage a document if it has already been staged.
+			</action>
+			<action dev="nj031996" system="jira2" type="fix" issue="FSIDEV-134">
+				- Configurable split for retrieved documents added based on size and number.
+			</action>
+		</release>
+		<release version="1.9.5.2" date="2018-03-19" description="Fix Release">
+			<action dev="nj031996" system="jira2" type="fix" issue="FSIDEV-3393">
+				- Guard against null pointer in apache code when given an empty SOAP body.
+			</action>
+			<action dev="nj031996" system="jira2" type="fix" issue="FSIDEV-2323">
+				- Change default timeout and retry numbers to match new Resonance defaults.
+			</action>
+		</release>
+		<release version="1.9.5.1" date="2017-08-09" description="Fix Release">
+			<action dev="nj031996" type="fix" issue="1-13116439209">
+				- Fix null pointer in OE Manager when attempting to create XdsRetrieveOutbound comchannel.
+			</action>
+		</release>
+		<release version="1.9.5" date="2017-07-18" description="Enhancement Release">
+			<action dev="sm051939" type="fix" issue="1-12231774658">
+				- CAMM7 uplift. 
+			</action>
+		</release>
+		<release version="1.9.4.7" date="2017-07-12" description="Fix Release">
+			<action dev="nj031996" type="fix" issue="1-12887228208">
+				- Update oen-embedded-core-legacy to include schema files.
+			</action>
+		</release>
+		<release version="1.9.4.6" date="2017-06-30" description="Fix Release">
+			<action dev="NJ031996" type="update" issue="1-12305914771">
+				Documents retrieved with the format code matching CTCDAV1CCD now display as XDOC_CDA.
+			</action>
+		</release>
+		<release version="1.9.4.5" date="2017-06-21" description="Fix Release">
+			<action dev="nj031996" type="fix" issue="1-12513847698">
+				- Removed attempt to stage before document was available in CAMM. 
+			</action>
+			<action dev="nj031996" type="fix" issue="1-12721615211">
+				- Fixed incorrect "thumbs down" on successful si-document-info rows in SI_Manager.
+			</action>
+			<action dev="nj031996" type="fix" issue="1-12653207671">
+				- Multiplex option on comchannels now defaults to false.
+			</action>
+			<action dev="nj031996" type="fix" issue="1-12622178054">
+				- GeneralMessage and GeneralProcess exceptions no longer close comchannels for query workflow.
+			</action>
+		</release>
+		<release version="1.9.4.4" date="2017-03-09" description="Fix Release">
+			<action dev="jw010956" type="fix" issue="1-11068905651">
+				- Made oen-embedded-core-legacy so OE Manager can consume Fortify approved fsi.oen dependencies.
+			</action>
+			<action dev="jw010956" type="fix" issue="1-10841481714">
+				- Fixed Java OE HTTP server source running out of memory.
+			</action>
+			<action dev="ys034433" type="update" issue="1-12231774238">
+				- Uplift for IPV6
+			</action>
+			<action dev="vr033549" type="fix" issue="1-11785632881">
+				Fixed the issue where NumberFormatException thrown is thrown when the size slot is empty in the
+				GetDocumentsAssociations response.
+			</action>
+			<action dev="nj031996" type="fix" issue="1-12366633404">
+				- Remove unnecessary check for person id match for on-demand document retrieval.
+			</action>
+		</release>
+		<release version="1.9.4.3" date="2017-02-08" description="Fix Release">
+			<action dev="vr033549" type="fix" issue="1-12211324501">
+				- Fixed the comchannel not able to handle [] in endpoint address used for affinitydomainoid variable.
+			</action>
+		</release>
+		<release version="1.9.4.2" date="2016-12-14" description="Fix Release">
+			<action dev="jw010956" type="fix" issue="1-11976955841">
+				- Additional HAAD fixes on previous CR (unreleased)
+			</action>
+		</release>
+		<release version="1.9.4.1" date="2016-12-09" description="Fix Release">
+			<action dev="jw010956" type="fix" issue="1-11976955841">
+				- Data Import fails to enqueue to ESI Comserver fix
+				- OE Manager login sporadic failures fix
+				- Managed queue commit fix
+			</action>
+		</release>
+		<release version="1.9.4" date="2016-11-15" description="Enhancement Release">
+			<action dev="jw010956" type="fix" issue="1-11068905651">
+				DOD STIG OWASP/Fortify uplift.
+			</action>
+			<action dev="jw010956" type="update" issue="1-11537408019">
+				SCP 394 no longer requires special (775 or 777) permissions in Millennium warehouse.
+			</action>
+			<action dev="jw010956" type="fix" issue="merge">
+				Merged following releases: 1.9.2.1, 1.9.2.2, 1.9.2.3, 1.9.2.4, 1.9.2.5, 1.9.3
+			</action>	
+			<action dev="mg010925" type="update" system="navigator" issue="1-11749523691">
+				The SOAP fault read exception now supports handling the node, role, and detail sections.
+			</action>
+			<action dev="mg010925" type="update" system="navigator" issue="1-11749523691">
+				The immunization history query Hub template now returns SOAP fault text as string 
+				headers, and the SI_MESSAGE_LOG auditing removes the XML wrapper and audits the raw HL7 message.
+			</action>
+		</release>	
+		<release version="1.9.2.5" date="2016-11-02" description="Fix Release">
+			<action dev="NJ031996" type="fix" issue="1-11434233805">
+				Support alternative aliases for localhost.
+			</action>
+		</release>		
+		<release version="1.9.2.4" date="2016-11-01" description="Fix Release">
+			<action dev="sr032416" type="fix" issue="1-10774219921">
+				Updated oen-controller to parse failOverLaunchEntry field, provided it is a numeric value.
+			</action>
+		</release>
+		<release version="1.9.2.3" date="2016-09-20" description="Fix Release">
+			<action dev="sr032416" type="fix" issue="1-10774219921">
+				Updated oen-controller to parse failOverLaunchEntry oen context field, only if it is non blank and non null
+			</action>
+		</release>
+		<release version="1.9.2.2" date="2016-06-23" description="Enhancement Release">
+			<action dev="vr033549" type="fix" issue="1-11277344823">
+				XDS updated the event code list's validation logic to validate only if there is at-least one eventCode present in the list.
+			</action>
+			<action dev="jw010956" type="fix" issue="1-11285018631">
+				XDS ensure correct status of retrieval is reflected.
+			</action>
+			<action dev="ZZ026925" type="add" issue="1-10874145341">
+				Addition of calling stageExternalData on XDS retrieved document.
+			</action>			
+		</release>
+		<release version="1.9.2.1" date="2016-05-25" description="Enhancement Release">
+			<action dev="vr033549" type="add" issue="1-11044659751">
+				XDS partial consumption of XDS Query response metadata.
+			</action>
+			<action dev="vr033549" type="add" issue="1-10925665941">
+				XDS warn do not error/fail on hash of -1
+			</action>
+			<action dev="jw010956" type="add" issue="1-11204631961">
+				Update 394 SCP with -param OenControl
+			</action>
+			<action dev="jw010956" type="add" issue="1-11163015821">
+				Support MQ8
+			</action>
+		</release>
+		<release version="1.9.2" date="2016-01-28" description="Correction Release">
+			<action dev="jw010956" type="fix" issue="1-10504436231">
+				Ensure EJS services can start up asynchronously of the OEN core services.
+				(This will allow OenControl to start up before RemotingManager connects.)
+			</action>
+			<action dev="jw010956" type="fix" issue="1-10664742441">
+				Fixed document corruption for CDA-wrapped when retrieving multiple documents.
+			</action>						
+		</release>
+		<release version="1.9.1" date="2015-11-18" description="Enhancement Release">
+			<action dev="cs016412" type="add" issue="1-9583681211">
+				Accept unsolicited CDA documents inbound and store for reconciliation.
+			</action>
+			<action dev="jw010956" type="fix" issue="1-9583681211">
+				Allow comchannel values to be changed from original template default value
+				and do not consider the change a violation of the template's constraints.
+				(Needed by CcdAcceptInbound comchannel types, which have a default service URI path).
+			</action>			
+		</release>
+		<release version="1.9.0" date="2015-11-3" description="Enhancement Release">
+			<action dev="jw010956" type="add" issue="1-8320875991">
+				Remoting Manager enhancements to remove dependency on cycling 385/comservers after cycling 394.
+			</action>
+			<action dev="nj031996,vr033549" type="add" issue="1-10054232419">
+				RMI port/Service URL port scanning for availability and polling on unavailable port.
+			</action>
+			<action dev="jw010956,nj031996" type="add" issue="1-10054359748">
+				Configuration simplication-- RMI port / Service URL optional; configuration file / SCP args are no longer required.
+			</action>	
+			<action dev="jw010956,vr033549" type="fix" issue="1-9791718161">
+				Ensure Comservers are created with MaxPermSize of 128M
+			</action>
+			<action dev="jw010956" type="fix" issue="1-10112420071">
+				XDS do not re-archive documents.
+			</action>
+			<action dev="jw010956" type="fix" issue="1-9899647221">
+				XDS migrate automatically to CommonWell (LeafClass) Query template without issues.
+			</action>						
+		</release>
+		<release version="1.7.1" date="2015-07-24" description="Correction Release">
+			<action dev="ys034433" type="fix" issue="1-9820198264">
+				Correction made to check the delegate call result when saving downloaded file.
+			</action>
+		</release>	
+		<release version="1.7.0" date="2015-04-01" description="Enhancement">
+			<action dev="ys034433" type="add" issue="1-8601086051">
+				Support for HAAD transactions added.
+				Updated queue listener/adapter/model and dao while adding DeferMessageStep 
+				to handle deferred entries with scheduled time.
+				Updated BaseMessageContext and SourceMessageContext to support deferral logic.
+			</action>
+		</release>		
+	     <release version="1.6.11" date="2015-03-22" description="Enhancement Release">
+			<action dev="jw010956" type="update" issue="1-9318024271">
+				XDS Registry Stored Query stable metadata translation stores NewDocumentUniqueId when it is valued.
+			</action>
+		</release>		
+	     <release version="1.6.10" date="2015-03-22" description="Enhancement/Correction Release">
+			<action dev="jw010956" type="update" issue="1-9203830921">
+				XDS Registry Stored Query on-demand metadata translation should not require creationTime slot.
+				XDS Registry Stored Query stable metadata translation should cleanly invalidate missing creationTime slot.
+			</action>
+			<action dev="jw010956" type="update" issue="1-7377425665">
+				Multiplexing disabled by default (Can re-enable “just in case” – BETA only, i.e. known instabilities exist)
+				Reprocessing logic for failed XDS size/hash checksum or failed XML well-formedness check
+			</action>
+			<action dev="ss6485" type="update" issue="1-9352854591">
+				QueueException thrown by ManagedQueueListener when contributor context is closed.
+			</action>
+		</release>	
+	     <release version="1.6.9" date="2014-12-22" description="Correction Release">
+			<action dev="AK020663" type="update" issue="1-9038593551">
+				SI Manager default event_cd for external documents
+			</action>
+            <action dev="AK020663" type="update" issue="1-9042071351">
+				XDSDocumentEntry.Author classification nodeRepresentation required
+			</action>
+		</release>
+		<release version="1.6.8" date="2014-12-08" description="Correction Release">
+			<action dev="mg010925" type="update" issue="1-8384686566">
+				A new template oen-template-definition-iis-query-hub.xml, with name 
+				ImmunizationHistoryQueryOutboundHub, was added to support Web service 
+				based connection to the Clinical Hub. The template supports sending HL7v2 
+				using SOAP 1.2. The oen-webservice project was updated to support the WsSecurityAction 
+				for UsernameToken. The oen-plugin-step-xml was updated to support steps 
+				that can wrap and unwrap an XML element around a payload, and the escaping 
+				and un-escaping for XML escape character and newline characters.
+			</action>
+		</release>
+		<release version="1.6.7" date="2014-11-05" description="Correction Release">
+			<action dev="jw010956" type="update" issue="1-8941302951">
+				Updated XML schema to support XDS on-demand specific fields.
+			</action>
+		</release>	
+		<release version="1.6.6" date="2014-10-27" description="Enhancement Release">
+			<action dev="ss6485" type="add" issue="1-8226628191">
+				Olympus - Support Transaction Skip and Re-enqueue
+			</action>
+			<action dev="ss6485" type="update" issue="1-8891716201">
+				Cannot create Comservers due to schema issue with si_oen_context.launch_entry
+				being null in a non-nullable column. Updating schema to nullable.
+			</action>			
+			<action dev="jw010956" type="add" issue="1-8192458551">
+				Enable transactions on XDS ComChanneListener source endpoints, which will
+				prevent message triggers from being lost when the comchannel or comserver is
+				closed/stopped.
+			</action>
+		</release>	
+		<release version="1.6.5" date="2014-09-23" description="Enhancement Release">
+			<action dev="ea028046" type="add" issue="1-8726367711">
+				Support for Enhanced Transaction Trace logging.
+			</action>
+			<action dev="ss6485" type="add" issue="1-8192458631">
+				Olympus - Monitor Com Channel State, Stats, and Backlog.
+			</action>			
+		</release>
+		<release version="1.6.4" date="2014-07-31" description="Enhancement Release">
+			<action dev="mg010925" type="update" issue="1-8535760544">
+				The OenComService1 initialization will verify the OenEjs instance start 
+				is only called once per-server instance.
+			</action>
+			<action dev="jw010956" type="add" issue="1-8505799699">
+				Ability to extract nonXmlBody from CDAs, to support XDS-SD/CDA-wrapped.
+			</action>
+			<action dev="jw010956" type="add" issue="1-8192458815">
+				Enhanced MsgView logging.
+			</action>
+			<action dev="jw010956" type="add" issue="1-8473840221">
+				Derive a CDF meaning from XDS mimeType/CDA mediaType and map to codeset 23
+				to store on SI_XDOC_METADATA.doc_format_cd.
+			</action>
+			<action dev="jw010956" type="update" issue="1-8035061251">
+				Use standard JMX notifications and OpenTypes to avoid the need for
+				proprietary classes over RMI. Solves OE Manager stats problems showing 
+				comchannel open/close status, etc.
+			</action>			
+		</release>
+		<release version="1.6.3" date="2014-07-29" description="Enhancement Release">
+			<action dev="jw010956" type="add" issue="1-7461235462">
+				Ensure flexibility to handle various EBXML query options, such as leaf-class.
+			</action>
+			<action dev="jw010956" type="add" issue="1-7816591151">
+				Ability to consume an XDS on-demand document retrieval response.
+			</action>
+		</release>
+		<release version="1.6.2.1" date="2014-07-31" description="Correction Release">
+			<action dev="mg010925" type="update" issue="1-8535760544">
+				The OenComService1 initialization will verify the OenEjs instance start 
+				is only called once per-service thread.
+			</action>
+		</release>	
+		<release version="1.6.2" date="2014-06-25" description="Enhancement Release">
+			<action dev="jw010956" type="update" issue="1-8082272241">
+				Comserver has an OutOfMemoryError when loading a large queue from CQM tables.
+			</action>
+			<action dev="jw010956" type="update" issue="1-7951226252">
+				JAX-WS dependency uplift to add mustUnderstand attribute to Action element in header.
+			</action>			
+		</release>
+		<release version="1.6.1" date="2014-05-22" description="Enhancement Release">
+			<action dev="mg010925" type="update" issue="1-8010324301">
+				The oen-template-definition-iis-query.xml was updated to support the Audit, and 
+				UpdateXdocQueryStatus steps for the MessageSentEvent, AckReceivedEvent, and 
+				NackReceivedException events.
+			</action>
+			<action dev="mg010925" type="add">
+				The UpdateXdocQueryStatus step was added to support writing the message log 
+				and acknowledgment message log identifiers, to a child si_xdoc_query_person_relltn 
+				entry.
+			</action>			
+		</release>
+		<release version="1.6.0" date="2014-04-18" description="Enhancement Release">
+			<action dev="jw010956" type="update">
+				Merged changes from latest 1.4.x branch and latest 1.5.x branch (Immunization
+				History / HTTP enhancements) and DQR branch of oen-webservice.
+			</action>
+			<action dev="jw010956" type="update" issue="1-7994304781">
+				Uplifted Cadence to 2.6.2 and system-instrument-logging-jdk to 2.2.1.
+			</action>
+			<action dev="jw010956" type="update" issue="1-7951226252">
+				JAX-WS uplift / add mustUnderstand attributes to WS-Addressing for NIST compliance.
+			</action>
+		</release>	
+		<release version="1.5.0" date="2014-02-24" description="Enhancement Release">
+			<action dev="mg010925" type="update" issue="1-7878825031">
+				Add the new OEN com service to support the new OenComService1 EJS RPC service. A new
+				oen-template-definition-iis-query.xml was added to support ImmunizationHistoryQueryOutbound
+				com channel type. The HTTP connection properties were updated to support form paramters.
+			</action>
+		</release>
+		<release version="1.4.11" date="2014-03-03" description="Minor Enhancement Release">
+			<action dev="jw010956" type="update">
+				Upgraded OSGi.
+			</action>
+		</release>		
+		<release version="1.4.10" date="2014-02-06" description="Enhancement Release">
+			<action dev="jw010956" type="add,update" issue="1-77819141721">
+				- Added migration enabled setting to OenConfig
+				- Added a pseudo-property on ComChannelProperties to be able to have
+				different ChannelType and Template (i.e. Resonance Query Template is
+				still an XDS Query comchannel)
+				- Added "template" property on ComChannel to distinguish from type (see
+				above)
+				- Fixed potential NullPointer in Controller
+				- CQM DO objects should use a Date temporal type to allow Hibernate
+				validation
+				- Upgraded Apache CXF to 2.7.8
+				- Send correct source patient info
+				- Added Resonance templates
+				- Made PIX Comchannel optional in non-Resonance templates
+				- Removing mod blocks where found
+				- WS-Security: use connection adapter keystore/truststore when signature
+				keystore/truststore on protocol not set
+				- Fixed NullPointer for missing author in XDS store metadata.
+				- Added HL7V3 receiver info config
+				- Cleaner startup/shutdown using OSGi listener hooks
+			</action>
+		</release>
+		<release version="1.4.9" date="2013-12-09" description="Minor Correction Release">
+			<action dev="jw010956, pb017986" type="update" issue="1-7548978161 ">
+				Fixed 385 server crash issue, which was occurs when CQM queue
+				is large.
+			</action>
+		</release>
+		<release version="1.4.8" date="2013-09-19" description="Minor Correction Release">
+			<action dev="jw010956, pb017986" type="update"
+				issue="1-7314965171, 1-7374604121">
+				Fix for WS-Addressing url pattern defect and CRLF issue
+				in Apache CXF.
+			</action>
+		</release>
+		<release version="1.4.7" date="2013-05-15" description="Minor Enhancement Release">
+			<action dev="jw010956" type="update" issue="1-7038960741">
+				XDS - De-alias the
+				MIME type as it was stored in CAMM to code set 23 and store on
+				SI_XDOC_METADATA.DOC_FORMAT_CD.
+			</action>
+		</release>
+		<release version="1.4.6" date="2013-05-03" description="Minor Enhancement Release">
+			<action dev="jw010956" type="update">
+				Tighter integration with EJS
+				container for JDBC config and Millennium login without
+				oen-setup.properties.
+			</action>
+		</release>
+		<release version="1.4.5" date="2013-02-21" description="Minor Correction Release">
+			<action dev="jw010956" type="update">
+				Accept CCD inbound missing
+				"oen.orgId" MessageHeader.
+			</action>
+		</release>
+		<release version="1.4.4" date="2013-02-18" description="Minor Correction Release">
+			<action dev="jw010956" type="update">
+				Linux JVM bug for XDS document
+				retrieval filtering/skipping.
+			</action>
+		</release>
+		<release version="1.4.3" date="2013-02-08" description="Minor Correction Release">
+			<action dev="jw010956" type="update">
+				Fixes for XDS Multi-threading
+			</action>
+		</release>
+		<release version="1.4.1" date="2013-01-17" description="Enhancement Release">
+			<action dev="jw010956" type="update">
+				XDS Multi-threading
+			</action>
+		</release>
+		<release version="1.3" date="2012-03-26" description="Enhancement Release">
+			<action dev="jw010956" type="add" system="navigator">
+				XDS
+			</action>
+		</release>
+	</body>
+</document>
+

@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="urn:cerner:fsi:oen"
+>
+
+	<workPools>
+	</workPools>
+
+	<steps>
+
+		<step name="logError" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+		<step name="logWarning" type="Log">
+			<stepProperties>
+				<property name="level" value="warn" />
+			</stepProperties>
+		</step>
+		<step name="logInfo" type="Log">
+			<stepProperties>
+				<property name="level" value="info" />
+			</stepProperties>
+		</step>
+
+		<step name="delay" type="Delay">
+			<stepProperties>
+				<property name="severityMultiplier" value="30"/>
+				<property name="time" value="5"/>
+			</stepProperties>
+		</step>
+		<step name="closeComChannel" type="CloseComChannel" />
+		<step name="resendMessage" type="ResendMessage" />
+
+		<step name="confirmAck" type="ConfirmAck" />
+		<step name="cancelAck" type="CancelAck" />
+
+		<step name="beginFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+		<step name="beginRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="route" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="route" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+
+		<step name="queryAuditEventSuccess" type="AccessAudit">
+			<stepProperties>
+				<property name="eventName" value="Query" />
+				<property name="success" value="true" />
+			</stepProperties>
+		</step>
+		<step name="queryAuditEventFailure" type="AccessAudit">
+			<stepProperties>
+				<property name="eventName" value="Query" />
+				<property name="success" value="false" />
+			</stepProperties>
+		</step>
+
+		<step name="customScriptIn" type="ScriptMessage">
+			<stepProperties>
+				<property name="scriptGroupName" value="In" />
+				<property name="scriptLoaderName" value="groovyDynamicFileOnly" />
+			</stepProperties>
+		</step>
+		<step name="customScriptOut" type="ScriptMessage">
+			<stepProperties>
+				<property name="scriptGroupName" value="Out" />
+				<property name="scriptLoaderName" value="groovyDynamicFileOnly" />
+			</stepProperties>
+		</step>
+
+	</steps>
+
+	<comChannel type="XdsPixManagerQueryOutbound">
+		<comChannelProperties>
+			<property name="maxActiveMessages" value="5" />
+			<property name="maxWaitingMessages" value="2" />
+		</comChannelProperties>
+		<router type="Broadcast" />
+		<sourceEndpoints>
+			<endpoint type="Source" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="true" />
+				</endpointProperties>
+				<connectionAdapter type="ComChannelListener" />
+				<protocol type="ComChannel">
+					<protocolProperties>
+						<property name="charset" value="null" />
+						<property name="applicationProtocolName" value="HL7v3" />
+					</protocolProperties>
+				</protocol>
+			</endpoint>
+		</sourceEndpoints>
+		<destinationEndpoints>
+			<endpoint type="Destination" min="1" max="1">
+				<connectionAdapter type="WebserviceClient">
+					<connectionProperties>
+						<property name="namespace" value="urn:ihe:iti:pixv3:2007" />
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="Hl7v3">
+					<protocolProperties>
+						<property name="wsAddressingEnabled" value="true" />
+						<property name="wsAddressingRequired" value="true" />
+					</protocolProperties>
+				</protocol>
+				<subscriptions>
+
+					<subscription event="MessageSentEvent">
+						<steps>
+							<step type="Audit" />
+
+							<!-- Update the query status with the audit message log id. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<step type="ReceiveAck" />
+						</steps>
+					</subscription>
+
+					<!-- HL7v3 Acknowledgment Processing -->
+
+					<subscription event="AckReceivedEvent" broadcast="true">
+						<subscriptionProperties>
+							<property name="applicationProtocolName" value="HL7v3" />
+						</subscriptionProperties>
+						<steps>
+							<step type="Audit" />
+
+							<stepRef name="customScriptIn" />
+
+							<step type="Hl7v3AckReceived">
+								<stepProperties>
+									<property name="typeCodes" value="AA,CA" />
+									<property name="success" value="true" />
+								</stepProperties>
+							</step>
+							<step type="Hl7v3AckReceived">
+								<stepProperties>
+									<property name="success" value="false" />
+								</stepProperties>
+							</step>
+						</steps>
+					</subscription>
+
+					<subscription event="Hl7v3AckReceivedEvent" broadcast="false">
+						<subscriptionProperties>
+							<property name="disposition" value="success" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="confirmAck" />
+
+							<step type="Hl7v3TranslateQueryResponse">
+								<stepProperties>
+									<property name="responseCodes" value="OK" />
+									<property name="success" value="true" />
+								</stepProperties>
+							</step>
+							<step type="Hl7v3TranslateQueryResponse">
+								<stepProperties>
+									<property name="success" value="false" />
+								</stepProperties>
+							</step>
+						</steps>
+					</subscription>
+
+					<subscription event="Hl7v3NackReceivedException"
+						broadcast="false">
+						<subscriptionProperties>
+							<property name="disposition" value="failure" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+
+							<stepRef name="queryAuditEventFailure" />
+
+							<!-- Update the query status with the response code. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<stepRef name="confirmAck" />
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+
+					<subscription event="Hl7v3QueryResponseTranslatedEvent"
+						broadcast="false">
+						<steps>
+							<step type="XdsProcessPixManagerQueryResponse" />
+						</steps>
+					</subscription>
+
+					<subscription event="Hl7v3QueryResponseTranslationException"
+						broadcast="false">
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+
+							<stepRef name="queryAuditEventFailure" />
+
+							<!-- Update the query status with the response code. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+
+					<subscription event="Hl7v3NegativeQueryResponseTranslatedException"
+						broadcast="false">
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+
+							<stepRef name="queryAuditEventFailure" />
+
+							<!-- Update the query status with the response code. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+
+					<subscription event="XdsPixManagerQueryResponseProcessedEvent"
+						broadcast="false">
+						<steps>
+							<stepRef name="queryAuditEventSuccess" />
+
+							<!-- Update the query status with the response code. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+
+					<subscription event="XdsPixManagerQueryResponseException"
+						broadcast="false">
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+
+							<stepRef name="queryAuditEventFailure" />
+
+							<!-- Update the query status with the response code. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+
+					<!-- Network level Failures -->
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="0" />
+							<property name="tryCount" value="2" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+							<stepRef name="cancelAck" />
+                            <stepRef name="delay" />
+							<stepRef name="resendMessage" />
+						</steps>
+					</subscription>
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="1" />
+							<property name="tryCount" value="2" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError"/>
+							<step type="XdsErrorLog"/>
+							<stepRef name="cancelAck"/>
+							<stepRef name="delay"/>
+							<stepRef name="resendMessage"/>
+						</steps>
+					</subscription>
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="2" />
+							<property name="tryCount" value="2" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError"/>
+							<step type="XdsErrorLog"/>
+							<stepRef name="cancelAck"/>
+							<stepRef name="delay"/>
+							<stepRef name="resendMessage"/>
+						</steps>
+					</subscription>
+
+					<subscription event="ReceiveAckException">
+						<subscriptionProperties>
+							<property name="severityLevel" value="3" />
+							<property name="tryCount" value="1" />
+						</subscriptionProperties>
+						<steps>
+							<stepRef name="logError" />
+							<step type="XdsErrorLog" />
+
+							<stepRef name="queryAuditEventFailure" />
+
+							<!-- Update the query status with the response code. -->
+							<step type="XdsUpdateQueryStatus" />
+
+							<stepRef name="confirmAck" />
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+
+
+				</subscriptions>
+			</endpoint>
+
+		</destinationEndpoints>
+		<subscriptions>
+
+			<subscription event="MessageFlowEvent" broadcast="true">
+				<steps>
+					<stepRef name="beginFlowTx" />
+					<step type="XdsTransform" />
+					<stepRef name="commitFlowTx" />
+				</steps>
+			</subscription>
+
+			<subscription event="XdsQueryEvent" broadcast="false">
+				<subscriptionProperties>
+					<property name="processType" value="XDSPIXV3QueryRequest" />
+				</subscriptionProperties>
+				<steps>
+
+					<!-- Query status initialized in sending channel. -->
+
+					<!-- Begin the nested route transaction that will be completed by the 
+						acknowledgment. -->
+					<stepRef name="beginRouteTx" />
+
+					<!-- Define the HL7v3 interaction (PRPA_IN201309UV02). -->
+					<step type="Hl7v3DefineInteraction">
+						<stepProperties>
+							<property name="interaction" value="PRPA_IN201309UV02" />
+						</stepProperties>
+					</step>
+					<step type="Hl7v3DefineControlActProcess">
+						<stepProperties>
+							<property name="controlActProcess" value="QUQI_MT021001UV01" />
+							<property name="triggerEvent" value="PRPA_TE201309UV02" />
+						</stepProperties>
+					</step>
+					<step type="Hl7v3DefineQueryMessage" />
+
+					<!-- Build the query interaction. -->
+					<step type="Hl7v3BuildInteraction" />
+
+					<stepRef name="customScriptOut" />
+
+					<!-- Audit the query after HL7v3 XML is built. -->
+					<step type="XdsAudit" />
+
+					<!-- Route the query. -->
+					<step type="Route">
+						<stepProperties>
+							<property name="filters" value="conn { WebserviceClient }" />
+						</stepProperties>
+					</step>
+
+				</steps>
+			</subscription>
+
+		</subscriptions>
+	</comChannel>
+
+</template>

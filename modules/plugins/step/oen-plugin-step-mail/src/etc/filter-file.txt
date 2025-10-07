@@ -1,0 +1,12 @@
+# Insecure Transport: Mail Transmission
+# oen-plugin-step-mail.xml - Line 23
+8AA1660873603BE77710FDBFD10D06B7
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# MailStep.java - Line 125
+C52FEF0506B693A75AC78BA000E5700C
+

@@ -1,0 +1,252 @@
+# Dynamic Code Evaluation: JNDI Reference Injection
+# JmxUtils.java - Line 46
+4F9611AA39AA322CDC265E3C434A1BE8
+
+# Dynamic Code Evaluation: JNDI Reference Injection
+# JmxUtils.java - Line 77
+789EC0D2A9065F7968B41D2F7D277B03
+
+# Dynamic Code Evaluation: JNDI Reference Injection
+# JmxUtils.java - Line 67
+789EC0D2A9065F7968B41D2F7D277B02
+
+# Dynamic Code Evaluation: JNDI Reference Injection
+# JmxUtils.java - Line 102
+CB8C169B6E4453A0D6C2124556097D20
+
+# Dynamic Code Evaluation: JNDI Reference Injection
+# JmxUtils.java - Line 112
+CB8C169B6E4453A0D6C2124556097D21
+
+# Dynamic Code Evaluation: JNDI Reference Injection
+# JmxUtils.java - Line 36
+4F9611AA39AA322CDC265E3C434A1BE7
+
+# Null Dereference
+# JmxUtils.java - Line 73
+F620372C4711F4DC8CF1F1B506160D37
+
+# Null Dereference
+# JmxUtils.java - Line 86
+F620372C4711F4DC8CF1F1B506160D38
+
+# Poor Error Handling: Empty Catch Block
+# PropertyMapper.java - Line 66
+5580D90EB962480D60F117AEA78504D5
+
+# Poor Error Handling: Empty Catch Block
+# JmxUtils.java - Line 114
+5D37CC54E3B4F4E56732389E485A03B7
+
+# Poor Error Handling: Empty Catch Block
+# JmxUtils.java - Line 104
+5D37CC54E3B4F4E56732389E485A03B6
+
+# System Information Leak: Internal
+# JmxNotificationThreadPauser.java - Line 96
+CAC6145AB4B7519B390CD6B745F0AAC9
+
+# System Information Leak: Internal
+# BaseOenI18nFactory.java - Line 43
+C79B04AC9D607FB456B31F4BA8EBD80D
+
+# Poor Error Handling: Overly Broad Throws
+# Initializable.java - Line 6
+C1D12C386606135122DA76D082B8631C
+
+# Poor Error Handling: Overly Broad Throws
+# MultiCheckoutObjectPool.java - Line 55
+D1E0DBF1DBA2A85BAD5163743E8D6C46
+
+# Poor Error Handling: Empty Catch Block
+# JmxUtils.java - Line 69
+EA6A360721521A0B2F2114F3D4CE06A1
+
+# System Information Leak: Internal
+# NetUtils.java - Line 267
+E6AE27349E30F920AD792F8C5CE6D779
+
+# Poor Error Handling: Overly Broad Throws
+# OenServerMBeanExporter.java - Line 63
+F607B6733F2A7D07DA1ECE37B97215D6
+
+# Poor Error Handling: Overly Broad Throws
+# OenServerMBeanExporter.java - Line 59
+F38A5959777229871695634167F372FD
+
+# Poor Error Handling: Empty Catch Block
+# JmxUtils.java - Line 79
+EA6A360721521A0B2F2114F3D4CE06A2
+
+# Poor Error Handling: Empty Catch Block
+# PropertyMapper.java - Line 265
+BF861B5FF1051FBB3468BD64E8E53983
+
+# System Information Leak: Internal
+# OenPortScannerImpl.java - Line 864
+F9A0C765CF11827DC4520EB8EFCE45BB
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# MBeanServerInvoker.java - Line 36
+96CA39DD3FC9FEBA7402057457C3ECDB
+
+# System Information Leak: Internal
+# PropertiesUtil.java - Line 266
+9CB46C40E08F420374196EB506C40A08
+
+# System Information Leak: Internal
+# PropertiesUtil.java - Line 167
+9CB46C40E08F420374196EB506C40A07
+
+# Poor Error Handling: Overly Broad Throws
+# MultiCheckoutObjectPool.java - Line 59
+A84CC4278FFDF88AA0D6750A5D016139
+
+# System Information Leak: Internal
+# NetUtils.java - Line 234
+BE73CDD4C836A6B025CE13B82EDCFB55
+
+# System Information Leak: Internal
+# PropertiesUtil.java - Line 126
+9CB46C40E08F420374196EB506C40A06
+
+# System Information Leak: Internal
+# ThreadPauser.java - Line 139
+6B748555BCEBC6F1B260217C4D201B49
+
+# Redundant Null Check
+# ReflectionUtils.java - Line 28
+697001BC830C5C8E04BF2867852D7DCE
+
+# Redundant Null Check
+# ReflectionUtils.java - Line 40
+697001BC830C5C8E04BF2867852D7DCF
+
+# System Information Leak: Internal
+# OenPortScannerImpl.java - Line 846
+823D1627F2B2FA1237FD86E76343FBBF
+
+# Poor Error Handling: Throw Inside Finally
+# SerializationUtils.java - Line 51
+83B93EC22084CC4F16E028309A4EB647
+
+# System Information Leak: Internal
+# ScanningRMISocketFactory.java - Line 101
+84B8845CF014CBD04FA750E0E551FC30
+
+# Poor Error Handling: Overly Broad Throws
+# MultiCheckoutObjectPool.java - Line 108
+7EC980443DFEB6F0566D8460758363AF
+
+# Poor Error Handling: Overly Broad Throws
+# MultiCheckoutObjectPool.java - Line 61
+015983168C3A100868E6C47782E25EA6
+
+# Poor Error Handling: Overly Broad Throws
+# MultiCheckoutObjectPool.java - Line 70
+002554DCA378ABF9AD15BB1505956894
+
+# Poor Error Handling: Overly Broad Throws
+# ReflectionUtils.java - Line 263
+03CA5CD4427E4FE180D01BC496E16ACB
+
+# Poor Error Handling: Overly Broad Throws
+# OenProfiler.java - Line 7
+022EA18588C293C202ED3BD589B97BAD
+
+# Poor Error Handling: Empty Catch Block
+# PropertiesUtil.java - Line 45
+0233A3A392BBFFF963791F71E300C091
+
+# Poor Error Handling: Overly Broad Throws
+# MultiCheckoutObjectPool.java - Line 102
+16F57CF11B5C15C25E7B51CB171B1DE1
+
+# System Information Leak: Internal
+# OenPortScannerImpl.java - Line 920
+163AAC73243BF00FB797D8E934B57D1E
+
+# System Information Leak: Internal
+# JmxNotificationThreadPauser.java - Line 89
+05F50D14ED24D681D1E0550FFF62D383
+
+# System Information Leak: Internal
+# ReflectionUtils.java - Line 144
+A401C96F38FA5034A9FA78CF84CC4605
+
+# System Information Leak: Internal
+# ReflectionUtils.java - Line 130
+A401C96F38FA5034A9FA78CF84CC4604
+
+# System Information Leak: Internal
+# BaseOenI18nFactory.java - Line 39
+299C3804F004B17044589828E940A6B6
+
+# Poor Error Handling: Empty Catch Block
+# ReflectionUtils.java - Line 42
+223686386B7DE6551D815E7F000B4A88
+
+# System Information Leak: Internal
+# DirtyPropertiesMappingRule.java - Line 58
+315DC1B11DDA638647F14B1292DFC628
+
+# System Information Leak: Internal
+# OenPortScannerImpl.java - Line 938
+30951AC5694919078AB70984DCE58305
+
+# Poor Error Handling: Overly Broad Throws
+# MultiCheckoutObjectPool.java - Line 27
+359C18450C15B6B5F2C58DD80090C220
+
+# System Information Leak: Internal
+# OenServerMBeanExporter.java - Line 52
+34038A49714B85190BA6745FCA868C75
+
+# System Information Leak: Internal
+# NetUtils.java - Line 144
+32CA63A13CBB9C4CD63823B3342AE671
+
+# Poor Error Handling: Empty Catch Block
+# PropertiesUpdaterRMISocketFactoryListener.java - Line 78
+422B53D2EFFA932F1BAFAA7DE7A3BD47
+
+# System Information Leak: Internal
+# NetUtils.java - Line 170
+416A28C7B43D355FF570CCFF23F8864D
+
+# Poor Error Handling: Overly Broad Throws
+# MultiCheckoutObjectPool.java - Line 106
+389D3A28542937416020FFD2803921B4
+
+# Poor Error Handling: Empty Catch Block
+# JmxUtils.java - Line 48
+36EADE5F61EE134C1A96177EA93F8E99
+
+# Poor Error Handling: Empty Catch Block
+# JmxUtils.java - Line 38
+36EADE5F61EE134C1A96177EA93F8E98
+
+# System Information Leak: Internal
+# OenServerMBeanExporter.java - Line 37
+4ED72C30D5B57344FFFACBEF3627F442
+
+# Poor Error Handling: Overly Broad Throws
+# OenServerMBeanExporter.java - Line 61
+50E5840EDBD49F90FDB43A2405B1D633
+
+# Poor Error Handling: Throw Inside Finally
+# JmxNotificationThreadPauser.java - Line 79
+524C9F55894971C18D69C253CFEF12B3
+
+# System Information Leak: Internal
+# ThreadPauser.java - Line 62
+592D50F62351DA0E3287E5A1908965A4
+
+# Poor Error Handling: Overly Broad Throws
+# Disposable.java - Line 7
+5A3F526989DA5A673EAB47804353723F
+

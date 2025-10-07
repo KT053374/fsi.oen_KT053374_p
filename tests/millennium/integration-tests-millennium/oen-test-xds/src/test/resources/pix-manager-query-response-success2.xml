@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PRPA_IN201310UV02 xmlns="urn:hl7-org:v3">
+	<id root="69a90dcc-975e-4392-9216-df8d931647a0"/>
+	<creationTime value="20140219102749"/>
+	<interactionId root="2.16.840.1.113883.1.6" extension="PRPA_IN201310UV02"/>
+	<processingCode code="P"/>
+	<processingModeCode code="T"/>
+	<receiver>
+		<device>
+			<id root="2.16.840.1.113883.3.3084.999338"/>
+		</device>
+	</receiver>
+	<acknowledgement>
+		<typeCode code="AA"/>
+		<targetMessage>
+			<id root="631a2e77-4b2d-430b-9cec-f0ae63d6f9d0"/>
+		</targetMessage>
+	</acknowledgement>
+	<controlActProcess classCode="CACT" moodCode="EVN">
+		<code code="PRPA_TE201310UV02"/>
+		<subject typeCode="SUBJ">
+			<registrationEvent classCode="REG" moodCode="ENV">
+				<id root="1fbeecbb-a216-4138-8602-16df8f2db1d9"/>
+				<statusCode code="active"/>
+				<subject1 typeCode="SBJ">
+					<patient classCode="PAT">
+						<id root="ac9e5a40-94bf-11e3-a369-005056ae501d" extension="30001381"/>
+						<statusCode code="active"/>
+						<patientPerson classCode="PSN" determinerCode="INSTANCE">
+							<name>INPATIENT3 PORTAL</name>
+							<asOtherIDs classCode="EID">
+								<id root="2.16.840.1.113883.4.357" extension="e761e740-958c-11e3-bd2d-005056931b06"/>
+								<scopingOrganization classCode="ORG" determinerCode="INSTANCE">
+									<id root="ac9e5a40-94bf-11e3-a369-005056ae501d"/>
+								</scopingOrganization>
+							</asOtherIDs>
+						</patientPerson>
+						<providerOrganization classCode="ORG" determinerCode="INSTANCE">
+							<id root="ac9e5a40-94bf-11e3-a369-005056ae501d"/>
+							<name>TRMC/Connex</name>
+						</providerOrganization>
+					</patient>
+				</subject1>
+				<custodian xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true"/>
+			</registrationEvent>
+		</subject>
+		<queryAck>
+			<queryId root="f2cc8c7b-f55d-445c-bf27-22a848770810"/>
+			<queryResponseCode code="OK"/>
+			<resultTotalQuantity value="1"/>
+			<resultCurrentQuantity value="1"/>
+			<resultRemainingQuantity value="0"/>
+		</queryAck>
+		<queryByParameter>
+			<queryId root="f2cc8c7b-f55d-445c-bf27-22a848770810"/>
+			<statusCode code="new"/>
+			<responsePriorityCode code="new"/>
+			<parameterList>
+				<dataSource>
+					<value root="1.2.3.4.5.6"/>
+					<semanticsText/>
+				</dataSource>
+				<patientIdentifier>
+					<value root="2.16.840.1.113883.3.3084.100" extension="30001381"/>
+					<semanticsText/>
+				</patientIdentifier>
+			</parameterList>
+		</queryByParameter>
+	</controlActProcess>
+</PRPA_IN201310UV02>

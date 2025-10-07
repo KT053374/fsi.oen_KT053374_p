@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CSAGenerate xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="csa-generate.xsd">
+	<RequestGenerateOptions>
+		<DatesAreNillable>true</DatesAreNillable>
+		<ListsAreOptional>true</ListsAreOptional>
+		<StructsAreOptional>true</StructsAreOptional>
+	</RequestGenerateOptions>
+	<ReplyGenerateOptions>
+		<DatesAreNillable>true</DatesAreNillable>
+		<ListsAreOptional>true</ListsAreOptional>
+		<StructsAreOptional>true</StructsAreOptional>
+	</ReplyGenerateOptions>
+	<CSAGenerateProject>
+		<Name>oen-millennium-ejs</Name>
+		<SchemaPackage>com.cerner.fsi.oen.millennium.ejs.service.csa</SchemaPackage>
+		<TemplatePackage>com.cerner.fsi.oen.millennium.ejs.service.csa</TemplatePackage>
+	</CSAGenerateProject>
+	<CSA>
+		<Name>com.cerner.fsi.oen.millennium.ejs.service.OenComService1</Name>
+		<Message>
+			<Id>1215270</Id>
+		</Message>				
+	</CSA>
+</CSAGenerate>

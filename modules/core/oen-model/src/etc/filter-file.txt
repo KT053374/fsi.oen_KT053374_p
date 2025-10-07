@@ -1,0 +1,408 @@
+# Null Dereference
+# MessageSender.java - Line 194
+FEE34EEFAAB182DAEA45DF84259BAB47
+
+# Poor Error Handling: Overly Broad Throws
+# BaseConnectionAdapter.java - Line 548
+02F40E4AB15D70EBF0295FBF439C0927
+
+# System Information Leak: Internal
+# BaseOenTemplate.java - Line 60
+0446201409B8A168CBF8C570797D3F00
+
+# System Information Leak: Internal
+# SimpleOenEventLogger.java - Line 55
+0694289B3923D7808025C5C536AF79AB
+
+# System Information Leak: Internal
+# OenEventSubscriptionRegistryImpl.java - Line 152
+116A3EE491FC6B053C9C80DF481A5E4D
+
+# System Information Leak: Internal
+# BaseConnection.java - Line 191
+078F16B7C45E0BF2A4F9FD611CA69A86
+
+# Poor Error Handling: Overly Broad Throws
+# BaseTransactionAdapter.java - Line 603
+0690932405717D573C8B09C89CC61151
+
+# Poor Error Handling: Overly Broad Throws
+# BaseTransactionAdapter.java - Line 596
+1690EB2D7BC8ABE2F958D020C6D138B1
+
+# System Information Leak: Internal
+# StepManager.java - Line 135
+443D47FD426ACFAC14F8A6DD3E801FC5
+
+# System Information Leak: Internal
+# StepManager.java - Line 181
+1D247661508A5022CE9D2344AD631E14
+
+# Poor Error Handling: Overly Broad Throws
+# TransactionListener.java - Line 9
+1B54970F6024BDDD2AFFB4188C6D51E9
+
+# System Information Leak: Internal
+# Transaction.java - Line 968
+17C8871DD51B8AD29A3A32A262E53580
+
+# System Information Leak: Internal
+# BaseConnectionAdapter.java - Line 1154
+1F1599BF2CFFD0F9A58890AA5B0C3D8B
+
+# System Information Leak: Internal
+# MessageExchange.java - Line 73
+1DF65A7FF8780A8B916C2F58442DD2B6
+
+# System Information Leak: Internal
+# StepManager.java - Line 448
+DE2FAEBF7AED54850BF7F608A590B94E
+
+# Poor Error Handling: Overly Broad Throws
+# BaseTransactionAdapter.java - Line 589
+238D91D13A644599A8481E33E3FAA024
+
+# Poor Error Handling: Overly Broad Throws
+# NoOpTransactionAdapter.java - Line 45
+22194E9AA6065EC780E86FB5B895EEAB
+
+# System Information Leak: Internal
+# StepManager.java - Line 481
+C1208049138D66B206903E2E26DC4BAD
+
+# Poor Error Handling: Overly Broad Throws
+# BaseConnectionAdapter.java - Line 963
+205210E9F8783A4799051D6BC12A763C
+
+# System Information Leak: Internal
+# SimpleOenEventLogger.java - Line 48
+2629E53F32FC5845AF3ABF8BEFB24414
+
+# Poor Error Handling: Overly Broad Throws
+# NoOpTransactionAdapter.java - Line 50
+2D09453B8348451685E3F47B8F2E3B3C
+
+# Poor Error Handling: Overly Broad Throws
+# BaseTransactionAdapter.java - Line 308
+2916781D10900AC98EB51C0158EE6AA5
+
+# System Information Leak: Internal
+# StepManager.java - Line 432
+4C2D09886EA83507D1A00525F77238AB
+
+# System Information Leak: Internal
+# StepManager.java - Line 346
+3A2E234E2A1EF5D38DA05D21A4682E14
+
+# Poor Error Handling: Overly Broad Throws
+# BaseTransactionAdapter.java - Line 594
+42E5BDCE91CAA844362EBB14A5B88AD8
+
+# System Information Leak: Internal
+# BaseConnectionAdapter.java - Line 491
+42A4413B708C9FE02F127C0ACF00B112
+
+# Resource Injection
+# BaseOenTemplate.java - Line 112
+33CF8DA0D260308DF43274937EA8B78C
+
+# System Information Leak: Internal
+# BaseConnectionAdapter.java - Line 772
+45ADCBD6D5A3FD98B4294B6B2A2E6966
+
+# System Information Leak: Internal
+# OenEventSubscriptionRegistryImpl.java - Line 185
+4CDB1A3E3D1266AE5E89AC4F53385F8C
+
+# System Information Leak: Internal
+# StepManager.java - Line 247
+DF06574EA46BF5C973F09753C4E14D33
+
+# System Information Leak: Internal
+# BaseOenTemplate.java - Line 60
+4BE5D273B4C91FCBB674161E4BF8A6EF
+
+# Poor Error Handling: Overly Broad Throws
+# BaseConnectionAdapter.java - Line 350
+49E8C2A6EED614533A263F1BF67EF100
+
+# System Information Leak: Internal
+# BaseConversation.java - Line 1515
+51E92A39B17EDFFF2AED96B21CA7412C
+
+# Poor Error Handling: Overly Broad Throws
+# BaseEndpoint.java - Line 111
+518600413DD8F81EC956266172730212
+
+# System Information Leak: Internal
+# SimpleOenEventLogger.java - Line 69
+4E02D8025768FA280C78EB465579AC2B
+
+# Poor Error Handling: Overly Broad Throws
+# NoOpTransactionAdapter.java - Line 55
+556C7A2D949A359B001474624E945075
+
+# Poor Error Handling: Overly Broad Throws
+# BaseConversation.java - Line 742
+54C604FA7D69835D9975858D68FF5E79
+
+# System Information Leak: Internal
+# BaseConnectionAdapter.java - Line 467
+5C2680353DE1C9C419576CF33152118E
+
+# System Information Leak: Internal
+# BaseTransactionAdapter.java - Line 244
+6115D45941184A344FBA967D710A2483
+
+# System Information Leak: Internal
+# StepManager.java - Line 181
+5DEBDCDC65967A064C248BD82D3C4381
+
+# System Information Leak: Internal
+# StepManager.java - Line 432
+7A239D50D51E0C87F5DCE34C3E5F044A
+
+# System Information Leak: Internal
+# BaseConnection.java - Line 177
+5B6D931246A350F4C87E04C4B4829DC7
+
+# System Information Leak: Internal
+# MessageSender.java - Line 328
+566B3E450E545F2699888B788CC8FF7B
+
+# System Information Leak: Internal
+# BaseConversation.java - Line 1490
+629705FAD05F8D6920EC02B229BEA151
+
+# System Information Leak: Internal
+# BaseTransactionAdapter.java - Line 244
+6115D45941184A344FBA967D710A2484
+
+# System Information Leak: Internal
+# StepManager.java - Line 609
+64BE4F24F48C39D358133D07EBA85B6A
+
+# System Information Leak: Internal
+# BaseConnectionAdapter.java - Line 757
+65130896258C41B57B35B4FE2CB7263D
+
+# System Information Leak: Internal
+# StepManager.java - Line 449
+77ECF31AFED9FAA0BD92FAB276BCACDE
+
+# System Information Leak: Internal
+# StepManager.java - Line 609
+64BE4F24F48C39D358133D07EBA85B6B
+
+# Poor Error Handling: Overly Broad Throws
+# BaseConversation.java - Line 829
+6B9A9AA281EC102EF48DB867EB23DA35
+
+# Redundant Null Check
+# BaseProtocolDecoder.java - Line 134
+642D1D3C66135097724C3CD7260DD437
+
+# Redundant Null Check
+# BaseProtocolDecoder.java - Line 116
+642D1D3C66135097724C3CD7260DD436
+
+# Redundant Null Check
+# BaseProtocolDecoder.java - Line 201
+642D1D3C66135097724C3CD7260DD438
+
+# System Information Leak: Internal
+# BaseConnectionAdapter.java - Line 934
+6F39A17AB3D548A628CF5FF8ABAD7DD6
+
+# System Information Leak: Internal
+# OenEventSubscriptionRegistryImpl.java - Line 118
+6EF245D0B0EBDF20E2E065A01D67277E
+
+# System Information Leak: Internal
+# MessagePayloadImpl.java - Line 150
+6E606DAC353DB805BE372F8B97A41AB4
+
+# System Information Leak: Internal
+# BaseConnectionAdapter.java - Line 934
+72995FCF81298D1C684A16F363B45B0C
+
+# System Information Leak: Internal
+# BaseConnection.java - Line 191
+76788B29EB575D8611A86CB8C5F41412
+
+# Poor Error Handling: Overly Broad Throws
+# BaseConnection.java - Line 232
+77C15876E6DD045821215D4E39DF77B2
+
+# System Information Leak: Internal
+# BaseConnection.java - Line 407
+74D17A1DE0A183850D6E0B69DFF09773
+
+# System Information Leak: Internal
+# BaseConnection.java - Line 407
+74D17A1DE0A183850D6E0B69DFF09772
+
+# System Information Leak: Internal
+# BaseConnectionAdapter.java - Line 311
+7C164F91843182B50EB4FA5EED900AEC
+
+# Poor Error Handling: Overly Broad Throws
+# BaseTransactionAdapter.java - Line 158
+79DDDBD5540EA082440A5A6AB951693B
+
+# System Information Leak: Internal
+# BaseEndpoint.java - Line 377
+81BCB9F43E44B23B93EB4C3E28B3F4A8
+
+# Unchecked Return Value
+# BaseAsynchronousConversation.java - Line 478
+84C6DAABF4407E2F08BF1E504E7AB9EE
+
+# Poor Error Handling: Empty Catch Block
+# MessagePayloadImpl.java - Line 65
+7ECAD2C24010BEA24002227E2CC9A711
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# Poor Error Handling: Overly Broad Throws
+# BaseTransactionAdapter.java - Line 582
+850EB68293F7F14704F66B288B759F3B
+
+# Poor Error Handling: Overly Broad Throws
+# BaseTransactionAdapter.java - Line 608
+8BD34526233B732CF4E279331B69FEB9
+
+# Poor Error Handling: Overly Broad Throws
+# BaseTransactionAdapter.java - Line 587
+8B558B743B1AB8FE6CD863D09948A005
+
+# System Information Leak: Internal
+# ExceptionHistory.java - Line 103
+C5641B6ABC89D12E7A44AE3EF1807063
+
+# Poor Error Handling: Overly Broad Throws
+# BaseConnection.java - Line 433
+8B423B7BB46F6019030E9AC5C95D8456
+
+# System Information Leak: Internal
+# ExceptionHistory.java - Line 121
+94A534D2136F707AAD8DE8D1DA86222D
+
+# System Information Leak: Internal
+# SimpleOenEventLogger.java - Line 76
+9C988F168B9C149F32DEE79F058E95DD
+
+# Poor Error Handling: Overly Broad Throws
+# TransactionListener.java - Line 7
+90109E462534DD104F97FD5E7CFE835C
+
+# System Information Leak: Internal
+# BaseConnectionAdapter.java - Line 491
+8FCE27D71F16EA20DA0B7BB693AA439C
+
+# Poor Error Handling: Overly Broad Throws
+# BaseConnectionAdapter.java - Line 813
+A16ED3B96928CD7B9A7B4B15F0602732
+
+# System Information Leak: Internal
+# BaseConnectionAdapter.java - Line 772
+97B742331650FC4D166CB0B533332FB5
+
+# Poor Error Handling: Overly Broad Throws
+# BaseConversation.java - Line 1408
+A65DCE827CF3B4B88CF91E16AA150531
+
+# System Information Leak: Internal
+# BaseConnection.java - Line 177
+A4957DA5C4096D6EEFFA2E9809631392
+
+# System Information Leak: Internal
+# BaseConnectionAdapter.java - Line 1190
+9E47482B3D465A0E016EABF2962F9E70
+
+# System Information Leak: Internal
+# BaseConnectionAdapter.java - Line 467
+B029A8F06A4082D21AE9240DFAD41653
+
+# System Information Leak: Internal
+# BaseConnectionAdapter.java - Line 311
+AA6FE8228A759D8408140AEBF7493836
+
+# System Information Leak: Internal
+# StepManager.java - Line 448
+DA3373853BDAA712FB6EDEBF19AE534F
+
+# Poor Error Handling: Overly Broad Throws
+# OenModuleBoundary.java - Line 14
+B6F08E33EC037D32C256DF0B06C29FB7
+
+# Poor Error Handling: Overly Broad Throws
+# BaseConnectionAdapter.java - Line 1260
+B1DADC4ABDDD0E0DFC1D351A06B7AF56
+
+# System Information Leak: Internal
+# SimpleOenEventLogger.java - Line 41
+B1C07C10601FD15EBF7F228994441734
+
+# System Information Leak: Internal
+# BaseTransactionAdapter.java - Line 131
+BA0D1CA9C1E515B9CAD7B597B1CA658E
+
+# Poor Error Handling: Overly Broad Throws
+# BaseConversation.java - Line 257
+B74781627086081F0FE6708F69BF38BA
+
+# System Information Leak: Internal
+# BaseConnection.java - Line 407
+BBEC511BDA9BD4F02F17706D83D6394E
+
+# Poor Error Handling: Overly Broad Throws
+# TransactionListener.java - Line 5
+C41C556719B4B00716B0D6EE9DE528EC
+
+# System Information Leak: Internal
+# DestinationEndpointImpl.java - Line 70
+C3F730A20F2E7BD08CB2CFEAC68C5C6D
+
+# System Information Leak: Internal
+# SimpleOenEventLogger.java - Line 83
+C855F2FE454BFDA3401E2BEC9E5FF818
+
+# Poor Error Handling: Overly Broad Throws
+# BaseConversation.java - Line 1361
+C70095E37F35FB742A653D02C514608B
+
+# System Information Leak: Internal
+# StepManager.java - Line 449
+90E76FDF4A72CF6F8F4EDB4A14CE9533
+
+# Redundant Null Check
+# BaseMessageProcessor.java - Line 216
+D15EABF25B30355B5325ED4806029AE2
+
+# System Information Leak: Internal
+# StepManager.java - Line 481
+38A98FB1AD755229AAE0AB6AFBD02B63
+
+# Poor Error Handling: Overly Broad Throws
+# BaseConnectionAdapter.java - Line 228
+F5F2A8D83655E7C12509947C7A5E05FE
+
+# Poor Error Handling: Overly Broad Throws
+# BaseTransactionAdapter.java - Line 601
+FE3D86D634AEC2515283DF21CA42537A
+
+# Poor Error Handling: Overly Broad Throws
+# NoOpTransactionAdapter.java - Line 40
+EEEF0D580B124230103FEF5043EA2DAB
+
+# System Information Leak: Internal
+# BaseConnectionAdapter.java - Line 757
+ED80ED9D244385AFBD201B568D4D26D9
+
+# Poor Error Handling: Overly Broad Throws
+# BaseConversation.java - Line 1102
+FEF489495C54908B6F5ACB24CEBD7CB9
+

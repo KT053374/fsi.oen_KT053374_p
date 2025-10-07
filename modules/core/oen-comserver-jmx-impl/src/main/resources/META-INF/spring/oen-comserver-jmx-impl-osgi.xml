@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:osgi="http://www.springframework.org/schema/osgi"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd
+		http://www.springframework.org/schema/osgi http://www.springframework.org/schema/osgi/spring-osgi.xsd">
+
+	<context:property-placeholder
+		location="osgibundle:oen-setup-comserver-jmx-impl.properties" />
+
+	<!-- Imported Services -->
+
+	<osgi:reference id="oenRmiRegistry" bean-name="oenRmiRegistry"
+		interface="java.rmi.registry.Registry" />
+
+	<osgi:reference id="oenComserver"
+		interface="com.cerner.fsi.oen.comserver.OenComserver" bean-name="oenComserver" />
+
+	<osgi:reference id="oenConfig" interface="com.cerner.fsi.oen.config.OenConfig"
+		bean-name="oenConfig" />
+
+	<osgi:reference id="oenClassMappings"
+		interface="com.cerner.fsi.oen.common.util.ClassMappings" bean-name="oenClassMappings" />
+
+	<osgi:set id="oenEventProcessors"
+		interface="com.cerner.fsi.oen.model.event.framework.OenEventProcessor"
+		cardinality="0..N">
+		<osgi:listener ref="notificationBroadcaster"
+			bind-method="refreshProcessorRegistrations" />
+	</osgi:set>
+
+	<osgi:reference id="oenNotificationMappings"
+		interface="com.cerner.fsi.oen.config.notification.OenNotificationMappings"
+		bean-name="oenNotificationMappings" />
+
+	<osgi:reference id="oenPluginRegistry" bean-name="oenPluginRegistry"
+		interface="com.cerner.fsi.oen.plugin.OenPluginRegistry" />
+
+</beans>

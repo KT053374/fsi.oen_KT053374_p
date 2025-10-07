@@ -1,0 +1,632 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cerner.fsi.common</groupId>
+        <artifactId>fsi-maven-parent-pom</artifactId>
+        <version>6.3</version>
+    </parent>
+    <packaging>pom</packaging>
+    <groupId>com.cerner.fsi.oen</groupId>
+    <artifactId>fsi.oen</artifactId>
+    <version>3.8-SNAPSHOT</version>
+    <name>fsi.oen</name>
+    <inceptionYear>2009</inceptionYear>
+    <description>Open Engine</description>
+    <url>http://repo.release.cerner.corp/main/site/${project.groupId}/${project.artifactId}/${project.version}/
+    </url>
+    <organization>
+        <name>System Integration</name>
+        <url>http://vmfsidev1/fsi_wiki</url>
+    </organization>
+    <ciManagement>
+        <url>http://repo.fsi.cerner.corp:8080/hudson/</url>
+        <system>Hudson</system>
+    </ciManagement>
+    <scm>
+        <connection>scm:git:https://github.cerner.com/FSI/fsi.oen.git</connection>
+    </scm>
+    <developers>
+        <developer>
+            <name>Jesse Wyatt</name>
+            <id>jw010956</id>
+            <email>jesse.wyatt@cerner.com</email>
+            <organization>System Integration</organization>
+            <roles>
+                <role>architect</role>
+            </roles>
+            <organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+        </developer>
+        <developer>
+            <name>Steve Schultes</name>
+            <id>ss6485</id>
+            <email>sschultes@cerner.com</email>
+            <organization>System Integration</organization>
+            <roles>
+                <role>architect</role>
+            </roles>
+            <organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+        </developer>
+    </developers>
+
+    <modules>
+        <module>modules</module>
+        <module>products</module>
+        <module>resources</module>
+        <!--<module>tests</module> -->
+    </modules>
+
+    <properties>
+        <!--suppress UnresolvedMavenProperty -->
+        <owasp.dependencyCheck.suppressionFile>${maven.multiModuleProjectDirectory}/src/etc/suppression.xml</owasp.dependencyCheck.suppressionFile>
+        <required.java.version>8</required.java.version>
+        <required.jre.version>1.8</required.jre.version>
+        <owasp.dependencyCheck.failBuildOnCVSS>12</owasp.dependencyCheck.failBuildOnCVSS>
+        <dependency-check.skip>true</dependency-check.skip>
+    </properties>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+
+                <!-- ##################################################################### -->
+                <!-- Build Plugin Management -->
+                <!-- ##################################################################### -->
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>2.5.1</version>
+                    <inherited>true</inherited>
+                    <configuration>
+                        <encoding>UTF-8</encoding>
+                        <source>${required.java.version}</source>
+                        <target>${required.jre.version}</target>
+                        <optimize>true</optimize>
+                        <showDeprecation>true</showDeprecation>
+                        <showWarnings>true</showWarnings>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-source-plugin</artifactId>
+                    <version>3.0.0</version>
+                    <inherited>true</inherited>
+                    <executions>
+                        <execution>
+                            <id>source-jar</id>
+                            <phase>package</phase>
+                            <goals>
+                                <goal>jar</goal>
+                            </goals>
+                        </execution>
+                        <execution>
+                            <id>source-test-jar</id>
+                            <phase>package</phase>
+                            <goals>
+                                <goal>test-jar</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-dependency-plugin</artifactId>
+                    <version>2.10</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-enforcer-plugin</artifactId>
+                    <version>1.4.1</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>properties-maven-plugin</artifactId>
+                    <version>1.0.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>jaxb2-maven-plugin</artifactId>
+                    <version>1.3.1</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>2.3.1</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.felix</groupId>
+                    <artifactId>maven-bundle-plugin</artifactId>
+                    <version>2.3.7</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>2.19.1</version>
+                </plugin>
+                <plugin>
+                    <artifactId>maven-assembly-plugin</artifactId>
+                    <version>2.6</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-shade-plugin</artifactId>
+                    <version>2.4.3</version>
+                </plugin>
+                <plugin>
+                    <artifactId>maven-antrun-plugin</artifactId>
+                    <version>1.8</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.gmaven</groupId>
+                    <artifactId>groovy-maven-plugin</artifactId>
+                    <version>2.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    <version>2.9.1</version>
+                </plugin>
+                <plugin>
+                    <groupId>com.cerner.engineering</groupId>
+                    <artifactId>cerner-osgi-plugin</artifactId>
+                    <version>3.1.3</version>
+                </plugin>
+
+                <!-- ##################################################################### -->
+                <!-- Build Plugin Management -->
+                <!-- >> LifeCycle Mappings -->
+                <!-- ##################################################################### -->
+
+                <!-- These plugins' configurations are used to store Eclipse m2e settings 
+                    only. They have no influence on the Maven build itself. -->
+
+                <plugin>
+                    <groupId>org.eclipse.m2e</groupId>
+                    <artifactId>lifecycle-mapping</artifactId>
+                    <version>1.0.0</version>
+                    <configuration>
+                        <lifecycleMappingMetadata>
+                            <pluginExecutions>
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>org.apache.maven.plugins</groupId>
+                                        <artifactId>maven-dependency-plugin</artifactId>
+                                        <versionRange>[0.1,)</versionRange>
+                                        <goals>
+                                            <goal>copy-dependencies</goal>
+                                            <goal>unpack</goal>
+                                            <goal>build-classpath</goal>
+                                        </goals>
+                                    </pluginExecutionFilter>
+                                    <action>
+                                        <ignore/>
+                                    </action>
+                                </pluginExecution>
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>org.codehaus.mojo</groupId>
+                                        <artifactId>properties-maven-plugin</artifactId>
+                                        <versionRange>[0.1,)</versionRange>
+                                        <goals>
+                                            <goal>read-project-properties</goal>
+                                        </goals>
+                                    </pluginExecutionFilter>
+                                    <action>
+                                        <ignore/>
+                                    </action>
+                                </pluginExecution>
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>org.apache.felix</groupId>
+                                        <artifactId>maven-bundle-plugin</artifactId>
+                                        <versionRange>[0.1,)</versionRange>
+                                        <goals>
+                                            <goal>manifest</goal>
+                                        </goals>
+                                    </pluginExecutionFilter>
+                                    <action>
+                                        <ignore/>
+                                    </action>
+                                </pluginExecution>
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>org.codehaus.gmaven</groupId>
+                                        <artifactId>groovy-maven-plugin</artifactId>
+                                        <versionRange>[0.1,)</versionRange>
+                                        <goals>
+                                            <goal>execute</goal>
+                                        </goals>
+                                    </pluginExecutionFilter>
+                                    <action>
+                                        <ignore/>
+                                    </action>
+                                </pluginExecution>
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>org.apache.cxf</groupId>
+                                        <artifactId>cxf-codegen-plugin</artifactId>
+                                        <versionRange>[0.1,)</versionRange>
+                                        <goals>
+                                            <goal>wsdl2java</goal>
+                                        </goals>
+                                    </pluginExecutionFilter>
+                                    <action>
+                                        <ignore/>
+                                    </action>
+                                </pluginExecution>
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>com.cerner.engineering</groupId>
+                                        <artifactId>cerner-osgi-plugin</artifactId>
+                                        <versionRange>[3.1.1,)</versionRange>
+                                        <goals>
+                                            <goal>
+                                                generate-osgi-manifest
+                                            </goal>
+                                        </goals>
+                                    </pluginExecutionFilter>
+                                    <action>
+                                        <ignore/>
+                                    </action>
+                                </pluginExecution>
+                            </pluginExecutions>
+                        </lifecycleMappingMetadata>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
+        <!-- ##################################################################### -->
+        <!-- Build Plugins -->
+        <!-- ##################################################################### -->
+
+        <plugins>
+
+            <!-- ######################## -->
+            <!-- FSI Parent POM overrides -->
+            <!-- ######################## -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                        <configuration>
+                            <doclint>none</doclint>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-changes-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>validate-changes</id>
+                        <phase>pre-site</phase>
+                        <goals>
+                            <goal>changes-validate</goal>
+                        </goals>
+                        <configuration>
+                            <failOnError>false</failOnError>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Merge additional plugin configuration -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <inherited>true</inherited>
+                <executions>
+                    <execution>
+                        <id>enforce-no-snapshots</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireReleaseDeps>
+                                    <message>No Snapshots Allowed!</message>
+                                    <onlyWhenRelease>true</onlyWhenRelease>
+                                </requireReleaseDeps>
+                            </rules>
+                            <fail>true</fail>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>enforce-versions</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>1.${required.java.version}</version>
+                                </requireJavaVersion>
+                                <requireMavenVersion>
+                                    <version>[3,4)</version>
+                                </requireMavenVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>enforce-banned-dependencies</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <bannedDependencies>
+                                    <excludes>
+                                        <!-- Ban Cerner Millennium dependencies by default. (exceptions 
+                                            below). -->
+                                        <exclude>com.cerner.*</exclude>
+                                        <!-- Ban SpringSource EBR dependencies. -->
+                                        <exclude>*:com.springsource.*</exclude>
+                                        <!-- Ban jboss specs -->
+                                        <exclude>org.jboss.spec.*:*</exclude>
+                                    </excludes>
+                                    <includes>
+                                        <!-- Allow specific Cerner dependencies deemed not to introduce 
+                                            a Millennium dependency. -->
+                                        <include>com.cerner.fsi.oen*:*</include>
+                                        <include>com.cerner.fsi.xds:si-common-xds-schema</include>
+                                        <include>si-common:message-model</include>
+                                        <include>com.cerner.fsi.interop:bloodnet-common</include>
+                                        <include>com.cerner.clover:clover</include>
+                                    </includes>
+                                    <message>Found banned dependencies! [banned by fsi.oen]</message>
+                                </bannedDependencies>
+                            </rules>
+                            <fail>true</fail>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>enforce-bytecode-version</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <enforceBytecodeVersion>
+                                    <excludes>
+                                        <exclude>com.fasterxml.jackson.core:jackson-core</exclude>
+                                    </excludes>
+                                </enforceBytecodeVersion>
+                            </rules>
+                            <fail>true</fail>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>com.cerner.engineering</groupId>
+                <artifactId>cerner-osgi-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>generate-osgi-manifest</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <importUnresolvedPackages>false</importUnresolvedPackages>
+                    <requiredExecutionEnvironment>${required.jre.version}</requiredExecutionEnvironment>
+                    <exportPackages>
+                        <enabled>true</enabled>
+                        <versioned>true</versioned>
+                        <excludes>
+                            <exclude>**/internal/**</exclude>
+                            <exludes>**/impl/**</exludes>
+                        </excludes>
+                    </exportPackages>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <index>true</index>
+                        <manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile>
+                    </archive>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+    <reporting>
+	    
+    </reporting>
+    <repositories>
+
+        <!-- FSI Parent POM Location -->
+        <repository>
+            <id>cerner-internal-release</id>
+            <name>Cerner Internal Release Repository</name>
+            <url>http://repo.release.cerner.corp/internal/repo/</url>
+            <releases>
+                <enabled>true</enabled>
+                <updatePolicy>daily</updatePolicy>
+                <checksumPolicy>ignore</checksumPolicy>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+
+        <!-- Springsource Repo -->
+        <!-- This is needed for Blueprint Gemini (Spring DM) -->
+        <!-- Blacklisted due to Jenkins failure -->
+        <repository>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <id>com.springsource.repository.bundles.external</id>
+            <name>SpringSource Enterprise Bundle Repository - External Bundle Releases</name>
+            <url>http://repository.springsource.com/maven/bundles/external</url>
+        </repository>
+        <repository>
+            <releases>
+                <enabled>true</enabled>
+                <updatePolicy>never</updatePolicy>
+                <checksumPolicy>fail</checksumPolicy>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <id>central</id>
+            <name>Maven Central</name>
+            <url>https://cernerrepos.net/maven</url>
+        </repository>
+        <repository>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+                <updatePolicy>always</updatePolicy>
+                <checksumPolicy>fail</checksumPolicy>
+            </snapshots>
+            <id>maven-snapshot</id>
+            <name>Cerner Snapshot Artifact Repository</name>
+            <url>https://cernerrepos.net/maven-snapshot</url>
+        </repository>
+        <repository>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+                <updatePolicy>always</updatePolicy>
+                <checksumPolicy>fail</checksumPolicy>
+            </snapshots>
+            <id>fsi-snapshot</id>
+            <name>FSI Snapshot Artifact Repository</name>
+            <url>http://repo.snapshot.cerner.corp/fsi-snapshot/</url>
+        </repository>
+        <repository>
+            <releases>
+                <enabled>true</enabled>
+                <updatePolicy>never</updatePolicy>
+                <checksumPolicy>fail</checksumPolicy>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <id>atlassian-maven</id>
+            <name>Atlassian Maven Repository</name>
+            <url>https://cernerrepos.net/atlassian-maven</url>
+        </repository>
+        <!-- Blacklist apparch to speed up builds-->
+        <repository>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <id>apparch</id>
+            <url>http://repo.apparch.cerner.corp/main/repo</url>
+        </repository>
+        <!-- Blacklist apparch-snapshot to speed up builds -->
+        <repository>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <id>apparch-snapshot</id>
+            <url>http://repo.apparch.cerner.corp/main/snapshot-repo</url>
+        </repository>
+        <!-- Blacklist apparchrepo to speed up builds -->
+        <repository>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <id>apparchrepo</id>
+            <url>http://repo.apparch.cerner.corp/main/repo</url>
+        </repository>
+        <!-- Blacklist apparchexternal to speed up builds -->
+        <repository>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <id>apparchexternal</id>
+            <url>http://repo.apparch.cerner.corp/external/repo</url>
+        </repository>
+        <!-- Blacklist apparch-main to speed up builds -->
+        <repository>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <id>apparch-main</id>
+            <url>http://repo.apparch.cerner.corp/main/repo</url>
+        </repository>
+        <!-- Blacklist apparch-repo to speed up builds -->
+        <repository>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <id>apparch-repo</id>
+            <url>http://repo.apparch.cerner.corp/main/repo</url>
+        </repository>
+
+    </repositories>
+	<pluginRepositories>
+        <!-- This is needed in order to locate the i18n-enforcer-maven-plugin -->
+        <pluginRepository>
+            <id>main-repo</id>
+            <name>Main Repository</name>
+            <url>http://repo.release.cerner.corp/nexus/content/repositories/main-repo/</url>
+        </pluginRepository>
+        <pluginRepository>
+            <id>cerner-internal-release</id>
+            <name>Cerner Internal Release Repository</name>
+            <url>http://repo.release.cerner.corp/internal/repo/</url>
+        </pluginRepository>
+    </pluginRepositories>
+    <profiles>
+        <profile>
+            <id>deploy</id>
+            <activation>
+                <property>
+                    <name>deploy</name>
+                    <value>true</value>
+                </property>
+            </activation>
+
+            <!-- Only run deployment modules if profile "deploy" is active -->
+            <modules>
+                <module>deployment</module>
+            </modules>
+
+        </profile>
+    </profiles>
+</project>

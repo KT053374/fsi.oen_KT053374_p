@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="urn:cerner:fsi:oen" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="oen-template-plugin.xsd">
+
+	<workPools>
+	</workPools>
+
+	<steps>
+		<step name="beginFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitFlowTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="flow" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+		<step name="beginRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="route" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitRouteTx" type="Transaction">
+			<stepProperties>
+				<property name="tag" value="route" />
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+
+		<step name="customScriptOut" type="ScriptMessage">
+			<stepProperties>
+				<property name="scriptGroupName" value="Out" />
+			</stepProperties>
+		</step>
+		<step name="customScriptIn" type="ScriptMessage">
+			<stepProperties>
+				<property name="scriptGroupName" value="In" />
+			</stepProperties>
+		</step>
+	</steps>
+
+	<comChannel type="HL7v2ProxyOutbound">
+
+		<router type="Broadcast" />
+
+		<sourceEndpoints>
+			<endpoint type="Source" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="true" />
+				</endpointProperties>
+				<connectionAdapter type="ServerSocket">
+					<connectionProperties>
+						<property name="persistentEnabled" value="true" />
+						<property name="sslEnabled" value="false" />
+						<property name="keystore" />
+						<property name="keyPassword" />
+						<property name="keystorePassword" />
+						<property name="truststore" />
+						<property name="trustPassword" />
+						<property name="useKeystoreAsTruststore" />
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="Mllp">
+					<protocolProperties>
+						<property name="applicationProtocolName" value="HL7" />
+						<property name="applicationProtocolVersion" value="2,5" />
+						<property name="defaultAck" value="AA" />
+						<property name="defaultNack" value="AE" />
+					</protocolProperties>
+				</protocol>
+				<subscriptions>
+					<subscription event="MessageReceivedEvent">
+						<steps>
+							<step type="Audit" />
+						</steps>
+					</subscription>
+				</subscriptions>
+			</endpoint>
+		</sourceEndpoints>
+
+		<destinationEndpoints>
+			<endpoint type="Destination" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="true" />
+				</endpointProperties>
+				<connectionAdapter type="Socket">
+					<connectionProperties>
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="Mllp">
+					<protocolProperties>
+						<property name="applicationProtocolName" value="HL7" />
+						<property name="applicationProtocolVersion" value="2,5" />
+						<property name="defaultAck" value="AA" />
+						<property name="defaultNack" value="AE" />
+					</protocolProperties>
+				</protocol>
+				<subscriptions>
+					<subscription event="MessageSentEvent">
+						<subscriptionProperties>
+							<property name="acknowledgable" value="false" />
+						</subscriptionProperties>
+						<steps>
+							<step type="Audit" />
+						</steps>
+					</subscription>
+					<subscription event="MessageSentEvent">
+						<subscriptionProperties>
+							<property name="acknowledgable" value="true" />
+						</subscriptionProperties>
+						<steps>
+							<step type="Audit" />
+							<step type="ReceiveAck" />
+						</steps>
+					</subscription>
+					<subscription event="AckReceivedEvent">
+						<steps>
+							<step type="Audit" />
+
+							<stepRef name="customScriptIn" />
+
+							<step type="ConfirmAck" />
+							<step type="RelayAck" />
+
+							<stepRef name="commitRouteTx" />
+						</steps>
+					</subscription>
+				</subscriptions>
+			</endpoint>
+		</destinationEndpoints>
+		<subscriptions>
+
+			<subscription event="MessageFlowEvent" broadcast="true">
+				<steps>
+					<stepRef name="beginFlowTx" />
+
+					<stepRef name="customScriptOut" />
+
+					<stepRef name="beginRouteTx" />
+					<step type="Route" />
+
+					<stepRef name="commitFlowTx" />
+				</steps>
+			</subscription>
+
+		</subscriptions>
+	</comChannel>
+
+</template>

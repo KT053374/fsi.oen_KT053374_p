@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="urn:cerner:fsi:oen" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="oen-template-plugin.xsd">
+
+	<workPools>
+	</workPools>
+
+	<steps>
+
+		<step name="logError" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+
+		<step name="failMessage" type="FailMessage" />
+
+		<step name="skipMessage" type="SkipMessage" />
+
+	</steps>
+
+	<comChannel type="ErxAcceptInbound" autostart="true">
+		<comChannelProperties>
+			<property name="enableMessageThrottle" value="false" />
+		</comChannelProperties>
+
+		<router type="RoundRobin" />
+
+		<sourceEndpoints>
+			<endpoint type="Source" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="true" />
+				</endpointProperties>
+				<connectionAdapter type="HttpServer">
+					<connectionProperties>
+						<property name="servletPath" value="/erx" />
+					</connectionProperties>
+				</connectionAdapter>
+				<protocol type="Http">
+					<protocolProperties>
+						<property name="applicationProtocolName" value="NCPDP_XML" />
+					</protocolProperties>
+				</protocol>
+				<subscriptions>
+					<subscription event="MessageReceivedEvent">
+						<steps>
+							<step type="Audit" />
+						</steps>
+					</subscription>
+				</subscriptions>
+			</endpoint>
+		</sourceEndpoints>
+
+		<destinationEndpoints>
+			<endpoint type="Destination" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="false" />
+				</endpointProperties>
+				<connectionAdapter type="LegacyComserver" />
+				<protocol type="Null" />
+			</endpoint>
+		</destinationEndpoints>
+		<subscriptions>
+
+			<subscription event="MessageFlowEvent" broadcast="true">
+				<steps>
+				
+					<step type="ErxBuildAcknowledgementXml" />
+					
+					<step type="Route" />
+
+				</steps>
+			</subscription>
+			
+			<subscription event="GeneralProcessLevelException">
+				<subscriptionProperties>
+					<property name="severityLevel" value="0" />
+					<property name="tryCount" value="1" />
+				</subscriptionProperties>
+				<steps>
+					<stepRef name="logError" />
+					<stepRef name="failMessage" />
+					<stepRef name="skipMessage" />
+				</steps>
+			</subscription>
+
+			<subscription event="EnvironmentValueLookupFailureException">
+				<subscriptionProperties>
+					<property name="severityLevel" value="0" />
+					<property name="tryCount" value="1" />
+				</subscriptionProperties>
+				<steps>
+					<stepRef name="logError" />
+					<step type="ErxBuildErrorAcknowledgementXml" />
+					<stepRef name="failMessage" />
+					<stepRef name="skipMessage" />
+				</steps>
+			</subscription>
+			
+		</subscriptions>
+	</comChannel>
+
+</template>

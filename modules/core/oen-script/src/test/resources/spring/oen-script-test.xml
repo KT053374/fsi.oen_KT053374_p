@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+	<import resource="classpath:/META-INF/spring/oen-script-dao.xml" />
+	<import resource="classpath:/META-INF/spring/oen-script.xml" />
+
+	<!-- Cannot use the OSGi version of the script loader for non-OSGi unit/integration 
+		tests, use plain file version instead. -->
+	<bean id="dynamicFileGroovyScriptLoader" class="com.cerner.fsi.oen.script.loader.FileScriptLoader"
+		parent="baseStandardGroovyScriptLoader">
+		<property name="scriptDir" value="/scripts/" />
+		<property name="enableFind" value="true" />
+		<property name="environmentObjects">
+			<map merge="true">
+			</map>
+		</property>
+	</bean>
+
+	<bean id="oenScriptLoaderRegistry"
+		class="com.cerner.fsi.oen.script.loader.ScriptLoaderRegistryImpl">
+		<property name="scriptLoaders">
+			<map>
+				<entry key="groovy" value-ref="standardFileGroovyScriptLoader" />
+				<entry key="groovyDynamicFileOnly" value-ref="dynamicFileGroovyScriptLoader" />
+			</map>
+		</property>
+	</bean>
+
+	<bean id="scriptDao" class="org.mockito.Mockito"
+		factory-method="mock">
+		<constructor-arg value="com.cerner.fsi.oen.script.dao.ScriptDao" />
+	</bean>
+
+	<bean id="oenGlobalContextExporter"
+		class="com.cerner.fsi.oen.common.context.OenGlobalContextExporter"
+		init-method="init" destroy-method="destroy">
+		<property name="exportedObjects">
+			<util:map>
+				<entry key="oenScriptLoaderRegistry" value-ref="oenScriptLoaderRegistry" />
+			</util:map>
+		</property>
+	</bean>
+
+</beans>

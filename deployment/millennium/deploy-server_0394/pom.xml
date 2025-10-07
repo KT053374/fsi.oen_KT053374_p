@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cerner.fsi.oen</groupId>
+        <artifactId>deployment</artifactId>
+        <version>3.8-SNAPSHOT</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+    <packaging>rar</packaging>
+    <artifactId>deploy-server_0394</artifactId>
+    <name>deploy-server_0394</name>
+    <inceptionYear>2009</inceptionYear>
+    <description>Open Engine</description>
+    <url>http://repo.release.cerner.corp/main/site/com.cerner.fsi.oen/${project.artifactId}/${project.version}/
+    </url>
+    <organization>
+        <name>System Integration</name>
+        <url>http://vmfsidev1/fsi_wiki</url>
+    </organization>
+    <ciManagement>
+        <url>http://repo.fsi.cerner.corp:8080/hudson/</url>
+        <system>Hudson</system>
+    </ciManagement>
+    <developers>
+        <developer>
+            <name>Jesse Wyatt</name>
+            <id>jw010956</id>
+            <email>jesse.wyatt@cerner.com</email>
+            <organization>System Integration</organization>
+            <roles>
+                <role>owner</role>
+            </roles>
+            <organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+        </developer>
+    </developers>
+    <properties>
+
+        <maven.build.timestamp.format>yyyyMMddHHmm</maven.build.timestamp.format>
+        <backup.timestamp>${maven.build.timestamp}</backup.timestamp>
+
+        <deploy.server.dir>/cerner/w_standard/${deploy.domain}/java/server_0394</deploy.server.dir>
+        <deploy.server.ejs>server_0394-${project.version}.ejs</deploy.server.ejs>
+        <deploy.jars.dir>${deploy.server.dir}/`[ -e ${deploy.server.dir}/JARS ] &amp;&amp; echo JARS || echo jars`</deploy.jars.dir>
+        <deploy.jars.dir-backup>${deploy.server.dir}/jars.bk-${backup.timestamp}</deploy.jars.dir-backup>
+        <deploy.cer_exe>/cerner/w_standard/${deploy.domain}/`if [ $(uname | grep -i Linux) == 'Linux' ]; then echo linuxx86-64; else echo aixrs6000; fi`</deploy.cer_exe>
+
+        <deploy.ssh.script>deploy_0394.sh</deploy.ssh.script>
+
+        <doclint>none</doclint>
+
+    </properties>
+    <dependencies>
+
+        <!-- Server 0394 -->
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>server_0394</artifactId>
+            <type>ejs</type>
+            <version>${project.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+    </dependencies>
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>copy-dependencies</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>target</outputDirectory>
+                            <includeArtifactIds>server_0394</includeArtifactIds>
+                            <scope>runtime</scope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>server-prepare-on-backend</id>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <phase>package</phase>
+                        <configuration>
+                            <target>
+
+                                <echo message="Preparing for server install on backend"/>
+
+                                <!-- Some domains (such as virtual domains) use "warehouse" as the 
+                                    warehouse folder directory name instead of the domain name. Add the domain 
+                                    name as a symlink to this directory if it doesn't exist. -->
+                                <sshexec trust="yes" usepty="true" host="${deploy.ssh.node}" verbose="true"
+                                         username="${deploy.ssh.username}"
+                                         password="${deploy.ssh.password}"
+                                         command="[ -e /cerner/w_standard/${deploy.domain} ] || ln -sf /cerner/w_standard/warehouse /cerner/w_standard/${deploy.domain}"/>
+
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>server-deploy-to-backend</id>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <phase>package</phase>
+                        <configuration>
+                            <target>
+
+                                <echo message="Deploy server to backend"/>
+
+                                <scp trust="yes"
+                                     todir="${deploy.ssh.username}:${deploy.ssh.password}@${deploy.ssh.node}:${deploy.server.dir}">
+                                    <fileset dir="${basedir}/target">
+                                        <include name="**/*.ejs"/>
+                                    </fileset>
+                                </scp>
+
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>server-install-on-backend</id>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <phase>package</phase>
+                        <configuration>
+                            <target>
+
+                                <echo message="Installing server on backend"/>
+
+                                <sshexec trust="yes" usepty="true" host="${deploy.ssh.node}" verbose="true"
+                                         username="${deploy.ssh.username}"
+                                         password="${deploy.ssh.password}"
+                                         commandResource="${basedir}/target/classes/${deploy.ssh.script}"/>
+
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.apache.ant</groupId>
+                        <artifactId>ant-jsch</artifactId>
+                        <version>1.9.7</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>enforce-banned-dependencies</id>
+                        <configuration>
+                            <rules>
+                                <bannedDependencies>
+                                    <includes>
+                                        <!-- Allow all Cerner Millennium dependencies. -->
+                                        <include>com.cerner.*</include>
+                                    </includes>
+                                </bannedDependencies>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+    <repositories>
+        <repository>
+            <id>cerner-main-release</id>
+            <name>Cerner Main Release Repository</name>
+            <url>http://repo.release.cerner.corp/main/repo/</url>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+</project>

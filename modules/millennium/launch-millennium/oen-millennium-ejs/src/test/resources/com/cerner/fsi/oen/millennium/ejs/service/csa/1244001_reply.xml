@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><srvxml>
+   <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="srvxml">
+         <xs:complexType>
+            <xs:sequence>
+               <xs:element name="srvdata">
+                  <xs:complexType>
+                     <xs:sequence>
+                        <xs:element name="comservers" maxOccurs="unbounded">
+                           <xs:complexType>
+                              <xs:sequence>
+                                 <xs:element name="scp_id" type="xs:int"/>
+                                 <xs:element name="primary_scp_id" type="xs:int"/>
+                                 <xs:element name="comserver_name" type="xs:string"/>
+                                 <xs:element name="current_node" type="xs:string"/>
+                                 <xs:element name="resource_group" type="xs:string"/>
+                                 <xs:element name="comchannels" maxOccurs="unbounded">
+                                    <xs:complexType>
+                                       <xs:sequence>
+                                          <xs:element name="comchannel_name" type="xs:string"/>
+                                          <xs:element name="si_oen_comchannel_id" type="xs:double"/>
+                                          <xs:element name="description" type="xs:string"/>
+                                          <xs:element name="connection_type" type="xs:string"/>
+                                          <xs:element name="direction" type="xs:string"/>
+                                          <xs:element name="source_endpoints" maxOccurs="unbounded">
+                                             <xs:complexType>
+                                                <xs:sequence>
+                                                   <xs:element name="si_oen_endpoint_id" type="xs:double"/>
+                                                   <xs:element name="endpoint_name" type="xs:string"/>
+                                                </xs:sequence>
+                                             </xs:complexType>
+                                          </xs:element>
+                                          <xs:element name="destination_endpoints" maxOccurs="unbounded">
+                                             <xs:complexType>
+                                                <xs:sequence>
+                                                   <xs:element name="si_oen_endpoint_id" type="xs:double"/>
+                                                   <xs:element name="endpoint_name" type="xs:string"/>
+                                                </xs:sequence>
+                                             </xs:complexType>
+                                          </xs:element>
+                                       </xs:sequence>
+                                    </xs:complexType>
+                                 </xs:element>
+                              </xs:sequence>
+                           </xs:complexType>
+                        </xs:element>
+                     </xs:sequence>
+                  </xs:complexType>
+               </xs:element>
+            </xs:sequence>
+         </xs:complexType>
+      </xs:element>
+   </xs:schema>
+   <srvdata>
+      <comservers>
+         <scp_id>0</scp_id>
+         <primary_scp_id>0</primary_scp_id>
+         <comserver_name>STRING</comserver_name>
+         <current_node>STRING</current_node>
+         <resource_group>STRING</resource_group>
+         <comchannels>
+            <comchannel_name>STRING</comchannel_name>
+            <si_oen_comchannel_id>0.0</si_oen_comchannel_id>
+            <description>STRING</description>
+            <connection_type>STRING</connection_type>
+            <direction>STRING</direction>
+            <source_endpoints>
+               <si_oen_endpoint_id>0.0</si_oen_endpoint_id>
+               <endpoint_name>STRING</endpoint_name>
+            </source_endpoints>
+            <destination_endpoints>
+               <si_oen_endpoint_id>0.0</si_oen_endpoint_id>
+               <endpoint_name>STRING</endpoint_name>
+            </destination_endpoints>
+         </comchannels>
+      </comservers>
+   </srvdata>
+</srvxml>

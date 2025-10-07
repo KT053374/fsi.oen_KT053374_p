@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:cerner:fsi:oen"
+	xmlns:oen="urn:cerner:fsi:oen" xmlns:jaxb="http://java.sun.com/xml/ns/jaxb"
+	jaxb:version="2.0" elementFormDefault="qualified">
+
+	<complexType name="WorkPoolTemplateListType">
+		<sequence>
+			<element name="workPool" type="oen:WorkPoolTemplateType"
+				minOccurs="0" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="BaseEndpointTemplateType" abstract="true">
+		<sequence>
+			<element name="endpointProperties" type="oen:PropertiesTemplateType"
+				minOccurs="0">
+				<unique name="endpointPropertyUnique">
+					<selector xpath="*/oen:endpoint/oen:endpointProperties/oen:property" />
+					<field xpath="@name" />
+				</unique>
+			</element>
+			<element name="connectionAdapter" type="oen:ConnectionAdapterTemplateType"
+				minOccurs="0" />
+			<element name="protocol" type="oen:ProtocolTemplateType"
+				minOccurs="0" />
+		</sequence>
+		<attribute name="type">
+			<simpleType>
+				<annotation>
+					<appinfo>
+						<jaxb:typesafeEnumClass name="EndpointTypes" />
+					</appinfo>
+				</annotation>
+				<restriction base="string">
+					<enumeration value="Source" />
+					<enumeration value="Destination" />
+					<enumeration value="Bidirectional" />
+				</restriction>
+			</simpleType>
+		</attribute>
+		<attribute name="dedicated" type="boolean" />
+		<attribute name="exclusionary" type="boolean" />
+		<attribute name="description" type="string" />
+	</complexType>
+
+	<complexType name="ConnectionAdapterTemplateType">
+		<sequence>
+			<element name="connectionProperties" type="oen:PropertiesTemplateType"
+				minOccurs="0">
+				<unique name="connectionPropertyUnique">
+					<selector
+						xpath="*/oen:connectionAdapter/oen:connectionProperties/oen:property" />
+					<field xpath="@name" />
+				</unique>
+			</element>
+		</sequence>
+		<attribute name="type" type="string" />
+	</complexType>
+
+	<complexType name="ProtocolTemplateType">
+		<sequence>
+			<element name="protocolProperties" type="oen:PropertiesTemplateType"
+				minOccurs="0">
+				<unique name="protocolPropertyUnique">
+					<selector xpath="*/oen:protocol/oen:protocolProperties/oen:property" />
+					<field xpath="@name" />
+				</unique>
+			</element>
+		</sequence>
+		<attribute name="type" type="string" />
+	</complexType>
+
+	<complexType name="BaseComChannelTemplateType" abstract="true">
+		<sequence>
+			<element name="comChannelProperties" type="oen:PropertiesTemplateType"
+				minOccurs="0">
+				<unique name="comChannelPropertyUnique">
+					<selector xpath="*/oen:comChannel/oen:comChannelProperties/oen:property" />
+					<field xpath="@name" />
+				</unique>
+			</element>
+			<element name="router" type="oen:RouterTemplateType"
+				minOccurs="0" />
+		</sequence>
+		<attribute name="type" type="string" />
+		<attribute name="autostart" type="boolean" />
+		<attribute name="description" type="string" />
+	</complexType>
+
+	<complexType name="RouterTemplateType">
+		<sequence>
+			<element name="routerProperties" type="oen:PropertiesTemplateType"
+				minOccurs="0">
+				<unique name="routerPropertyUnique">
+					<selector xpath="*/oen:router/oen:routerProperties/oen:property" />
+					<field xpath="@name" />
+				</unique>
+			</element>
+		</sequence>
+		<attribute name="type" type="string" />
+	</complexType>
+
+	<complexType name="BaseStepTemplateType" abstract="true">
+		<sequence>
+			<element name="stepProperties" type="oen:PropertiesTemplateType"
+				minOccurs="0">
+				<unique name="stepPropertyUnique">
+					<selector xpath="*/oen:step/oen:stepProperties/oen:property" />
+					<field xpath="@name" />
+				</unique>
+			</element>
+		</sequence>
+		<attribute name="type" type="string" />
+		<attribute name="description" type="string" />
+	</complexType>
+
+	<complexType name="WorkPoolTemplateType">
+		<attribute name="name" type="string" use="required" />
+		<attribute name="description" type="string" />
+		<attribute name="corePoolSize" type="int" />
+		<attribute name="maxPoolSize" type="int" />
+		<attribute name="keepAliveSeconds" type="int" />
+		<attribute name="queueCapacity" type="int" />
+	</complexType>
+
+	<complexType name="BaseSubscriptionTemplateType">
+		<sequence>
+			<element name="subscriptionProperties" type="oen:PropertiesTemplateType"
+				minOccurs="0">
+				<unique name="subscriptionPropertyUnique">
+					<selector
+						xpath="*/oen:subscription/oen:subscriptionProperties/oen:property" />
+					<field xpath="@name" />
+				</unique>
+			</element>
+		</sequence>
+		<attribute name="event" type="string" use="required" />
+		<attribute name="broadcast" type="boolean" default="false" />
+		<attribute name="inheritance" default="NONE">
+			<simpleType>
+				<annotation>
+					<appinfo>
+						<jaxb:typesafeEnumClass name="InheritanceTypes" />
+					</appinfo>
+				</annotation>
+				<restriction base="string">
+					<enumeration value="NONE" />
+					<enumeration value="PARENT_FIRST" />
+					<enumeration value="PARENT_LAST" />
+				</restriction>
+			</simpleType>
+		</attribute>
+	</complexType>
+
+	<attributeGroup name="SubscriptionStepTemplateAttributeGroup">
+		<attribute name="sequence" type="int" />
+		<attribute name="workPool" type="string" />
+	</attributeGroup>
+
+	<complexType name="PropertiesTemplateType">
+		<sequence>
+			<element name="property" minOccurs="0" maxOccurs="unbounded">
+				<complexType>
+					<attribute name="name" type="string" use="required" />
+					<attribute name="value" type="string" />
+				</complexType>
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="NamedStepTemplateType">
+		<complexContent>
+			<extension base="oen:BaseStepTemplateType">
+				<attribute name="name" type="string" use="required" />
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="NamedEndpointTemplateType" abstract="true">
+		<complexContent>
+			<extension base="oen:BaseEndpointTemplateType">
+				<attribute name="name" type="string" use="required" />
+			</extension>
+		</complexContent>
+	</complexType>
+
+</schema>

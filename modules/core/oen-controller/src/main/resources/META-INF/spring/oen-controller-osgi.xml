@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:osgi="http://www.springframework.org/schema/osgi"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd
+		http://www.springframework.org/schema/osgi http://www.springframework.org/schema/osgi/spring-osgi.xsd">
+
+	<context:property-placeholder
+		location="osgibundle:oen-setup-controller.properties" />
+
+	<!-- Imported Services -->
+
+	<!-- Imported from oen-plugin -->
+	<osgi:reference id="oenClassMappings" bean-name="oenClassMappings"
+		interface="com.cerner.fsi.oen.common.util.ClassMappings" />
+	<osgi:reference id="oenPluginRegistry" bean-name="oenPluginRegistry"
+		interface="com.cerner.fsi.oen.plugin.OenPluginRegistry" />
+
+	<!-- Imported from oen-remote and oen-remote-setup-controller -->
+	<osgi:reference id="oenPortScanner" bean-name="oenPortScanner"
+		interface="com.cerner.fsi.oen.common.net.scan.OenPortScanner" />
+	<osgi:reference id="oenRmiRegistry" bean-name="oenRmiRegistry"
+		interface="java.rmi.registry.Registry" />
+	<osgi:reference id="oenRemotingManager" bean-name="oenRemotingManager"
+		interface="com.cerner.fsi.oen.remote.RemotingManager" />
+	<osgi:reference id="oenRegistryInfoDirectory" bean-name="oenRegistryInfoDirectory"
+		interface="com.cerner.fsi.oen.remote.RegistryInfoDirectory" />
+
+	<!-- Imported from oen-dao -->
+	<osgi:reference id="oenDataSource" bean-name="oenDataSource"
+		interface="javax.sql.DataSource" />
+	<osgi:reference id="oenSessionFactory" bean-name="oenSessionFactory"
+		interface="org.hibernate.SessionFactory" />
+	<osgi:reference id="oenTransactionManager" bean-name="oenTransactionManager"
+		interface="org.springframework.transaction.PlatformTransactionManager" />
+	<osgi:reference id="oenIncrementerFactory" bean-name="oenIncrementerFactory"
+		interface="com.cerner.fsi.oen.dao.OenIncrementerFactory" />
+
+	<!-- Imported from oen-common -->
+	<osgi:reference id="timeZoneRetriever" bean-name="timeZoneRetriever"
+		interface="com.cerner.fsi.oen.common.util.TimeZoneRetriever" />
+
+	<!-- Imported from oen-config -->
+	<osgi:reference id="oenConfig" bean-name="oenConfig"
+		interface="com.cerner.fsi.oen.config.OenConfig" />
+	<osgi:reference id="oenDefaultConfig" bean-name="oenDefaultConfig"
+		interface="com.cerner.fsi.oen.schema.config.OenDefaultConfig" />
+	<osgi:reference id="oenDefaultLaunchParameters"
+		bean-name="oenDefaultLaunchParameters"
+		interface="com.cerner.fsi.oen.config.defaults.OenDefaultLaunchParameters" />
+	<osgi:reference id="oenContextConfig" bean-name="oenContextConfig"
+		interface="com.cerner.fsi.oen.config.context.OenContextConfig" />
+
+	<!-- Imported from oen-config-dao -->
+	<osgi:reference id="oenContextDao"
+		interface="com.cerner.fsi.oen.config.dao.context.OenContextDao"
+		bean-name="oenContextDao" />
+
+	<osgi:reference id="endpointDao"
+		interface="com.cerner.fsi.oen.config.dao.endpoint.EndpointDao"
+		bean-name="endpointDao" />
+
+	<!-- Imported from oen-script -->
+	<osgi:reference id="oenScriptManager" bean-name="oenScriptManager"
+		interface="com.cerner.fsi.oen.script.manager.ScriptManager" />
+
+	<!-- Imported from oen-queue-cqm-dao -->
+	<osgi:reference id="cqmQueueEntryDao" bean-name="cqmQueueEntryDao"
+		interface="com.cerner.fsi.oen.queue.cqm.dao.CqmQueueEntryDao" />
+
+	<osgi:reference id="cqmQueueContributorDao" bean-name="cqmQueueContributorDao"
+		interface="com.cerner.fsi.oen.queue.cqm.dao.CqmQueueContributorDao" />
+
+	<osgi:reference id="cqmQueueListenerDao" bean-name="cqmQueueListenerDao"
+		interface="com.cerner.fsi.oen.queue.cqm.dao.CqmQueueListenerDao" />
+
+	<!-- Imported from oen-millennium-msgview -->
+	<osgi:reference id="oenMsgviewAccess" bean-name="oenMsgviewAccess"
+				  interface="com.cerner.fsi.oen.controller.millennium.service.msgview.MsgviewAccess" />
+
+</beans>

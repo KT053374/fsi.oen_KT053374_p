@@ -1,0 +1,48 @@
+# Unreleased Resource: Streams
+# XdsArchiveDocumentStep.java - Line 156
+51916EA945A3C63A435622761C41303F
+
+# XML Entity Expansion Injection
+# XdsValidateDocumentStep.java - Line 171
+254D07E9D35506E93728F176DE3CD06C
+
+# System Information Leak: Internal
+# XdsTranslateDocumentStep.java - Line 84
+1D98A845D23A1A921D8ED480DE391E5C
+
+# System Information Leak: Internal
+# BaseXdsQueryAuditor.java - Line 120
+28295318931B25CBBED399CCB26BFC73
+
+# System Information Leak: Internal
+# XdsTranslateMetadataStep.java - Line 102
+2D1E02C04437D2D2C5D42D93DE650558
+
+# System Information Leak: Internal
+# XdsTransformStep.java - Line 125
+03AD396E22C38E121B3AB658BB19B5DA
+
+# System Information Leak: Internal
+# BaseXdsQueryAuditor.java - Line 102
+9E840AAE8478FD677433CF54EE6DDD8B
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# Redundant Null Check
+# XdsRegistryQueryTransformer.java - Line 217
+DB1CB5DF999434BD10BB67DA36BEBBA7
+
+# Redundant Null Check
+# XdsRegistryQueryTransformer.java - Line 198
+DB1CB5DF999434BD10BB67DA36BEBBA6
+
+# Weak Cryptographic Hash
+# XdsValidateDocumentStep.java - Line 128
+FCA2B86E2DB407CCE481F750FFC267DF
+
+# Missing XML Validation
+# XdsValidateDocumentStep.java - Line 171
+D4795D06000E507A04F67552C75D7A72
+

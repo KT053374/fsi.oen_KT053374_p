@@ -1,0 +1,16 @@
+# System Information Leak: Internal
+# OenKernelImpl.java - Line 86
+C98018F483A3CBAD41F209BE046ECB35
+
+# System Information Leak: Internal
+# OenKernelImpl.java - Line 121
+DC6816028242DAC7C7227EFFD27F68F8
+
+# Poor Error Handling: Overly Broad Throws
+# OenKernel.java - Line 12
+BAD317915C8E29D6D91446B0100DCBB9
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+	<!-- Register Plugins -->
+
+	<bean id="oenXdsStepPluginExporter"
+		class="com.cerner.fsi.oen.plugin.step.xds.export.OenXdsStepPluginExporter"
+		init-method="export" destroy-method="unexport">
+		<property name="pluginRegistry" ref="oenPluginRegistry" />
+	</bean>
+
+	<!-- Default Configuration Exports -->
+
+	<bean id="oenXdsStepDefaultConfigExporter"
+		class="com.cerner.fsi.oen.plugin.step.xds.export.OenXdsStepDefaultConfigExporter"
+		init-method="export" destroy-method="unexport">
+		<property name="oenDefaultConfig" ref="oenDefaultConfig" />
+	</bean>
+
+	<!-- XDS Metadata Store Factory -->
+
+	<bean id="domain" factory-bean="millenniumInfo" factory-method="getValueForKey">
+		<constructor-arg>
+			<util:constant
+				static-field="com.cerner.fsi.oen.millennium.common.MillenniumInfo.MILLENNIUM_DOMAIN_NAME" />
+		</constructor-arg>
+	</bean>
+
+	<bean id="xdsMetadataStoreFactory"
+		class="com.cerner.fsi.xds.common.metadata.retrieved.millennium.XDSMetadataStoreFactoryImpl">
+		<constructor-arg ref="domain" />
+	</bean>
+
+	<bean id="xdsMetadataCodeTranslatorFactory"
+		class="com.cerner.fsi.xds.common.metadata.retrieved.millennium.XDSMetadataCodeTranslatorFactoryImpl">
+		<constructor-arg ref="domain" />
+	</bean>
+
+	<bean id="xdsDocumentManagerFactory"
+		class="com.cerner.fsi.xds.common.retrievedoc.millennium.XDSDocumentManagerFactoryImpl">
+		<constructor-arg ref="domain" />
+	</bean>
+
+	<!-- Global Context Exports -->
+
+	<bean id="oenXdsStepGlobalContextExporter"
+		class="com.cerner.fsi.oen.common.context.OenGlobalContextExporter"
+		init-method="init" destroy-method="destroy">
+		<property name="exportedObjects">
+			<util:map>
+				<entry key="xdsMetadataStoreFactory" value-ref="xdsMetadataStoreFactory" />
+				<entry key="xdsMetadataCodeTranslatorFactory" value-ref="xdsMetadataCodeTranslatorFactory" />
+				<entry key="xdsDocumentManagerFactory" value-ref="xdsDocumentManagerFactory" />
+			</util:map>
+		</property>
+	</bean>
+
+</beans>

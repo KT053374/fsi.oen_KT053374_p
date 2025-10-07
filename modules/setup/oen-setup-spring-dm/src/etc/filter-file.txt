@@ -1,0 +1,12 @@
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak
+# OenOsgiBundleApplicationContextListener.java - Line 62
+C8344031870CD9C1D5C57C3F25C3CDDD
+
+# System Information Leak
+# OenOsgiBundleApplicationContextListener.java - Line 47
+40FEB67E2B0E552A7ECE50D3EC4D5BA7
+

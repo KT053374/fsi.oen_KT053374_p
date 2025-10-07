@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<defaultSubscriptions xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="schema/oen-config-default-subscriptions.xsd">
+
+	<workPools>
+	</workPools>
+
+	<steps>
+	</steps>
+
+	<subscriptions>
+	</subscriptions>
+
+</defaultSubscriptions>

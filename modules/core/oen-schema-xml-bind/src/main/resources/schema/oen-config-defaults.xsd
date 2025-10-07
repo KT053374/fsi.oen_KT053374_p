@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:cerner:fsi:oen"
+	xmlns:oen="urn:cerner:fsi:oen" xmlns:jaxb="http://java.sun.com/xml/ns/jaxb"
+	jaxb:version="2.0" elementFormDefault="qualified">
+
+	<include schemaLocation="include/oen-config-common.xsd" />
+
+	<element name="defaultSubscriptions" type="oen:DefaultSubscriptionsType">
+		<key name="stepNameKey">
+			<selector xpath="*/oen:step" />
+			<field xpath="@name" />
+		</key>
+		<keyref name="stepNameKeyRef" refer="oen:stepNameKey">
+			<selector xpath="*/oen:stepRef" />
+			<field xpath="@name" />
+		</keyref>
+		<key name="workPoolNameKey">
+			<selector xpath="*/oen:workPool" />
+			<field xpath="@name" />
+		</key>
+		<keyref name="workPoolNameKeyRef" refer="oen:workPoolNameKey">
+			<selector xpath="*/oen:stepRef" />
+			<field xpath="@workPool" />
+		</keyref>
+	</element>
+
+	<complexType name="DefaultSubscriptionsType">
+		<sequence>
+			<element name="workPools" type="oen:WorkPoolListType" />
+			<element name="steps" type="oen:StepListType" />
+			<element name="subscriptions" type="oen:SubscriptionListType" />
+		</sequence>
+	</complexType>
+
+</schema>

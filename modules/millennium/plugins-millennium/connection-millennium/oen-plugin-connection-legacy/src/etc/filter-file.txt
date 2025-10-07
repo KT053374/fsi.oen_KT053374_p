@@ -1,0 +1,32 @@
+# Poor Error Handling: Overly Broad Throws
+# LegacyComCommunicatorImpl.java - Line 297
+338A27FD37E3D2260E14E90647DFDE9A
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# LegacyComCommunicatorImpl.java - Line 276
+859F59D6B2D14F0CD688BE5914A7C9D2
+
+# System Information Leak: Internal
+# LegacyComCommunicatorImpl.java - Line 332
+5D23F369567C63456DC4EC93BB9AF3DA
+
+# System Information Leak: Internal
+# LegacyComCommunicatorImpl.java - Line 132
+77188DF24EE32901A2CF3773377FCB26
+
+# System Information Leak: Internal
+# LegacyComCommunicatorImpl.java - Line 166
+A2B0985D24AA0DB6EAF0D683B104FE3A
+
+# System Information Leak: Internal
+# LegacyComCommunicatorImpl.java - Line 132
+6058EF31576CBF324213B4C00D5E5A3C
+
+# Poor Error Handling: Overly Broad Throws
+# LegacyComConnectionAdapter.java - Line 69
+ED4F6378EA5237B74B0EDE615D7411DD
+

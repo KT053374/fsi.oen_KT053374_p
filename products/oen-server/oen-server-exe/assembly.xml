@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<assembly
+	xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0 http://maven.apache.org/xsd/assembly-1.1.0.xsd">
+	<id>${oen.build.type}</id>
+	<formats>
+		<format>dir</format>
+		<format>zip</format>
+	</formats>
+	<dependencySets>
+		<dependencySet>
+			<includes>
+				<include>com.cerner.fsi.oen:oen-server-plugins</include>
+			</includes>
+			<outputDirectory>/etc</outputDirectory>
+			<unpack>true</unpack>
+			<scope>provided</scope>
+		</dependencySet>
+	</dependencySets>
+	<fileSets>
+		<fileSet>
+			<directory>../oen-server-launch/target/generated-resources/appassembler/booter-windows/</directory>
+			<outputDirectory>/</outputDirectory>
+		</fileSet>
+		<fileSet>
+			<directory>../oen-server-launch/target/appassembler/${oen.server.repo}</directory>
+			<outputDirectory>/${oen.server.repo}</outputDirectory>
+		</fileSet>
+	</fileSets>
+</assembly>

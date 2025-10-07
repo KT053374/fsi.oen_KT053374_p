@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:cerner:fsi:oen"
+	xmlns:oen="urn:cerner:fsi:oen" xmlns:jaxb="http://java.sun.com/xml/ns/jaxb"
+	jaxb:version="2.0" elementFormDefault="qualified">
+
+	<include schemaLocation="include/oen-config-common.xsd" />
+
+	<element name="context" type="oen:ContextType">
+		<key name="workPoolNameKey">
+			<selector xpath="*/oen:workPool" />
+			<field xpath="@name" />
+		</key>
+		<keyref name="workPoolNameKeyRef" refer="oen:workPoolNameKey">
+			<selector xpath="*/oen:stepRef" />
+			<field xpath="@workPool" />
+		</keyref>
+		<key name="stepNameKey">
+			<selector xpath="*/oen:step" />
+			<field xpath="@name" />
+		</key>
+		<keyref name="stepNameKeyRef" refer="oen:stepNameKey">
+			<selector xpath="*/oen:stepRef" />
+			<field xpath="@name" />
+		</keyref>
+		<key name="endpointNameKey">
+			<selector xpath="*/oen:endpoint" />
+			<field xpath="@name" />
+		</key>
+		<keyref name="endpointNameKeyRef" refer="oen:endpointNameKey">
+			<selector xpath="*/oen:endpointRef" />
+			<field xpath="@name" />
+		</keyref>
+		<key name="comChannelNameKey">
+			<selector xpath="*/oen:comChannel" />
+			<field xpath="@name" />
+		</key>
+	</element>
+
+	<complexType name="ContextType">
+		<complexContent>
+			<extension base="oen:NameableType">
+				<sequence>
+					<element name="workPools" type="oen:WorkPoolListType" />
+					<element name="steps" type="oen:StepListType" />
+					<element name="endpoints" type="oen:EndpointListType" />
+					<element name="comChannels" type="oen:ComChannelListType" />
+				</sequence>
+				<attribute name="resourceGroup" type="string" />
+				<attribute name="serviceUrl" type="string" />
+				<attribute name="launchParameters" type="string" />
+			</extension>
+		</complexContent>
+	</complexType>
+
+</schema>

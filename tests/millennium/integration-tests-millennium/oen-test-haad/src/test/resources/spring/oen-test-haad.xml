@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:osgi="http://www.springframework.org/schema/osgi" xmlns:soap="http://cxf.apache.org/bindings/soap"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd
+		http://www.springframework.org/schema/osgi http://www.springframework.org/schema/osgi/spring-osgi.xsd">
+
+	<bean id="testHaadPropertyPlaceholder"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="location" value="classpath:/oen-test-haad.properties" />
+		<property name="ignoreUnresolvablePlaceholders" value="true" />
+	</bean>
+
+	<!-- Use testing configs for mocked components. -->
+	<import resource="oen-common-test.xml" />
+	<import resource="oen-model-test.xml" />
+	<import resource="oen-osgi-compat-test.xml" />
+	<import resource="oen-config-test.xml" />
+	<import resource="oen-script-test.xml" />
+	<import resource="oen-dao-test.xml" />
+
+	<!-- Use non-testing spring configs for live domain testing. -->
+	<import resource="classpath:/META-INF/spring/oen-millennium-common.xml" />
+
+	<!-- All other modules don't have testing configs. -->
+	<import resource="classpath:/META-INF/spring/oen-schema.xml" />
+	<import resource="classpath:/META-INF/spring/oen-plugin.xml" />
+	<import resource="classpath:/META-INF/spring/oen-remote.xml" />
+	<import resource="classpath:/META-INF/spring/oen-kernel.xml" />
+	<import resource="classpath:/META-INF/spring/oen-comserver.xml" />
+	<import resource="classpath:/META-INF/spring/oen-plugin-step-core.xml" />
+	<import resource="classpath:/META-INF/spring/oen-plugin-step-haad.xml" />
+	<import resource="classpath:/META-INF/spring/oen-plugin-step-xml.xml" />
+	<import resource="classpath:/META-INF/spring/oen-plugin-step-audit.xml" />
+	<import resource="classpath:/META-INF/spring/oen-plugin-step-access-audit.xml" />
+	<import
+		resource="classpath:/META-INF/spring/oen-plugin-connection-webservice.xml" />
+	<import
+		resource="classpath:/META-INF/spring/oen-plugin-connection-comchannel.xml" />
+	<import resource="classpath:/META-INF/spring/oen-plugin-template-haad.xml" />
+	<import resource="classpath:/META-INF/spring/oen-queue-cqm-dao.xml" />
+	<import resource="classpath:/META-INF/spring/oen-queue.xml" />
+	
+	<!-- Alias the testing context for non-testing configs. -->
+	<alias name="oenContext" alias="testContext" />
+
+	<!-- Override classmapper to not wait for mappings. -->
+	<bean id="classMapper" class="com.cerner.fsi.oen.common.util.ClassMapper">
+		<property name="waitForMappings" value="false" />
+	</bean>
+	<alias name="classMapper" alias="oenClassMappings" />
+
+</beans>

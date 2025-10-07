@@ -1,0 +1,11 @@
+# Example sections follow for various in-house domains.
+
+#oen.millennium.domain=surround.ip.devcerner.net
+#oen.millennium.username=systemoe
+#oen.millennium.password=systemoe
+#oen.millennium.timezone=GMT
+
+#oen.millennium.domain=provide.ip.devcerner.net
+#oen.millennium.username=systemoe
+#oen.millennium.password=ch1efs
+#oen.millennium.timezone=GMT-5:00

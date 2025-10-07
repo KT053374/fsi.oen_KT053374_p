@@ -1,0 +1,28 @@
+# System Information Leak: Incomplete Servlet Error Handling
+# BaseHttpServerConnection.java - Line 278
+03499C64714E284C7DBACB39BDD740E0
+
+# System Information Leak: Internal
+# JettyHttpServer.java - Line 174
+9555FF6BF30E11304487FC0C3930E69D
+
+# System Information Leak: Internal
+# ApacheHttpClientRequest.java - Line 172
+102410312EABABA034BC7D1404875E4D
+
+# System Information Leak: Internal
+# JettyHttpServer.java - Line 205
+708563728908160F1C42B7684E7FDF0F
+
+# System Information Leak: Internal
+# BaseHttpServerConnection.java - Line 328
+D3C4265142B9F17FE173FDACD9F7E782
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# Resource Injection
+# BaseHttpServerConnection.java - Line 305
+0D6FD3823C87E8BA1F1E566CECDCCAFC
+

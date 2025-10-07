@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<defaultSubscriptions xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="schema/oen-config-default-subscriptions.xsd">
+
+	<!-- Default Work Pools -->
+	<workPools>
+	</workPools>
+
+	<!-- Default Steps -->
+	<steps>
+
+		<step name="logDebug" type="Log">
+			<stepProperties>
+				<property name="level" value="debug" />
+			</stepProperties>
+		</step>
+
+		<step name="confirmAck" type="ConfirmAck" />
+
+	</steps>
+
+	<subscriptions>
+
+		<!-- 
+		<subscription event="SendAckException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="0" />
+				<property name="tryCount" value="1" />
+				<property name="multiSession" value="true" />
+				<property name="type" value="ComChannelListener" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logDebug" />
+				<stepRef name="confirmAck" />
+			</steps>
+		</subscription>
+		-->
+
+	</subscriptions>
+
+</defaultSubscriptions>

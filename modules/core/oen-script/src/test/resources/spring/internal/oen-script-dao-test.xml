@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+	<import resource="oen-dao-test.xml" />
+	<import resource="classpath:/META-INF/spring/oen-script-dao.xml" />
+
+	<bean id="testEnvObject" class="java.lang.String">
+		<constructor-arg value="test" />
+	</bean>
+
+	<bean id="scriptLoader" class="com.cerner.fsi.oen.script.loader.DaoScriptLoader">
+		<property name="scriptDao" ref="scriptDao" />
+		<property name="environmentObjects">
+			<map>
+				<entry key="testEnvObject" value-ref="testEnvObject" />
+			</map>
+		</property>
+		<property name="scriptCompiler">
+			<bean
+				class="com.cerner.fsi.oen.script.compiler.groovy.GroovyScriptCompiler" />
+		</property>
+	</bean>
+
+</beans>

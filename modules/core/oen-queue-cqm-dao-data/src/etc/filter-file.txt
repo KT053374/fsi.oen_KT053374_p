@@ -1,0 +1,12 @@
+# Poor Error Handling: Empty Catch Block
+# CqmListenerDo.java - Line 235
+08FDDA7E90D87B4387ECC255CDC1DD12
+
+# Poor Error Handling: Empty Catch Block
+# CqmListenerDo.java - Line 259
+E95ACCAD5133E01BE69FC4125BD198A8
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+

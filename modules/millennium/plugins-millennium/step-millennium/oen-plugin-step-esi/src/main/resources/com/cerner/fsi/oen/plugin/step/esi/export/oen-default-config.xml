@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<defaultSubscriptions xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="schema/oen-config-default-subscriptions.xsd">
+
+	<workPools>
+	</workPools>
+
+	<steps>
+
+		<step name="closeComChannel" type="CloseComChannel" />
+		<step name="delay" type="Delay" />
+		<step name="sendToEsi" type="SendToESI" />
+		<step name="logWarning" type="Log">
+			<stepProperties>
+				<property name="level" value="warning" />
+			</stepProperties>
+		</step>
+		<step name="logError" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+		<step name="logInfo" type="Log">
+			<stepProperties>
+				<property name="level" value="info" />
+			</stepProperties>
+		</step>
+
+	</steps>
+
+	<subscriptions>
+
+		<subscription event="EsiServerCallException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="0" />
+				<property name="tryCount" value="10" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+				<stepRef name="delay" />
+				<stepRef name="sendToEsi" />
+			</steps>
+		</subscription>
+		<subscription event="EsiServerCallException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="1" />
+				<property name="tryCount" value="10" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+				<stepRef name="delay" />
+				<stepRef name="sendToEsi" />
+			</steps>
+		</subscription>
+		<subscription event="EsiServerCallException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="2" />
+				<property name="tryCount" value="40" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+				<stepRef name="delay" />
+				<stepRef name="sendToEsi" />
+			</steps>
+		</subscription>
+		<subscription event="EsiServerCallException" broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="EsiInvalidContributorSystemException"
+			broadcast="true">
+			<subscriptionProperties>
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="EsiRequestTerminateException"
+			broadcast="true">
+			<subscriptionProperties>
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="EsiRequestResendException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="0" />
+				<property name="tryCount" value="1000" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logInfo" />
+				<stepRef name="delay" />
+				<stepRef name="sendToEsi" />
+			</steps>
+		</subscription>
+
+		<subscription event="EsiRequestResendException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+	</subscriptions>
+
+</defaultSubscriptions>

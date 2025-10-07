@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<srvxml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../csa/1215270_reply.xsd">
+   <srvdata>
+      <status>STRING</status>
+      <sub_statuses>
+         <sub_status_code>STRING</sub_status_code>
+         <sub_status_text>STRING</sub_status_text>
+      </sub_statuses>
+      <message_id>STRING</message_id>
+      <class>STRING</class>
+      <type>STRING</type>
+      <subtype>STRING</subtype>
+      <subtype_detail>STRING</subtype_detail>
+      <string_list>
+         <name>STRING</name>
+         <value>STRING</value>
+      </string_list>
+      <long_list>
+         <name>STRING</name>
+         <value>0</value>
+      </long_list>
+      <double_list>
+         <name>STRING</name>
+         <value>0.0</value>
+      </double_list>
+      <payload_encoding>STRING</payload_encoding>
+      <!-- The Blob has to be Base64 encoded -->
+      <payload>BLOB</payload>
+   </srvdata>
+</srvxml>

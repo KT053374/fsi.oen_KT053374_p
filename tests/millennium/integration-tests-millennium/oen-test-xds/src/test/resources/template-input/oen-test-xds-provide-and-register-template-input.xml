@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateInput xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="oen-template-plugin.xsd" template="XdsProvideAndRegisterOutbound">
+
+	<comChannel name="TestProvideAndRegisterOutbound" autostart="true">
+		<sourceEndpoints>
+			<endpoint />
+		</sourceEndpoints>
+		<destinationEndpoints>
+			<endpoint>
+				<connectionAdapter type="WebserviceClient">
+					<connectionProperties>
+						<property name="serviceName" value="DocumentRepository_Service" />
+						<property name="portName" value="DocumentRepository_Port_Soap12" />
+						<property name="endpointAddress"
+							value="http://localhost:9090/DocumentRepository_Service" />
+					</connectionProperties>
+				</connectionAdapter>
+			</endpoint>
+			<endpoint>
+				<connectionAdapter type="ComChannelContributor">
+					<connectionProperties>
+						<property name="channelName" value="TestXdsPixManagerQueryOutbound" />
+						<property name="channelType" value="XdsPixManagerQueryOutbound" />
+					</connectionProperties>
+				</connectionAdapter>
+			</endpoint>
+		</destinationEndpoints>
+	</comChannel>
+
+</templateInput>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+	<bean id="oenScriptManager" class="com.cerner.fsi.oen.script.manager.DaoScriptManager">
+		<property name="scriptDao" ref="scriptDao" />
+		<property name="scriptModel" ref="scriptModel" />
+	</bean>
+
+	<bean id="scriptModel" class="com.cerner.fsi.oen.script.model.LegacyScriptModel">
+		<property name="timeZoneRetriever" ref="timeZoneRetriever" />
+	</bean>
+
+	<bean id="oenScriptLoaderRegistry"
+		class="com.cerner.fsi.oen.script.loader.ScriptLoaderRegistryImpl">
+		<property name="scriptLoaders">
+			<map>
+				<entry key="groovy" value-ref="standardAggregateGroovyScriptLoader" />
+				<entry key="groovyDatabaseOnly" value-ref="standardDatabaseGroovyScriptLoader" />
+				<entry key="groovyFileOnly" value-ref="standardFileGroovyScriptLoader" />
+				<entry key="groovyDynamicFileOnly" value-ref="dynamicFileGroovyScriptLoader" />
+			</map>
+		</property>
+	</bean>
+
+	<bean id="timeZone" factory-bean="timeZoneRetriever"
+		factory-method="getTimeZone" />
+
+	<bean id="baseStandardGroovyScriptLoader" abstract="true">
+		<property name="environmentObjects">
+			<map merge="true">
+				<entry key="oenDataSource" value-ref="oenDataSource" />
+				<entry key="oenTimeZone" value-ref="timeZone" />
+				<entry key="oenIncrementerFactory" value-ref="oenIncrementerFactory" />
+			</map>
+		</property>
+		<property name="scriptCompiler">
+			<bean
+				class="com.cerner.fsi.oen.script.compiler.groovy.GroovyScriptCompiler" />
+		</property>
+	</bean>
+
+	<bean id="standardDatabaseGroovyScriptLoader" class="com.cerner.fsi.oen.script.loader.DaoScriptLoader"
+		parent="baseStandardGroovyScriptLoader">
+		<property name="environmentObjects">
+			<map merge="true">
+			</map>
+		</property>
+		<property name="scriptDao" ref="scriptDao" />
+	</bean>
+
+	<bean id="standardFileGroovyScriptLoader" class="com.cerner.fsi.oen.script.loader.FileScriptLoader"
+		parent="baseStandardGroovyScriptLoader">
+		<property name="scriptDir" value="/scripts/groovy/" />
+		<property name="environmentObjects">
+			<map merge="true">
+			</map>
+		</property>
+	</bean>
+
+	<bean id="standardAggregateGroovyScriptLoader" class="com.cerner.fsi.oen.script.loader.AggregateScriptLoader"
+		parent="baseStandardGroovyScriptLoader">
+		<property name="scriptLoaders">
+			<list>
+				<!-- <ref bean="standardDatabaseGroovyScriptLoader" /> -->
+				<ref bean="standardFileGroovyScriptLoader" />
+			</list>
+		</property>
+		<property name="environmentObjects">
+			<map merge="true">
+			</map>
+		</property>
+	</bean>
+
+	<bean id="dynamicFileGroovyScriptLoader" class="com.cerner.fsi.oen.script.loader.OsgiFileScriptLoader"
+		parent="baseStandardGroovyScriptLoader">
+		<property name="scriptDir" value="/scripts/" />
+		<property name="enableFind" value="true" />
+		<property name="resourceDiscoverer" ref="resourceDiscoverer" />
+		<property name="environmentObjects">
+			<map merge="true">
+			</map>
+		</property>
+	</bean>
+
+	<!-- Global Context Exports -->
+
+	<bean id="oenGlobalContextExporter"
+		class="com.cerner.fsi.oen.common.context.OenGlobalContextExporter"
+		init-method="init" destroy-method="destroy">
+		<property name="exportedObjects">
+			<util:map>
+				<entry value-ref="oenScriptLoaderRegistry">
+					<key>
+						<util:constant
+							static-field="com.cerner.fsi.oen.script.loader.ScriptLoaderRegistry.SCRIPT_LOADER_REGISTRY_NAME" />
+					</key>
+				</entry>
+			</util:map>
+		</property>
+	</bean>
+
+</beans>

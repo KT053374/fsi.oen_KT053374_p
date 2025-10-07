@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+   <!-- Describes how to generate the xml schemas/templates for CSAs. 
+      
+      The CSAGenerate element follows a hierarchical format allowing defaults for SchemaPackage and TemplatePackage to be set at multiple levels: 
+      CSAGenerate -> CSAGenerateProject -> CSA -> CSAProject -> Message -> MessageProject. Entries at lower levels will override the entries at higher levels. 
+      
+      The *Project" elements follow a hierarchical format allowing defaults to be set at multiple levels: CSAGenerateProject -> CSAProject -> MessageProject.       
+      If any entries exist at lower levels, the higher level entries are ignored rather than combined with the lower entries. For example, if there is one 
+      CSAGenerateProject entry but two CSAProject entries, the CSAGenerateProject entry will be ignored and only the CSAProject entries will be honored.
+   -->
+   <xs:element name="CSAGenerate">
+      <xs:complexType>
+         <xs:sequence>
+            <xs:element name="RequestGenerateOptions" minOccurs="0">
+               <xs:complexType>
+                  <xs:sequence>
+                     <xs:element name="DatesAreNillable" type="xs:boolean" minOccurs="0" />
+                     <xs:element name="ListsAreOptional" type="xs:boolean" minOccurs="0" />
+                     <xs:element name="StructsAreOptional" type="xs:boolean" minOccurs="0" />
+                  </xs:sequence>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="ReplyGenerateOptions" minOccurs="0">
+               <xs:complexType>
+                  <xs:sequence>
+                     <xs:element name="DatesAreNillable" type="xs:boolean" minOccurs="0" />
+                     <xs:element name="ListsAreOptional" type="xs:boolean" minOccurs="0" />
+                     <xs:element name="StructsAreOptional" type="xs:boolean" minOccurs="0" />
+                  </xs:sequence>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="SchemaPackage" minOccurs="0">
+               <!-- SchemaPackage: Package where the xml schema files for all messages defined in this file should be generated. -->
+               <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                     <xs:minLength value="12" />
+                  </xs:restriction>
+               </xs:simpleType>
+            </xs:element>
+            <xs:element name="TemplatePackage" minOccurs="0">
+               <!-- TemplatePackage: Package where the xml template files for all messages defined in this file should be generated. -->
+               <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                     <xs:minLength value="12" />
+                  </xs:restriction>
+               </xs:simpleType>
+            </xs:element>
+            <xs:element name="CSAGenerateProject" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:sequence>
+                     <xs:element name="Name">
+                        <xs:simpleType>
+                           <xs:restriction base="xs:string">
+                              <xs:minLength value="1" />
+                           </xs:restriction>
+                        </xs:simpleType>
+                     </xs:element>
+                     <xs:element name="SchemaPackage" minOccurs="0">
+                        <!-- SchemaPackage: Package where the xml schema files for all messages defined in this file should be generated for this project. -->
+                        <xs:simpleType>
+                           <xs:restriction base="xs:string">
+                              <xs:minLength value="12" />
+                           </xs:restriction>
+                        </xs:simpleType>
+                     </xs:element>
+                     <xs:element name="TemplatePackage" minOccurs="0">
+                        <!-- TemplatePackage: Package where the xml template files for all messages defined in this file should be generated for this project. -->
+                        <xs:simpleType>
+                           <xs:restriction base="xs:string">
+                              <xs:minLength value="12" />
+                           </xs:restriction>
+                        </xs:simpleType>
+                     </xs:element>
+                  </xs:sequence>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="CSA" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:sequence>
+                     <xs:element name="Name">
+                        <!-- Name: Fully-qualified name of the csa file without the file extension. -->
+                        <xs:simpleType>
+                           <xs:restriction base="xs:string">
+                              <xs:minLength value="1" />
+                           </xs:restriction>
+                        </xs:simpleType>
+                     </xs:element>
+                     <xs:element name="SchemaPackage" minOccurs="0">
+                        <!-- SchemaPackage: Package where the xml schema files for all messages defined in this CSA should be generated. -->
+                        <xs:simpleType>
+                           <xs:restriction base="xs:string">
+                              <xs:minLength value="12" />
+                           </xs:restriction>
+                        </xs:simpleType>
+                     </xs:element>
+                     <xs:element name="TemplatePackage" minOccurs="0">
+                        <!-- TemplatePackage: Package where the xml template files for all messages defined in this CSA should be generated. -->
+                        <xs:simpleType>
+                           <xs:restriction base="xs:string">
+                              <xs:minLength value="12" />
+                           </xs:restriction>
+                        </xs:simpleType>
+                     </xs:element>
+                     <xs:element name="CSAProject" minOccurs="0" maxOccurs="unbounded">
+                        <xs:complexType>
+                           <xs:sequence>
+                              <xs:element name="Name">
+                                 <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                       <xs:minLength value="1" />
+                                    </xs:restriction>
+                                 </xs:simpleType>
+                              </xs:element>
+                              <xs:element name="SchemaPackage" minOccurs="0">
+                                 <!-- SchemaPackage: Package where the xml schema files for all messages defined in this CSA should be generated for this project. -->
+                                 <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                       <xs:minLength value="12" />
+                                    </xs:restriction>
+                                 </xs:simpleType>
+                              </xs:element>
+                              <xs:element name="TemplatePackage" minOccurs="0">
+                                 <!-- TemplatePackage: Package where the xml template files for all messages defined in this CSA should be generated for this project. -->
+                                 <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                       <xs:minLength value="12" />
+                                    </xs:restriction>
+                                 </xs:simpleType>
+                              </xs:element>
+                           </xs:sequence>
+                        </xs:complexType>
+                     </xs:element>
+                     <xs:element name="Message" maxOccurs="unbounded">
+                        <xs:complexType>
+                           <xs:sequence>
+                              <xs:element name="Id">
+                                 <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                       <xs:minLength value="1" />
+                                    </xs:restriction>
+                                 </xs:simpleType>
+                              </xs:element>
+                              <xs:element name="SchemaPackage" minOccurs="0">
+                                 <!-- SchemaPackage: Package where the xml schema file for this message should be generated. -->
+                                 <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                       <xs:minLength value="12" />
+                                    </xs:restriction>
+                                 </xs:simpleType>
+                              </xs:element>
+                              <xs:element name="TemplatePackage" minOccurs="0">
+                                 <!-- TemplatePackage: Package where the xml template file for this message should be generated. -->
+                                 <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                       <xs:minLength value="12" />
+                                    </xs:restriction>
+                                 </xs:simpleType>
+                              </xs:element>
+                              <xs:element name="MessageProject" minOccurs="0" maxOccurs="unbounded">
+                                 <xs:complexType>
+                                    <xs:sequence>
+                                       <xs:element name="Name">
+                                          <xs:simpleType>
+                                             <xs:restriction base="xs:string">
+                                                <xs:minLength value="1" />
+                                             </xs:restriction>
+                                          </xs:simpleType>
+                                       </xs:element>
+                                       <xs:element name="SchemaPackage" minOccurs="0">
+                                          <!-- SchemaPackage: Package where the xml schema file for this message should be generated for this project. -->
+                                          <xs:simpleType>
+                                             <xs:restriction base="xs:string">
+                                                <xs:minLength value="12" />
+                                             </xs:restriction>
+                                          </xs:simpleType>
+                                       </xs:element>
+                                       <xs:element name="TemplatePackage" minOccurs="0">
+                                          <!-- TemplatePackage: Package where the xml template file for this message should be generated for this project. -->
+                                          <xs:simpleType>
+                                             <xs:restriction base="xs:string">
+                                                <xs:minLength value="12" />
+                                             </xs:restriction>
+                                          </xs:simpleType>
+                                       </xs:element>
+                                    </xs:sequence>
+                                 </xs:complexType>
+                              </xs:element>
+                           </xs:sequence>
+                        </xs:complexType>
+                     </xs:element>
+                  </xs:sequence>
+               </xs:complexType>
+            </xs:element>
+         </xs:sequence>
+      </xs:complexType>
+   </xs:element>
+</xs:schema>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<srvxml>
+   <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="srvxml">
+         <xs:complexType>
+            <xs:sequence>
+               <xs:element name="srvdata">
+                  <xs:complexType>
+                     <xs:sequence>
+                        <xs:element name="host" type="xs:string"/>
+                        <xs:element name="port_range_low" type="xs:int"/>
+                        <xs:element name="port_range_high" type="xs:int"/>
+                        <xs:element name="scan_strategy" type="xs:short"/>
+                        <xs:element name="max_available" type="xs:short"/>
+                        <xs:element name="port_infos" maxOccurs="unbounded">
+                           <xs:complexType>
+                              <xs:sequence>
+                                 <xs:element name="port" type="xs:int"/>
+                                 <xs:element name="status" type="xs:string"/>
+                              </xs:sequence>
+                           </xs:complexType>
+                        </xs:element>
+                     </xs:sequence>
+                  </xs:complexType>
+               </xs:element>
+            </xs:sequence>
+         </xs:complexType>
+      </xs:element>
+   </xs:schema>
+   <srvdata>
+      <host>STRING</host>
+      <port_range_low>0</port_range_low>
+      <port_range_high>0</port_range_high>
+      <scan_strategy>0</scan_strategy>
+      <max_available>0</max_available>
+      <port_infos>
+         <port>0</port>
+         <status>STRING</status>
+      </port_infos>
+   </srvdata>
+</srvxml>

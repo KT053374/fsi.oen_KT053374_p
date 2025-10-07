@@ -1,0 +1,16 @@
+# System Information Leak: Internal
+# DaoMessageLogger.java - Line 118
+CC02585351B50427B00A420E193F927D
+
+# System Information Leak: Internal
+# DaoMessageLogger.java - Line 137
+CC02585351B50427B00A420E193F927E
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# DaoMessageLogger.java - Line 152
+CC02585351B50427B00A420E193F927F
+

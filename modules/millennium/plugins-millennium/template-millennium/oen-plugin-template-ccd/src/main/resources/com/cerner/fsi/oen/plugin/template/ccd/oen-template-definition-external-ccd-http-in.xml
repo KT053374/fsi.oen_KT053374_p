@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="urn:cerner:fsi:oen" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="oen-template-plugin.xsd">
+
+	<workPools>
+	</workPools>
+
+	<steps>
+
+		<step name="logError" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+
+		<step name="failMessage" type="FailMessage" />
+
+		<step name="skipMessage" type="SkipMessage" />
+
+	</steps>
+
+	<comChannel type="CcdAcceptInbound" autostart="true">
+
+		<router type="RoundRobin" />
+
+		<sourceEndpoints>
+			<endpoint type="Source" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="true" />
+				</endpointProperties>
+				<connectionAdapter type="HttpServer" />
+				<protocol type="Http" />
+				<subscriptions>
+					<subscription event="MessageReceivedEvent">
+						<steps>
+							<step type="Audit" />
+						</steps>
+					</subscription>
+				</subscriptions>
+			</endpoint>
+		</sourceEndpoints>
+
+		<destinationEndpoints>
+			<endpoint type="Destination" min="1" max="1">
+				<endpointProperties>
+					<property name="acknowledgmentDriven" value="false" />
+				</endpointProperties>
+				<connectionAdapter type="LegacyComserver" />
+				<protocol type="Null" />
+			</endpoint>
+		</destinationEndpoints>
+		<subscriptions>
+
+			<subscription event="MessageFlowEvent" broadcast="true">
+				<steps>
+
+					<step type="ValidateXmlNamespace">
+						<stepProperties>
+							<property name="validNamespaces" value="urn:astm-org:CCR,urn:hl7-org:v3" />
+							<property name="namespaceMessageClassMappings" value="CCR,CDA" />
+						</stepProperties>
+					</step>
+
+					<step type="AppendMessageContextXml" />
+
+					<step type="Route" />
+
+				</steps>
+			</subscription>
+
+			<subscription event="InvalidXmlNamespaceException">
+				<subscriptionProperties>
+					<property name="severityLevel" value="0" />
+					<property name="tryCount" value="1" />
+				</subscriptionProperties>
+				<steps>
+					<stepRef name="logError" />
+					<stepRef name="failMessage" />
+					<stepRef name="skipMessage" />
+				</steps>
+			</subscription>
+
+		</subscriptions>
+	</comChannel>
+
+</template>

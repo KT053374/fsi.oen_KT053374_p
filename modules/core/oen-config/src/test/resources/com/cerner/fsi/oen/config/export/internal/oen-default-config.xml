@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<defaultSubscriptions xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="schema/oen-config-default-subscriptions.xsd">
+
+	<!--  Default Work Pools -->
+	<workPools>
+		<workPool name="workPool1" corePoolSize="1" />
+		<workPool name="workPool2" corePoolSize="2" />
+		<workPool name="workPool3" corePoolSize="3" />
+	</workPools>
+
+	<!-- Default Steps -->
+	<steps>
+
+		<step name="step1" type="SimpleTestStep" />
+		<step name="step2" type="SimpleTestStep" />
+		<step name="step3" type="SimpleTestStep">
+			<stepProperties>
+				<property name="prop" value="testStep3Prop" />
+			</stepProperties>
+		</step>
+
+	</steps>
+
+	<!-- Default Subscriptions -->
+	<subscriptions>
+
+		<subscription event="TestEvent">
+			<steps>
+				<stepRef name="step1" workPool="workPool1" />
+				<stepRef name="step2" />
+			</steps>
+		</subscription>
+
+	</subscriptions>
+
+</defaultSubscriptions>

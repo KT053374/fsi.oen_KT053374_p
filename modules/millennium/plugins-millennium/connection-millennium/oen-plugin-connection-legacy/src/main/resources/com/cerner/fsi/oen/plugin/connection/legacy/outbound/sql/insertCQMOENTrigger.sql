@@ -1,0 +1,27 @@
+insert into cqm_oeninterface_tr_1
+(
+	active_ind,
+	create_dt_tm,
+	debug_ind,
+	last_retry_dt_tm,
+	listener_id,
+	l_r_process_status_flag,
+	l_r_trigger_status_text,
+	message_sequence,
+	number_of_retries,
+	priority,
+	process_start_dt_tm,
+	process_status_flag,
+	process_stop_dt_tm,
+	queue_id,
+	schedule_dt_tm,
+	trigger_id,
+	trigger_status_text,
+	verbosity_flag,
+	updt_dt_tm,
+	updt_id,
+	updt_task,
+	updt_cnt,
+	updt_applctx
+)
+values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<context xmlns="urn:cerner:fsi:oen" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="oen-config-import.xsd" name="testContext">
+
+	<workPools>
+		<workPool name="testWorkPool1" corePoolSize="1" />
+		<workPool name="testWorkPool2" corePoolSize="2" />
+		<workPool name="testWorkPool3" corePoolSize="3" />
+	</workPools>
+
+	<steps>
+
+		<step name="testStep" type="SimpleTestStep" />
+
+		<step name="testStep1" type="SimpleTestStep">
+			<stepProperties>
+				<property name="prop" value="testStep1Prop" />
+			</stepProperties>
+		</step>
+
+		<step name="testStep2" type="InvalidStep">
+			<stepProperties>
+			</stepProperties>
+		</step>
+
+		<step name="testStep3" type="SimpleTestStep">
+			<stepProperties>
+				<property name="prop" value="testStep3Prop" />
+			</stepProperties>
+		</step>
+
+		<step name="testStep4" type="SimpleTestStep">
+			<stepProperties>
+				<property name="prop" value="testStep4Prop" />
+			</stepProperties>
+		</step>
+
+	</steps>
+
+	<endpoints>
+
+		<endpoint name="sourceEndpoint1" type="Source">
+			<connectionAdapter type="StringListTestConnectionAdapter" />
+			<protocol type="SimpleTestProtocol" />
+			<subscriptions></subscriptions>
+		</endpoint>
+
+		<endpoint name="destinationEndpoint1" type="Destination">
+			<endpointProperties>
+				<property name="acknowledgmentDriven" value="false" />
+			</endpointProperties>
+			<connectionAdapter type="StringListTestConnectionAdapter" />
+			<protocol type="SimpleTestProtocol" />
+			<subscriptions>
+				<subscription event="ConnectTestEvent">
+					<steps>
+						<stepRef name="testStep1" />
+						<stepRef name="testStep2" />
+					</steps>
+				</subscription>
+			</subscriptions>
+		</endpoint>
+
+		<endpoint name="sourceEndpoint2" type="Source">
+			<connectionAdapter type="StringListTestConnectionAdapter" />
+			<protocol type="SimpleTestProtocol" />
+			<subscriptions></subscriptions>
+		</endpoint>
+
+		<endpoint name="destinationEndpoint2" type="Destination">
+			<connectionAdapter type="StringListTestConnectionAdapter" />
+			<protocol type="SimpleTestProtocol" />
+			<subscriptions></subscriptions>
+		</endpoint>
+
+	</endpoints>
+
+	<comChannels>
+
+		<comChannel name="channel1" autostart="true">
+			<sourceEndpoints>
+				<endpointRef name="sourceEndpoint1" />
+			</sourceEndpoints>
+			<destinationEndpoints>
+				<endpointRef name="destinationEndpoint1" />
+			</destinationEndpoints>
+			<router type="SimpleTestRouter">
+			</router>
+			<subscriptions>
+				<subscription event="ProcessTestEvent">
+					<steps>
+						<stepRef name="testStep1" workPool="testWorkPool1" />
+						<stepRef name="testStep2" workPool="testWorkPool2" />
+					</steps>
+				</subscription>
+			</subscriptions>
+		</comChannel>
+
+		<comChannel name="channel2" autostart="false">
+			<sourceEndpoints>
+				<endpointRef name="sourceEndpoint2" />
+			</sourceEndpoints>
+			<destinationEndpoints>
+				<endpointRef name="destinationEndpoint2" />
+			</destinationEndpoints>
+			<router type="SimpleTestRouter">
+			</router>
+			<subscriptions>
+				<subscription event="ProcessTestEvent">
+					<steps>
+						<stepRef name="testStep3" workPool="testWorkPool3" />
+						<stepRef name="testStep4" />
+					</steps>
+				</subscription>
+			</subscriptions>
+		</comChannel>
+
+	</comChannels>
+
+</context>

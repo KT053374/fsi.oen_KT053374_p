@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:osgi="http://www.springframework.org/schema/osgi"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd
+		http://www.springframework.org/schema/osgi http://www.springframework.org/schema/osgi/spring-osgi.xsd">
+
+	<context:property-placeholder
+		location="osgibundle:oen-setup-millennium-common.properties" />
+
+	<!-- Exported Services -->
+
+	<osgi:service ref="timeZoneRetriever"
+		interface="com.cerner.fsi.oen.common.util.TimeZoneRetriever" />
+
+	<osgi:service ref="millenniumInfo"
+		interface="com.cerner.fsi.oen.millennium.common.MillenniumInfo" />
+
+	<osgi:service ref="oenProfiler"
+		interface="com.cerner.fsi.oen.common.performance.OenProfiler" />
+
+</beans>

@@ -1,0 +1,56 @@
+# J2EE Bad Practices: JVM Termination
+# BaseOenComService.java - Line 61
+368CC2596DA02A06A60CA8D59A63BB61
+
+# Setting Manipulation
+# OenEjs.java - Line 628
+3A3479714372F8799AD332375F583C43
+
+# System Information Leak
+# OenControl.java - Line 92
+6F6D42666512AE1801FE307AE9F90C21
+
+# System Information Leak
+# OenEjs.java - Line 319
+708E02C80B46AFABE6E05BDFD4DB98BF
+
+# Poor Error Handling: Empty Catch Block
+# OenEjs.java - Line 706
+7A81DBFDB7F4A0A142866CD0E3A3D5BE
+
+# Poor Error Handling: Empty Catch Block
+# OenEjs.java - Line 676
+806015E7DA05F7C2408EBC901309BEF4
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak
+# OenAgent.java - Line 42
+874374181D2AEB13294D619A76F5CE78
+
+# System Information Leak
+# OenEjs.java - Line 281
+A74DF02ACCE91A061672DE6FE18527B5
+
+# System Information Leak
+# BaseOenComService.java - Line 58
+A20D38A8F2DBAA9BD3AFCFDDC2603DAC
+
+# J2EE Bad Practices: JVM Termination
+# OenAgent.java - Line 45
+9746F1A4131027B5117B9D1E94763B94
+
+# J2EE Bad Practices: JVM Termination
+# OenControl.java - Line 95
+C1B61540939B9B658DB063165A291423
+
+# System Information Leak
+# OenEjs.java - Line 257
+A74DF02ACCE91A061672DE6FE18527B6
+
+# J2EE Bad Practices: JVM Termination
+# OenEjs.java - Line 606
+DE3E4FB721D7D63ABD731A8262C5C6C7
+

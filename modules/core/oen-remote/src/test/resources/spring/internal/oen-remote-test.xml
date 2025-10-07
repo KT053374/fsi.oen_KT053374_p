@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+	<bean id="testConfigPropertyPlaceholder"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="location" value="classpath:/spring/internal/oen-setup-test-remote.properties" />
+		<property name="ignoreUnresolvablePlaceholders" value="true" />
+	</bean>
+
+	<!-- Discovery RMI Registry 1 -->
+	<bean id="discoveryRmiRegistry" class="org.springframework.remoting.rmi.RmiRegistryFactoryBean">
+		<property name="port" value="${oen.remote.discovery.rmi1.port}" />
+		<property name="alwaysCreate" value="true" />
+	</bean>
+
+	<!-- Discovery RMI Registry 2 -->
+	<bean id="discoveryRmiRegistry2" class="org.springframework.remoting.rmi.RmiRegistryFactoryBean">
+		<property name="port" value="${oen.remote.discovery.rmi2.port}" />
+		<property name="alwaysCreate" value="true" />
+	</bean>
+
+	<!-- RMI Registry 1 -->
+	<alias alias="rmiRegistry1" name="discoveryRmiRegistry" />
+
+	<!-- RMI Registry 2 -->
+	<bean id="rmiRegistry2" class="org.springframework.remoting.rmi.RmiRegistryFactoryBean">
+		<property name="port" value="${oen.remote.rmi2.port}" />
+		<property name="alwaysCreate" value="true" />
+	</bean>
+
+	<!-- RMI Registry 3 -->
+	<bean id="rmiRegistry3" class="org.springframework.remoting.rmi.RmiRegistryFactoryBean">
+		<property name="port" value="${oen.remote.rmi3.port}" />
+		<property name="alwaysCreate" value="true" />
+	</bean>
+
+	<!-- RMI Registry 4 -->
+	<alias alias="rmiRegistry4" name="discoveryRmiRegistry2" />
+
+	<!-- Discovery Registry Factory 1 -->
+	<bean id="discoveryRegistryFactory1" class="com.cerner.fsi.oen.remote.DiscoveryRegistryFactoryImpl">
+		<property name="remoteHost" value="${oen.remote.discovery.rmi1.host}" />
+		<property name="remotePort" value="${oen.remote.discovery.rmi1.port}" />
+		<property name="registryInfoLookup" ref="registryInfoLookup" />
+	</bean>
+
+	<!-- Discovery Registry Factory 2 -->
+	<bean id="discoveryRegistryFactory2" class="com.cerner.fsi.oen.remote.DiscoveryRegistryFactoryImpl">
+		<property name="remoteHost" value="${oen.remote.discovery.rmi2.host}" />
+		<property name="remotePort" value="${oen.remote.discovery.rmi2.port}" />
+	</bean>
+
+	<bean id="remotingManagers" class="com.cerner.fsi.oen.remote.test.RemotingManagerGroup">
+		<property name="remotingManagers">
+			<util:list>
+
+				<!-- Remoting Manager 1 -->
+				<bean class="com.cerner.fsi.oen.remote.RemotingManagerImpl">
+					<property name="localRegistry" ref="rmiRegistry1" />
+					<property name="localRemotePort" value="${oen.remote.rmi1.port}" />
+					<property name="discoveryRegistryFactory" ref="discoveryRegistryFactory1" />
+				</bean>
+
+				<!-- Remoting Manager 2 -->
+				<bean id="remotingManager2" class="com.cerner.fsi.oen.remote.RemotingManagerImpl">
+					<property name="localRegistry" ref="rmiRegistry2" />
+					<property name="localRemotePort" value="${oen.remote.rmi2.port}" />
+					<property name="discoveryRegistryFactory" ref="discoveryRegistryFactory1" />
+				</bean>
+
+				<!-- Remoting Manager 3 -->
+				<bean id="remotingManager3" class="com.cerner.fsi.oen.remote.RemotingManagerImpl">
+					<property name="localRegistry" ref="rmiRegistry3" />
+					<property name="localRemotePort" value="${oen.remote.rmi3.port}" />
+					<property name="discoveryRegistryFactory" ref="discoveryRegistryFactory1" />
+				</bean>
+
+				<!-- Remoting Manager 4 -->
+				<bean id="remotingManager4" class="com.cerner.fsi.oen.remote.RemotingManagerImpl">
+					<property name="localRegistry" ref="rmiRegistry4" />
+					<property name="localRemotePort" value="${oen.remote.rmi4.port}" />
+					<property name="discoveryRegistryFactory" ref="discoveryRegistryFactory2" />
+				</bean>
+
+				<!-- Remoting Manager 5 -->
+				<bean id="remotingManager5" class="com.cerner.fsi.oen.remote.RemotingManagerImpl">
+					<property name="discoveryRegistryFactory" ref="discoveryRegistryFactory2" />
+				</bean>
+
+			</util:list>
+		</property>
+	</bean>
+	
+	<bean id="registryInfoLookup" class="com.cerner.fsi.oen.remote.test.MockRegistryInfoLookup">
+		<property name="remotingManagerGroup" ref="remotingManagers" />
+	</bean>
+
+</beans>

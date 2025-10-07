@@ -1,0 +1,929 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<defaultSubscriptions xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="schema/oen-config-default-subscriptions.xsd">
+
+	<!-- Default Work Pools -->
+	<workPools>
+		<workPool name="connect" />
+		<workPool name="receive" />
+		<workPool name="select" />
+		<workPool name="process" />
+		<workPool name="ack" />
+		<workPool name="recover" />
+	</workPools>
+
+	<!-- Default Steps -->
+	<steps>
+
+		<!-- Connection Steps -->
+		<step name="connect" type="Connect" />
+		<step name="disconnect" type="Disconnect" />
+		<step name="resetConnection" type="ResetConnection" />
+		<step name="closeConversation" type="CloseConversation" />
+
+		<!-- Transaction Steps -->
+		<step name="beginNewTx" type="Transaction">
+			<stepProperties>
+				<property name="propagateNew" value="true" />
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="beginTx" type="Transaction">
+			<stepProperties>
+				<property name="phase" value="begin" />
+			</stepProperties>
+		</step>
+		<step name="commitTx" type="Transaction">
+			<stepProperties>
+				<property name="phase" value="commit" />
+			</stepProperties>
+		</step>
+		<step name="rollbackTx" type="Transaction">
+			<stepProperties>
+				<property name="phase" value="rollback" />
+			</stepProperties>
+		</step>
+		<step name="rollbackRootTx" type="Transaction">
+			<stepProperties>
+				<property name="phase" value="rollback" />
+				<property name="root" value="true" />
+			</stepProperties>
+		</step>
+
+		<!-- Comchannel Steps -->
+		<step name="closeComChannel" type="CloseComChannel" />
+		<step name="openComChannel" type="OpenComChannel" />
+
+		<step name="delay" type="Delay" />
+		<step name="shortDelay" type="Delay">
+			<stepProperties>
+				<property name="time" value="500" />
+				<property name="severityMultiplier" value="2" />
+			</stepProperties>
+		</step>
+
+		<step name="logError" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+		<step name="logWarning" type="Log">
+			<stepProperties>
+				<property name="level" value="error" />
+			</stepProperties>
+		</step>
+
+		<step name="receiveAck" type="ReceiveAck" />
+		<step name="confirmAck" type="ConfirmAck" />
+		<step name="cancelAck" type="CancelAck" />
+		<step name="sendAck" type="SendAck" />
+
+		<step name="resendMessage" type="ResendMessage" />
+		<step name="failMessage" type="FailMessage" />
+
+		<step name="route" type="Route" />
+
+	</steps>
+
+	<!-- Default Subscriptions -->
+	<subscriptions>
+
+		<!-- Endpoint Events -->
+
+		<subscription event="ConnectEvent" broadcast="true">
+			<steps>
+			</steps>
+		</subscription>
+
+		<subscription event="DisconnectEvent" broadcast="true">
+			<steps>
+			</steps>
+		</subscription>
+
+		<!-- Endpoint Exceptions -->
+
+		<!-- An activate connection exception should close the channel(s) that 
+			rely on the endpoint. -->
+		<subscription event="ActivateConnectionAdapterException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<!-- An acquire connection exception should close the channel(s) that rely 
+			on the endpoint. -->
+		<subscription event="AcquireConnectionException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<!-- A prepare connection exception should asynchronously run the reset 
+			connection recovery plan (below). -->
+		<subscription event="PrepareConnectionException"
+					  broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="0" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="resetConnection" workPool="recover" />
+			</steps>
+		</subscription>
+		<subscription event="PrepareConnectionException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="resetConnection" workPool="recover" />
+			</steps>
+		</subscription>
+		<subscription event="PrepareConnectionException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<!-- A prepare connection timeout exception should log an error. -->
+		<subscription event="PrepareConnectionTimeoutException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+			</steps>
+		</subscription>
+
+		<!-- Reset connection exceptions will result in a connection reset being 
+			retried with a parabolic delay between attempts. The delay will increase 
+			as the severity level increases, eventually shutting down all of the channels 
+			associated with the connection's endpoint after a long period. -->
+		<subscription event="ResetConnectionException" broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="0" />
+				<property name="tryCount" value="10" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="delay" />
+				<stepRef name="resetConnection" />
+			</steps>
+		</subscription>
+		<subscription event="ResetConnectionException" broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="1" />
+				<property name="tryCount" value="48" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="delay" />
+				<stepRef name="resetConnection" />
+			</steps>
+		</subscription>
+		<subscription event="ResetConnectionException" broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="2" />
+				<property name="tryCount" value="1200" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="delay" />
+				<stepRef name="resetConnection" />
+			</steps>
+		</subscription>
+		<subscription event="ResetConnectionException" broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<!-- Connection Events -->
+
+		<!-- none -->
+
+		<!-- Connection Exceptions -->
+
+		<!-- A connect exception should asynchronously disconnect. -->
+		<subscription event="ConnectException" broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="disconnect" workPool="recover" />
+			</steps>
+		</subscription>
+
+		<!-- Disconnect exceptions will result in a few immediate attempts with 
+			a short delay, followed by a few more attempts with a longer delay, then 
+			finally giving up. (Note: the recovery plan will run in a separate thread 
+			to maximize shutdown speed.) -->
+		<subscription event="DisconnectException" broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="0" />
+				<property name="tryCount" value="5" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="shortDelay" />
+				<stepRef name="disconnect" workPool="recover" />
+			</steps>
+		</subscription>
+		<subscription event="DisconnectException" broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="1" />
+				<property name="tryCount" value="5" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="shortDelay" />
+				<stepRef name="disconnect" />
+			</steps>
+		</subscription>
+		<subscription event="DisconnectException" broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+			</steps>
+		</subscription>
+
+		<!-- Conversation Level Events -->
+
+		<!-- A connection established event by default does nothing. -->
+		<subscription event="ConnectionEstablishedEvent"
+			broadcast="true">
+			<steps>
+			</steps>
+		</subscription>
+
+		<!-- Conversation Level Exceptions -->
+
+		<!-- Open conversation exceptions for connection adapters that support 
+			only a singleton connection session should be closed and the connection adapter 
+			reset. -->
+		<subscription event="OpenConversationException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="multiSession" value="false" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="closeConversation" />
+				<stepRef name="resetConnection" workPool="recover" />
+			</steps>
+		</subscription>
+
+		<!-- Open conversation exceptions for connection adapters that support 
+			multiple connection sessions should be closed but the connection adapter 
+			should not be reset. -->
+		<subscription event="OpenConversationException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="multiSession" value="true" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeConversation" workPool="recover" />
+			</steps>
+		</subscription>
+
+		<!-- Read conversation exceptions for connection adapters that support 
+			only a singleton connection session should be closed and the connection adapter 
+			reset. -->
+		<subscription event="ReadException" broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="multiSession" value="false" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeConversation" />
+				<stepRef name="resetConnection" workPool="recover" />
+			</steps>
+		</subscription>
+
+		<!-- Read conversation exceptions for connection adapters that support 
+			multiple connection sessions should be closed but the connection adapter 
+			should not be reset. -->
+		<subscription event="ReadException" broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="multiSession" value="true" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeConversation" workPool="recover" />
+			</steps>
+		</subscription>
+
+		<!-- Write conversation exceptions for connection adapters that support 
+			only a singleton connection session should be closed and the connection adapter 
+			reset. -->
+		<subscription event="WriteException" broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="multiSession" value="false" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeConversation" />
+				<stepRef name="resetConnection" workPool="recover" />
+			</steps>
+		</subscription>
+
+		<!-- Write conversation exceptions for connection adapters that support 
+			multiple connection sessions should be closed but the connection adapter 
+			should not be reset. -->
+		<subscription event="WriteException" broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="multiSession" value="true" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeConversation" workPool="recover" />
+			</steps>
+		</subscription>
+
+		<!-- Close conversation timeout exceptions will result in a few immediate 
+			attempts with a short delay, followed by a few more attempts with a longer 
+			delay, then finally a connection reset if it is not multi-session or if nothing 
+			else works. -->
+		<subscription event="CloseConversationTimeoutException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="0" />
+				<property name="tryCount" value="5" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="shortDelay" />
+				<stepRef name="closeConversation" workPool="recover" />
+			</steps>
+		</subscription>
+		<subscription event="CloseConversationTimeoutException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="1" />
+				<property name="tryCount" value="5" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="shortDelay" />
+				<stepRef name="closeConversation" workPool="recover" />
+			</steps>
+		</subscription>
+		<subscription event="CloseConversationTimeoutException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+				<property name="multiSession" value="false" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="resetConnection" workPool="recover" />
+			</steps>
+		</subscription>
+		<subscription event="CloseConversationTimeoutException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+			</steps>
+		</subscription>
+
+		<!-- Close conversation exceptions will result in a few immediate attempts 
+			with a short delay, followed by a few more attempts with a longer delay, 
+			then finally a connection reset if it is not multi-session or if nothing 
+			else works. -->
+		<subscription event="CloseConversationException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="0" />
+				<property name="tryCount" value="5" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="shortDelay" />
+				<stepRef name="closeConversation" workPool="recover" />
+			</steps>
+		</subscription>
+		<subscription event="CloseConversationException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="1" />
+				<property name="tryCount" value="5" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="shortDelay" />
+				<stepRef name="closeConversation" workPool="recover" />
+			</steps>
+		</subscription>
+		<subscription event="CloseConversationException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+				<property name="multiSession" value="false" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="resetConnection" workPool="recover" />
+			</steps>
+		</subscription>
+		<subscription event="CloseConversationException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+			</steps>
+		</subscription>
+
+		<!-- Message Events -->
+
+		<subscription event="MessageReceivedEvent" broadcast="true">
+			<steps>
+			</steps>
+		</subscription>
+
+		<subscription event="MessageSentEvent">
+			<subscriptionProperties>
+				<property name="acknowledgable" value="false" />
+			</subscriptionProperties>
+			<steps>
+			</steps>
+		</subscription>
+
+		<subscription event="MessageSentEvent">
+			<subscriptionProperties>
+				<property name="acknowledgable" value="true" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="receiveAck" workPool="ack" />
+			</steps>
+		</subscription>
+
+		<subscription event="AckReceivedEvent">
+			<steps>
+				<stepRef name="confirmAck" />
+			</steps>
+		</subscription>
+
+		<subscription event="AckSentEvent">
+			<steps>
+			</steps>
+		</subscription>
+
+		<!-- Message Exceptions -->
+
+		<subscription event="SendException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+			</steps>
+		</subscription>
+		<subscription event="MessageNotSentException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+			</steps>
+		</subscription>
+
+		<!-- Receive ack exceptions for single-session connection adapters will 
+			result in the receive ack being retried immediately several times following 
+			a connection reset. If still no ack or nack is received, a delay lasting 
+			a few minutes will be introduced between attempts. If still no ack or nack 
+			is received, the delay will be increased to an hour. Finally, after a couple 
+			of days, the channel will be shut down. -->
+		<subscription event="ReceiveAckException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="0" />
+				<property name="tryCount" value="5" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+				<stepRef name="receiveAck" />
+			</steps>
+		</subscription>
+		<subscription event="ReceiveAckException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="1" />
+				<property name="tryCount" value="48" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+				<stepRef name="delay" />
+				<stepRef name="closeConversation" />
+				<stepRef name="resendMessage" />
+			</steps>
+		</subscription>
+		<subscription event="ReceiveAckException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="2" />
+				<property name="tryCount" value="1200" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+				<stepRef name="delay" />
+				<stepRef name="closeConversation" />
+				<stepRef name="resendMessage" />
+			</steps>
+		</subscription>
+		<subscription event="ReceiveAckException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="disconnect" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<!-- Ack received exceptions will result in the receive ack being retried 
+			immediately several times. If still no ack or nack is received, a delay lasting 
+			a few minutes will be introduced between attempts. If still no ack or nack 
+			is received, the delay will be increased to an hour. Finally, after a couple 
+			of days, the channel will be shut down. -->
+		<subscription event="AckReceivedException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="0" />
+				<property name="tryCount" value="5" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+				<stepRef name="cancelAck" />
+				<stepRef name="resendMessage" />
+			</steps>
+		</subscription>
+		<subscription event="AckReceivedException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="1" />
+				<property name="tryCount" value="48" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+				<stepRef name="cancelAck" />
+				<stepRef name="delay" />
+				<stepRef name="resendMessage" />
+			</steps>
+		</subscription>
+		<subscription event="AckReceivedException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="2" />
+				<property name="tryCount" value="1200" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+				<stepRef name="cancelAck" />
+				<stepRef name="delay" />
+				<stepRef name="resendMessage" />
+			</steps>
+		</subscription>
+		<subscription event="AckReceivedException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="cancelAck" />
+				<stepRef name="closeConversation" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<!-- Send ack exceptions will result in the send ack being retried several 
+			times. If it still cannot be sent, the message is failed. -->
+		<subscription event="SendAckException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="0" />
+				<property name="tryCount" value="3" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+				<stepRef name="delay" />
+				<stepRef name="sendAck" />
+			</steps>
+		</subscription>
+		<subscription event="SendAckException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+			</steps>
+		</subscription>
+
+		<subscription event="WaitForAckSentTimeoutException"
+			broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+			</steps>
+		</subscription>
+
+		<!-- Resend message exceptions for single-session connection adapters will 
+			result in the resend being retried immediately several times following a 
+			connection reset. If the resend still fails, a delay lasting a few minutes 
+			will be introduced between attempts. If the resend still fails, the delay 
+			will be increased to an hour. Finally, after a couple of days, the channel 
+			will be shut down. -->
+		<subscription event="ResendMessageException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="0" />
+				<property name="tryCount" value="5" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+				<stepRef name="resendMessage" />
+			</steps>
+		</subscription>
+		<subscription event="ResendMessageException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="1" />
+				<property name="tryCount" value="48" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+				<stepRef name="delay" />
+				<stepRef name="resendMessage" />
+			</steps>
+		</subscription>
+		<subscription event="ResendMessageException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="2" />
+				<property name="tryCount" value="1200" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+				<stepRef name="delay" />
+				<stepRef name="resendMessage" />
+			</steps>
+		</subscription>
+		<subscription event="ResendMessageException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="rollbackRootTx" />
+			</steps>
+		</subscription>
+
+		<subscription event="GeneralMessageLevelException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="GeneralMessageLevelTypeConversionException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="GeneralMessageLevelScriptException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<!-- Channel Events -->
+
+		<subscription event="OpenComChannelEvent" broadcast="true">
+			<steps>
+				<stepRef name="openComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="CloseComChannelEvent" broadcast="true">
+			<steps>
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="ComChannelOpenedEvent" broadcast="true">
+			<steps>
+			</steps>
+		</subscription>
+
+		<subscription event="ComChannelClosedEvent" broadcast="true">
+			<steps>
+			</steps>
+		</subscription>
+
+		<!-- Channel Exceptions -->
+
+		<!-- none -->
+
+		<!-- Process Events -->
+
+		<subscription event="MessageSubmittedEvent" broadcast="true">
+			<steps>
+			</steps>
+		</subscription>
+
+		<subscription event="MessageProcessedEvent" broadcast="true">
+			<subscriptionProperties>
+				<property name="acknowledgable" value="false" />
+			</subscriptionProperties>
+			<steps></steps>
+		</subscription>
+
+		<subscription event="MessageProcessedEvent" broadcast="true">
+			<subscriptionProperties>
+				<property name="acknowledgable" value="true" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="sendAck" />
+			</steps>
+		</subscription>
+
+		<subscription event="RouteEvent">
+			<steps>
+			</steps>
+		</subscription>
+
+		<!-- Process Level Exceptions -->
+
+		<!-- Route exceptions will result in routing being retried with a parabolic 
+			delay between attempts. The delay will increase from seconds, to minutes, 
+			to hours as the severity level increases, eventually shutting down the channel 
+			if no routing can occur on the channel in question after a couple of days. -->
+		<subscription event="RouteException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="0" />
+				<property name="tryCount" value="10" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+				<stepRef name="delay" />
+				<stepRef name="route" />
+			</steps>
+		</subscription>
+		<subscription event="RouteException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="1" />
+				<property name="tryCount" value="48" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="delay" />
+				<stepRef name="route" />
+			</steps>
+		</subscription>
+		<subscription event="RouteException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="2" />
+				<property name="tryCount" value="1200" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="delay" />
+				<stepRef name="route" />
+			</steps>
+		</subscription>
+		<subscription event="RouteException" broadcast="true">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="TransactionException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="0" />
+				<property name="tryCount" value="10" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logWarning" />
+			</steps>
+		</subscription>
+		<subscription event="TransactionException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="1" />
+				<property name="tryCount" value="48" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+			</steps>
+		</subscription>
+		<subscription event="TransactionException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="2" />
+				<property name="tryCount" value="1200" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+			</steps>
+		</subscription>
+		<subscription event="TransactionException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="TransactionTimeoutException"
+			broadcast="true">
+			<steps>
+				<stepRef name="logError" />
+			</steps>
+		</subscription>
+
+		<subscription event="GeneralProcessLevelException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="GeneralProcessLevelTypeConversionException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+
+		<subscription event="GeneralProcessLevelScriptException">
+			<subscriptionProperties>
+				<property name="severityLevel" value="3" />
+				<property name="tryCount" value="1" />
+			</subscriptionProperties>
+			<steps>
+				<stepRef name="logError" />
+				<stepRef name="closeComChannel" />
+			</steps>
+		</subscription>
+		
+	</subscriptions>
+
+</defaultSubscriptions>

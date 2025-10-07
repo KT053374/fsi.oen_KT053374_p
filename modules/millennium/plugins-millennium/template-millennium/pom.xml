@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cerner.fsi.oen.plugin</groupId>
+        <artifactId>plugins-millennium</artifactId>
+        <version>3.8-SNAPSHOT</version>
+    </parent>
+    <packaging>pom</packaging>
+    <artifactId>template-millennium</artifactId>
+    <name>template-millennium</name>
+    <inceptionYear>2009</inceptionYear>
+    <description>Open Engine</description>
+    <url>http://repo.release.cerner.corp/main/site/com.cerner.fsi.oen/${project.artifactId}/${project.version}/</url>
+    <modules>
+        <module>oen-plugin-template-bloodnet</module>
+        <module>oen-plugin-template-ccd</module>
+        <module>oen-plugin-template-haad</module>
+        <module>oen-plugin-template-iis</module>
+        <module>oen-plugin-template-xds</module>
+        <module>oen-plugin-template-erx</module>
+        <module>oen-plugin-template-cmop</module>
+    </modules>
+    <properties>
+        <doclint>none</doclint>
+    </properties>
+    <dependencies>
+
+        <!-- Open Engine -->
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-schema</artifactId>
+        </dependency>
+
+    </dependencies>
+
+</project>

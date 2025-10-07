@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-2.5.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+	<!-- RMI -->
+
+	<bean id="oenRmiSocketFactory" class="com.cerner.fsi.oen.common.rmi.ScanningRMISocketFactory"
+		init-method="init">
+		<property name="soTimeout" value="${oen.remote.rmi.so_timeout}" />
+		<property name="reuseAddress" value="${oen.remote.rmi.reuse_address}" />
+		<property name="bindMaxAttempts" value="${oen.remote.rmi.bind_max_attempts}" />
+		<property name="baseTimeout" value="${oen.remote.rmi.base_timeout}" />
+		<property name="scanMaxAttempts" value="${oen.remote.rmi.scan_max_attempts}" />
+		<property name="scanStartPort" value="${oen.remote.rmi.scan_start_port}" />
+		<property name="scanPortRangeLow" value="${oen.remote.rmi.scan_port_range_low}" />
+		<property name="scanPortRangeHigh" value="${oen.remote.rmi.scan_port_range_high}" />
+		<property name="timeoutMultiplier" value="${oen.remote.rmi.timeout_mult}" />
+		<property name="oenPortScanner" ref="oenPortScanner" />
+	</bean>
+
+	<bean id="oenRmiRegistry" class="org.springframework.remoting.rmi.RmiRegistryFactoryBean"
+		depends-on="controllerRmiSocketFactoryListenerRegistrar"
+		destroy-method="destroy">
+		<property name="port" value="${oen.remote.rmi.port}" />
+		<property name="alwaysCreate" value="true" />
+	</bean>
+
+	<!-- DiscoveryRegistry -->
+
+	<bean id="discoveryRegistryFactory" class="com.cerner.fsi.oen.remote.DiscoveryRegistryFactoryImpl">
+		<property name="remoteHost" value="${oen.remote.discovery.rmi.host}" />
+		<property name="remotePort" value="${oen.remote.discovery.rmi.port}" />
+		<property name="registryInfoDirectory" ref="oenRegistryInfoDirectory" />
+		<property name="localRegistry" ref="oenRmiRegistry" />
+		<property name="discoveryRegistryClientSocketFactory">
+			<bean
+				class="com.cerner.fsi.oen.remote.util.rmi.RegistryInfoLookupRMIClientSocketFactory"
+				depends-on="discoveryRegistryInfoLookup">
+				<property name="remoteRegistryType"
+					value="com.cerner.fsi.oen.remote.DiscoveryRegistry" />
+			</bean>
+		</property>
+	</bean>
+
+	<bean id="discoveryRegistryInfoLookup"
+		class="com.cerner.fsi.oen.remote.util.DiscoveryRemotePortRuntimeRegistryLookup"
+		depends-on="oenRmiSocketFactory" init-method="init">
+		<constructor-arg ref="oenRegistryInfoDirectory" />
+	</bean>
+
+	<!-- Remote/Discovery port lookup -->
+
+	<bean id="controllerRmiSocketFactoryListenerRegistrar"
+		class="com.cerner.fsi.oen.common.rmi.RMISocketFactoryListenerRegistrar"
+		depends-on="discoveryRegistryInfoLookup" init-method="init">
+		<property name="socketFactory" ref="oenRmiSocketFactory" />
+		<property name="listener">
+			<bean
+				class="com.cerner.fsi.oen.common.rmi.PropertiesUpdaterRMISocketFactoryListener">
+				<property name="portPropNames">
+					<list>
+						<value>oen.remote.rmi.port</value>
+						<value>oen.remote.discovery.rmi.port</value>
+					</list>
+				</property>
+				<property name="serviceUrlPropNames" value="oen.controller.jmx.service_url" />
+			</bean>
+		</property>
+	</bean>
+
+	<!-- Discovered RemotingManager port lookup -->
+
+	<bean id="discoveredRegistryInfoLookup"
+		class="com.cerner.fsi.oen.config.context.remote.OenContextRegistryInfoLookup"
+		init-method="init">
+		<constructor-arg ref="oenRegistryInfoDirectory" />
+		<property name="oenContextDao" ref="oenContextDao" />
+	</bean>
+
+	<!-- Port Scanning -->
+
+	<bean id="oenPortScanner" class="com.cerner.fsi.oen.common.net.scan.OenPortScannerImpl">
+		<property name="allowEphemeralPortScan" value="${oen.port_scan.allow_ephemeral_ports}" />
+		<property name="portRangeMin" value="${oen.port_scan.port_range_minimum}" />
+		<property name="portRangeMax" value="${oen.port_scan.port_range_maximum}" />
+		<property name="maxActiveScans" value="${oen.port_scan.max_active_scans}" />
+		<property name="maxScanAttempts" value="${oen.port_scan.max_scan_attempts}" />
+		<property name="minConfirmAvailableAttempts"
+			value="${oen.port_scan.min_confirm_available_attempts}" />
+		<property name="baseTimeout" value="${oen.port_scan.base_timeout}" />
+		<property name="timeoutMultiplier" value="${oen.port_scan.timeoutMultiplier}" />
+		<property name="portBlacklist" ref="oenContextPortBlacklist" />
+	</bean>
+
+	<bean id="oenContextPortBlacklist"
+		class="com.cerner.fsi.oen.config.context.OenContextPortBlacklist">
+		<property name="oenContextConfig" ref="oenContextConfig" />
+	</bean>
+
+</beans>

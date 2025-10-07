@@ -1,0 +1,40 @@
+# Race Condition: Singleton Member Field
+# LegacyScriptModel.java - Line 78
+C64560E3AF84F26D7BFD708B143537C6
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+
+# System Information Leak: Internal
+# BaseFileScriptLoader.java - Line 57
+3526B53396452CD70E1BC6379ECF65B1
+
+# System Information Leak: Internal
+# BaseScript.java - Line 35
+844CBDD1454B3F781F1E4EB957762056
+
+# System Information Leak: Internal
+# BaseFileScriptLoader.java - Line 78
+5A2218D125664A32F30FFF0D8B6FA71B
+
+# System Information Leak: Internal
+# BaseFileScriptLoader.java - Line 67
+12A86BFBEED46D7A5FD5F8E99158A5E3
+
+# Poor Error Handling: Empty Catch Block
+# BaseFileScriptLoader.java - Line 115
+0640A297E1D9A6A2EE49B6FA8598D577
+
+# Poor Error Handling: Overly Broad Throws
+# BaseScriptCompiler.java - Line 49
+1800B882A89EE8D31783B346E7523330
+
+# Poor Error Handling: Overly Broad Throws
+# BaseScript.java - Line 66
+44260F2760D6E6983870E74127462FBD
+
+# Poor Error Handling: Overly Broad Throws
+# BaseScriptShell.java - Line 31
+A440EF52D6F4B5E8BDAEE1831F04693F
+

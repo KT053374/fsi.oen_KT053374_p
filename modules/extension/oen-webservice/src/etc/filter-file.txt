@@ -1,0 +1,44 @@
+# Portability Flaw: Locale Dependent Comparison
+# WsSecurityOptions.java - Line 54
+01C834BBFFBF6036597338E8EE0FE781
+
+# Portability Flaw: Locale Dependent Comparison
+# WsSecurityOptions.java - Line 33
+52EC9AC6FFB84D6CE5266835893E6C78
+
+# Portability Flaw: Locale Dependent Comparison
+# WsSecurityOptions.java - Line 33
+52EC9AC6FFB84D6CE5266835893E6C79
+
+# Portability Flaw: Locale Dependent Comparison
+# WsSecurityOptions.java - Line 54
+01C834BBFFBF6036597338E8EE0FE782
+
+# Privacy Violation: Heap Inspection
+# WsSecurityUtils.java - Line 169
+9B13A01A0F37C5D5F6935F004D4564BA
+
+# Privacy Violation: Heap Inspection
+# CryptoConfig.java - Line 33
+6998C1FE7B50F4B77B9E444DF60F7F6A
+
+# Privacy Violation: Heap Inspection
+# WsSecurityUtils.java - Line 169
+008E7210ABFB0AA1B34180E0F866A03F
+
+# System Information Leak: Internal
+# CxfCacheSentMessageInterceptor.java - Line 72
+1C95D206E5DAF0D8F0B6478A53793DDA
+
+# Poor Error Handling: Program Catches NullPointerException
+# WebserviceClientRequest.java - Line 135
+74CD4701F37B96809026C7C1D34B5CB4
+
+# Poor Error Handling: Program Catches NullPointerException
+# WebserviceClientRequest.java - Line 109
+868336334AC197446C5C7118A0A437D9
+
+# Build Misconfiguration: External Maven Dependency Repository
+# pom.xml - Line 4
+87E3EC5CC8154C006783CC461A6DDEEB
+

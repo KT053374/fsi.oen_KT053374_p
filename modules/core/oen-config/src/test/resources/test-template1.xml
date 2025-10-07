@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templateInput xmlns="urn:cerner:fsi:oen"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="oen-template-plugin.xsd" template="SimpleMock">
+
+	<comChannel name="testChannel1" type="SimpleTestComChannelType">
+		<sourceEndpoints>
+			<endpoint />
+		</sourceEndpoints>
+		<destinationEndpoints>
+			<endpoint>
+				<connectionAdapter type="StringListTestConnectionAdapter">
+					<connectionProperties>
+						<property name="iterations" value="2" />
+					</connectionProperties>
+				</connectionAdapter>
+				<subscriptions>
+					<subscription event="ConnectTestEvent">
+						<subscriptionProperties>
+							<property name="prop" value="test" />
+						</subscriptionProperties>
+						<steps>
+							<step type="SimpleTestStep" />
+						</steps>
+					</subscription>
+				</subscriptions>
+			</endpoint>
+		</destinationEndpoints>
+	</comChannel>
+
+</templateInput>

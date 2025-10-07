@@ -1,0 +1,1184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cerner.fsi.oen</groupId>
+        <artifactId>oen-server-millennium</artifactId>
+        <version>3.8-SNAPSHOT</version>
+    </parent>
+    <packaging>ejs</packaging>
+    <artifactId>server_0394</artifactId>
+    <name>server_0394</name>
+    <inceptionYear>2009</inceptionYear>
+    <description>Open Engine</description>
+    <url>http://repo.release.cerner.corp/main/site/com.cerner.fsi.oen/${project.artifactId}/${project.version}/
+    </url>
+    <organization>
+        <name>System Integration</name>
+        <url>http://vmfsidev1/fsi_wiki</url>
+    </organization>
+    <ciManagement>
+        <url>http://repo.fsi.cerner.corp:8080/hudson/</url>
+        <system>Hudson</system>
+    </ciManagement>
+    <developers>
+        <developer>
+            <name>Jesse Wyatt</name>
+            <id>jw010956</id>
+            <email>jesse.wyatt@cerner.com</email>
+            <organization>System Integration</organization>
+            <roles>
+                <role>owner</role>
+            </roles>
+            <organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+        </developer>
+        <developer>
+            <name>Tod Ryal</name>
+            <id>tr2292</id>
+            <email>tryal@cerner.com</email>
+            <organization>System Integration</organization>
+            <roles>
+                <role>architect</role>
+            </roles>
+            <organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+        </developer>
+        <developer>
+            <name>Steve Schultes</name>
+            <id>ss6485</id>
+            <email>sschultes@cerner.com</email>
+            <organization>System Integration</organization>
+            <roles>
+                <role>architect</role>
+            </roles>
+            <organizationUrl>http://vmfsidev1/fsi_wiki</organizationUrl>
+        </developer>
+    </developers>
+    <properties>
+        <doclint>none</doclint>
+    </properties>
+    <dependencies>
+
+        <!-- Open Engine Plugins -->
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-server-plugins</artifactId>
+            <classifier>${oen.build.type}</classifier>
+            <type>zip</type>
+            <version>${project.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- ##################################################################### -->
+        <!-- OSGi Execution Environment -->
+        <!-- ##################################################################### -->
+
+        <!-- Equinox OSGi -->
+        <dependency>
+            <groupId>org.eclipse.platform</groupId>
+            <artifactId>org.eclipse.osgi</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Open Engine -->
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-millennium-ejs</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-osgi-launcher</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Open Engine Data Objects -->
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-config-dao-data</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-queue-cqm-dao-data</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-queue-dao-data</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-script-dao-data</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-audit-dao-data</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>oen-setup-remote</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Logging -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-jdk14</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Sun Javax -->
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-api</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.annotation</groupId>
+            <artifactId>javax.annotation-api</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.transaction</groupId>
+            <artifactId>javax.transaction-api</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.transaction</groupId>
+            <artifactId>jta</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.xml.bind</groupId>
+            <artifactId>jakarta.xml.bind-api</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        
+        <dependency>
+            <groupId>javax.xml.parsers</groupId>
+            <artifactId>jaxp-api</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>xml-apis</groupId>
+            <artifactId>xml-apis</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+       
+        <dependency>
+            <groupId>javax.resource</groupId>
+            <artifactId>connector</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.mail</groupId>
+            <artifactId>javax.mail-api</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.jms</groupId>
+            <artifactId>jms</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <scope>runtime</scope>
+        </dependency>       
+
+        <!-- Removed for IBM SAAJ issue, use JVM libraries -->
+        <!-- https://issues.jboss.org/browse/ENTESB-990?page=com.atlassian.jira.plugin.system.issuetabpanels%3Aworklog-tabpanel -->
+        <dependency>
+            <groupId>javax.xml.soap</groupId>
+            <artifactId>saaj-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.sun.xml.messaging.saaj</groupId>
+            <artifactId>saaj-impl</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Spring Framework -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-core</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context-support</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-beans</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-aop</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Spring Data Access -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-jdbc</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-orm</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-tx</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Spring Batch -->
+        <dependency>
+            <groupId>org.springframework.batch</groupId>
+            <artifactId>spring-batch-core</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.batch</groupId>
+            <artifactId>spring-batch-infrastructure</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- >> For Spring Framework - Concurrency Backport -->
+        <dependency>
+            <groupId>backport-util-concurrent</groupId>
+            <artifactId>backport-util-concurrent</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Apache Commons -->
+        <dependency>
+            <groupId>commons-codec</groupId>
+            <artifactId>commons-codec</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>commons-collections</groupId>
+            <artifactId>commons-collections</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>commons-lang</groupId>
+            <artifactId>commons-lang</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>commons-logging</groupId>
+            <artifactId>commons-logging</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Antlr -->
+        <dependency>
+            <groupId>antlr</groupId>
+            <artifactId>antlr</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- AspectJ -->
+        <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjrt</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>aopalliance</groupId>
+            <artifactId>aopalliance</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- CGLib -->
+        <dependency>
+            <groupId>cglib</groupId>
+            <artifactId>cglib-nodep</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Ehcache -->
+        <dependency>
+            <groupId>net.sf.ehcache</groupId>
+            <artifactId>ehcache-core</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Google -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Hibernate -->
+        <dependency>
+            <groupId>org.hibernate</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.hibernate</groupId>
+            <artifactId>hibernate-ehcache</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.hibernate.common</groupId>
+            <artifactId>hibernate-commons-annotations</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Javassist -->
+        <dependency>
+            <groupId>org.javassist</groupId>
+            <artifactId>javassist</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- JBoss Logging -->
+        <dependency>
+            <groupId>org.jboss.logging</groupId>
+            <artifactId>jboss-logging</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.jboss.logging</groupId>
+            <artifactId>jboss-logging-annotations</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>joda-time</groupId>
+            <artifactId>joda-time</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        
+        <!-- Oracle -->
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc8</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.oracle.database.nls</groupId>
+            <artifactId>orai18n</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.oracle.database.security</groupId>
+            <artifactId>oraclepki</artifactId>
+            <scope>runtime</scope>
+       </dependency>
+       <dependency>
+            <groupId>com.oracle.database.security</groupId>
+            <artifactId>osdt_cert</artifactId>
+            <scope>runtime</scope>
+       </dependency>
+       <dependency>
+            <groupId>com.oracle.database.security</groupId>
+            <artifactId>osdt_core</artifactId>
+            <scope>runtime</scope>
+       </dependency>
+
+        <!-- ##################################################################### -->
+        <!-- OSGi Execution Environment -->
+        <!-- >> Cerner Millennium -->
+        <!-- ##################################################################### -->
+
+        <!-- SI Common -->
+        <dependency>
+            <groupId>com.cerner.fsi.common</groupId>
+            <artifactId>si-common</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.common</groupId>
+            <artifactId>si-common-xml</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.common</groupId>
+            <artifactId>si-constants</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>si-common</groupId>
+            <artifactId>hl7-model-esi</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.common</groupId>
+            <artifactId>si-dataaccess-common-jdbc</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.common</groupId>
+            <artifactId>si-dataaccess</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.common</groupId>
+            <artifactId>si-dataaccess-cyclone</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.common</groupId>
+            <artifactId>code-translation</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.common</groupId>
+            <artifactId>code-translation-epithet</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Legacy OEN -->
+        <dependency>
+            <groupId>com.cerner.fsi.oen</groupId>
+            <artifactId>common-oen-api</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cerner.fsi.erx</groupId>
+            <artifactId>erx-delegates</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- SI ESI -->
+        <dependency>
+            <groupId>com.cerner.fsi.esi</groupId>
+            <artifactId>esi-communicator</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.fsi.esi</groupId>
+            <artifactId>esi-core</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Cerner System -->
+        <dependency>
+            <groupId>com.cerner.system</groupId>
+            <artifactId>system-core</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system</groupId>
+            <artifactId>system-concurrency</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system</groupId>
+            <artifactId>system-i18n</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system</groupId>
+            <artifactId>system-bootstrap</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system</groupId>
+            <artifactId>system-xml</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system</groupId>
+            <artifactId>universal-id</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system</groupId>
+            <artifactId>system-event</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system</groupId>
+            <artifactId>system-urn</artifactId>
+            <version>3.1.0</version>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- system-middleware cannot be removed without removing custom msgview logging from fsi.oen -->
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>system-middleware</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system</groupId>
+            <artifactId>system-jdbc</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system</groupId>
+            <artifactId>system-j2ee</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system</groupId>
+            <artifactId>system-context</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Cerner System Code -->
+        <dependency>
+            <groupId>com.cerner.system.code</groupId>
+            <artifactId>system-code</artifactId>
+            <version>4.1.0</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.code</groupId>
+            <artifactId>system-code-gladiator</artifactId>
+            <version>4.1.0</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.code</groupId>
+            <artifactId>system-code-gladiator-jdbc</artifactId>
+            <version>4.0.0</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Cerner System Cache -->
+        <dependency>
+            <groupId>com.cerner.system.cache</groupId>
+            <artifactId>system-cache</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.cache</groupId>
+            <artifactId>system-cache-compat</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.cache</groupId>
+            <artifactId>system-cache-jdbc</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.cache</groupId>
+            <artifactId>system-cache-registry</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Cerner System Registry -->
+        <dependency>
+            <groupId>com.cerner.system.registry</groupId>
+            <artifactId>system-registry</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.registry</groupId>
+            <artifactId>system-registry-genesis</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Cerner System Instrument -->
+        <dependency>
+            <groupId>com.cerner.system.instrument</groupId>
+            <artifactId>system-instrument</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.instrument</groupId>
+            <artifactId>system-instrument-picasso</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.instrument</groupId>
+            <artifactId>system-instrument-logging-jdk</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Cerner System Transaction -->
+        <dependency>
+            <groupId>com.cerner.system.transaction</groupId>
+            <artifactId>system-transaction</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.transaction</groupId>
+            <artifactId>system-transaction-jdbc</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Cerner MID -->
+        <dependency>
+            <groupId>com.cerner.mid</groupId>
+            <artifactId>mid-core</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Cerner Data -->
+        <dependency>
+            <groupId>com.cerner.data</groupId>
+            <artifactId>dataaccess-core</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.data</groupId>
+            <artifactId>dataaccess-enterprise</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.data</groupId>
+            <artifactId>dataobject-core</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.data</groupId>
+            <artifactId>dataobject-common</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.data</groupId>
+            <artifactId>dataaccess-jdbc</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Cerner Common -->
+        <dependency>
+            <groupId>com.cerner.common</groupId>
+            <artifactId>common-core</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.common</groupId>
+            <artifactId>common-codes</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.common</groupId>
+            <artifactId>common-collection</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.common</groupId>
+            <artifactId>common-mid</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.common</groupId>
+            <artifactId>common-string</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.common</groupId>
+            <artifactId>common-demographic-util</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.common</groupId>
+            <artifactId>common-servicelocator</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.common</groupId>
+            <artifactId>common-data-util</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.contributorsystem</groupId>
+            <artifactId>contributor-system-uid</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.common</groupId>
+            <artifactId>common-jdbc</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.common.dataaccess</groupId>
+            <artifactId>common-dataaccess</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.common.dataaccess</groupId>
+            <artifactId>common-dataaccess-jdbc</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.common.jdbc</groupId>
+            <artifactId>common-jdbc-enterprise</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Cerner MSVC -->
+        <dependency>
+            <groupId>com.cerner.msvc</groupId>
+            <artifactId>load-indicators</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.msvc.common</groupId>
+            <artifactId>msvc-common-acm-impl-util</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.msvc.common</groupId>
+            <artifactId>msvc-common-demographic</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.msvc</groupId>
+            <artifactId>msvc-common</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.msvc</groupId>
+            <artifactId>msvc-core</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.msvc.common</groupId>
+            <artifactId>msvc-dataaccess-common-demographic</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.msvc.organization</groupId>
+            <artifactId>msvc-organization</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.msvc.organization</groupId>
+            <artifactId>msvc-organization-sunspot</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <artifactId>msvc-personnel</artifactId>
+            <groupId>com.cerner.msvc.personnel</groupId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <artifactId>msvc-personnel-pinion</artifactId>
+            <groupId>com.cerner.msvc.personnel</groupId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.msvc.security</groupId>
+            <artifactId>msvc-security</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.msvc.security</groupId>
+            <artifactId>msvc-security-kojak</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mid</groupId>
+            <artifactId>msvc-clininfo-mid</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Cerner MMF -->
+        <dependency>
+            <groupId>com.cerner.archive.services.mmf</groupId>
+            <artifactId>archive-mmf-xml</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.archive.services.uws</groupId>
+            <artifactId>archive-services-xml</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.archive.services.uws</groupId>
+            <artifactId>archive-uws-archive-xml</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf.mom</groupId>
+            <artifactId>biz-mmf-mom</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf.mom</groupId>
+            <artifactId>biz-mmf-mom-storage</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-compress</artifactId>
+            <version>1.27.1</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf.common</groupId>
+            <artifactId>dataobject-mmf-common</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf.mom</groupId>
+            <artifactId>dataobject-mmf-mom</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf.common</groupId>
+            <artifactId>mmf-common-object</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf</groupId>
+            <artifactId>mmf-factory</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf</groupId>
+            <artifactId>mmf-interceptors</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf.mom</groupId>
+            <artifactId>mmf-mom-ejs-definition</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf.uid</groupId>
+            <artifactId>mmf-uid</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf.user</groupId>
+            <artifactId>mmf-user</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf</groupId>
+            <artifactId>mmf-util</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf</groupId>
+            <artifactId>mmf-xml</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf.user</groupId>
+            <artifactId>mmf-user-millennium</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf.uid</groupId>
+            <artifactId>mmf-uid-url</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf.mom</groupId>
+            <artifactId>biz-mmf-mom-june</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf.uid</groupId>
+            <artifactId>mmf-uid-millennium-compat</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        
+        <!-- CAMM optional dependencies -->
+        <dependency>
+            <groupId>com.cerner.cloud.common</groupId>
+            <artifactId>cloud-health</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.mmf.cps.health</groupId>
+            <artifactId>mmf-cps-health</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        
+        <!-- Cerner System Enterprise -->
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>system-enterprise-agent</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>system-enterprise-server</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>system-enterprise-server-container</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>system-enterprise-data</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>system-enterprise-client</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>system-enterprise-domain</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.security.enterprise</groupId>
+            <artifactId>security-enterprise-jaas</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>system-enterprise-messaging</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>system-enterprise-security</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>system-enterprise-client-arctic</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.system.enterprise</groupId>
+            <artifactId>system-enterprise-server-cadence</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cerner.enterprise.security</groupId>
+            <artifactId>enterprise-security</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Cerner Security Auditing -->
+        <dependency>
+            <groupId>com.cerner.security.auditing</groupId>
+            <artifactId>security-auditing</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        
+        <dependency>
+            <groupId>com.cerner.security.auditing</groupId>
+            <artifactId>security-auditing-ml</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        
+        <!-- IBM MQ -->
+        <!-- retain provided scope -->
+        <!-- these jars are provided via the MQ installation -->
+        <dependency>
+            <groupId>com.ibm</groupId>
+            <artifactId>com.ibm.mq</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.ibm</groupId>
+            <artifactId>com.ibm.mq.pcf</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.ibm</groupId>
+            <artifactId>com.ibm.mqjms</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.ibm</groupId>
+            <artifactId>dhbcore</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+    </dependencies>
+    <profiles>
+        <profile>
+            <id>build-millennium</id>
+            <activation>
+                <property>
+                    <name>build</name>
+                    <value>millennium</value>
+                </property>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+        </profile>
+    </profiles>
+    <build>
+        <finalName>server_0394</finalName>
+        <plugins>
+            <plugin>
+                <groupId>com.cerner.ipsvc.maven</groupId>
+                <artifactId>cerner-ejs-plugin</artifactId>
+                <version>1.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <ftValidation>true</ftValidation>
+                    <scpEntry>0394</scpEntry>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>copy-dependencies</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>target</outputDirectory>
+                            <includeArtifactIds>oen-server-plugins</includeArtifactIds>
+                            <scope>provided</scope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>1.7</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <phase>package</phase>
+                        <configuration>
+                            <target>
+
+                                <!-- Merge the *.ejs zip file and the plugins zip file into a single 
+                                    *-temp.ejs zip file -->
+                                <zip destfile="${project.build.directory}/${project.build.finalName}-temp.ejs">
+                                    <zipgroupfileset dir="${project.build.directory}">
+                                        <include name="*.zip"/>
+                                        <include name="${project.build.finalName}.ejs"/>
+                                    </zipgroupfileset>
+                                </zip>
+
+                                <!-- Delete the original *.ejs file -->
+                                <delete>
+                                    <file file="${project.build.directory}/${project.build.finalName}.ejs"/>
+                                </delete>
+
+                                <!-- Rename the *-temp.ejs to *.ejs -->
+                                <move file="${project.build.directory}/${project.build.finalName}-temp.ejs"
+                                      tofile="${project.build.directory}/${project.build.finalName}.ejs"/>
+
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!--            <plugin>
+                <groupId>com.cerner.engineering</groupId>
+                <artifactId>enhanced-dependency-maven-plugin</artifactId>
+                <version>1.0.1</version>
+                <executions>
+                    <execution>
+                        <id>analyze-dep-versions</id>
+                        <goals>
+                            <goal>analyze-dep-versions</goal>
+                        </goals>
+                        <configuration>
+                            <failBuild>false</failBuild>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>compare-deps</id>
+                        <goals>
+                            <goal>compare-deps</goal>
+                        </goals>
+                        <configuration>
+                            <comparisonVersion>1.9.4.4</comparisonVersion>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin> -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>1.4.1</version>
+                <executions>
+                    <execution>
+                        <id>enforce-banned-dependencies</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <bannedDependencies>
+                                    <excludes>
+                                        <exclude>com.cerner.system.enterprise:system-enterprise-server-cadence</exclude>
+                                    </excludes>
+                                </bannedDependencies>
+                            </rules>
+                            <fail>true</fail>
+                        </configuration>
+                        <phase>package</phase>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+    <!--    <reporting>
+        <plugins>
+            <plugin>
+            <groupId>com.cerner.engineering</groupId>
+            <artifactId>enhanced-dependency-maven-plugin</artifactId>
+            <version>1.0.1</version>
+            <reportSets>
+              <reportSet>
+                <reports>
+                  <report>analyze-dep-versions-report</report>
+                  <report>compare-deps-report</report>
+                </reports>
+              </reportSet>
+            </reportSets>
+            </plugin>
+          </plugins>
+    </reporting> -->
+    <repositories>
+        <repository>
+            <id>cerner-main-release</id>
+            <name>Cerner Main Release Repository</name>
+            <url>http://repo.release.cerner.corp/main/repo/</url>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+</project>
